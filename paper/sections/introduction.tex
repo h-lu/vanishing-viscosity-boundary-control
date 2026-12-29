@@ -1,0 +1,301 @@
+\begin{abstract}
+We study the unweighted $L^2$ cost of Dirichlet null control at the left
+endpoint of an interval for transport with vanishing viscosity and fixed
+smooth stationary real coefficients. When the drift has no zero on the
+closed interval, we determine the sharp time for bounded cost as the
+viscosity $h$ vanishes. We prove attainment and compute the limiting cost.
+For positive drift the threshold is twice the transit time. A truncated Airy transform gives a strictly positive limit there
+and the profile on the time scale $h^{2/3}$.
+For negative drift a maximum over energies determines the time. The
+critical limit is positive exactly when the maximizing set has positive
+Lebesgue measure. We realize every nonempty compact subset of $[47/50,1]$
+as the maximizing set for a smooth negative drift. We compute the
+logarithmic rate at every positive time, including for drifts with zeros.
+\end{abstract}
+
+\section{Introduction}
+
+How much time does a small diffusion add to the time needed to clear an
+interval by transport? Coron and Guerrero \cite{CG} posed this question for
+a constant velocity and a control at one endpoint. See also
+\cite[\S3, Open Problem~5]{Coron}. Koike and Laheurte
+\cite[Theorems~1.3 and 1.4]{KL} determined the two uniform times. For
+positive velocity they left open whether the cost stays bounded at equality
+\cite[p.~5, first paragraph after Theorem~1.3]{KL}. We obtain a finite, strictly positive limit there.
+For variable drift we find two different laws for the cost at equality.
+For positive drift a universal integral operator describes the limit.
+For negative drift the variation of the speed determines whether the
+limit is zero or positive.
+
+Fix $L>0$ and real $a,c\in C^\infty[0,L]$, independent of $h$ and of time.
+The inequalities $a>0$ and $a<0$ refer to the entire closed interval.
+For $h,T>0$ consider
+\begin{equation}\label{eq:pde}
+ \begin{cases}
+ y_t+a(x)y_x+c(x)y=h y_{xx}, & 0<t<T,\quad 0<x<L,\\
+ y(t,0)=f(t),\quad y(t,L)=0, & 0<t<T,\\
+ y(0,x)=y_0(x), & 0<x<L .
+ \end{cases}
+\end{equation}
+We use the unweighted norms and define
+\begin{equation}\label{eq:cost}
+ C_h(T)=\sup_{\|y_0\|_{L^2(0,L)}\le1}\ \inf_{y(T)=0}\|f\|_{L^2(0,T)},
+ \qquad T_{\rm u}=\inf\{T>0:\limsup_{h\downarrow0} C_h(T)<\infty\}.
+\end{equation}
+The inner infimum is over $f\in L^2(0,T)$ with terminal state zero
+by transposition as in \eqref{eq:null}. We use $\inf\varnothing=+\infty$.
+All limits involving $h$ below are as $h\downarrow0$ unless otherwise stated.
+The inviscid equation takes boundary values only at inflow. In particular
+the control disappears from the inviscid problem for $a<0$.
+
+\subsection{Uniform times and their attainment}
+For the drift we use the integrals
+\begin{equation}\label{eq:notation}
+ \begin{gathered}
+ p=|a|/2,\quad V=p^2,\quad m=\min_{[0,L]}V,\quad v=V(L),\\
+ F(x)=\tfrac12\int_0^x a,\quad P(x)=\int_0^x p,\quad P=P(L),\qquad
+ \tau=\int_0^L\frac{\dd x}{p(x)} .
+ \end{gathered}
+\end{equation}
+Thus $\tau$ is twice the transit time, possibly infinite. For $E\ge m$
+let $b(E)$ be the last point allowed at energy $E$ by the potential $V$.
+Define
+\begin{equation}\label{eq:action}
+ b(E)=\max\{x\in[0,L]: V(x)\le E\},\quad
+ d(E)=\int_{b(E)}^L\sqrt{V-E}\dd x,\quad
+ A(E)=\int_0^L\sqrt{V+E}\dd x .
+\end{equation}
+Only the interval to the right of $b(E)$ enters $d(E)$. For example, a
+local minimum can create a new component of the allowed set and a downward
+jump of $d$. For $a<0$ put
+\begin{equation}\label{eq:Tstar}
+ G(E)=P+A(E)-2d(E),\quad T_*=\max_{m\le E\le v}\frac{G(E)}{E},\quad
+ Z=\{E\in[m,v]:G(E)=T_* E\}.
+\end{equation}
+The maximum exists by the right continuity and monotonicity of $d$ proved
+in \secref{sec:rates}.
+
+It was known that $T_{\rm u}<\infty$ exactly when $m>0$.
+For the cost \eqref{eq:cost}, Laurent and L\'eautaud
+\cite[Definition~1.1, Remark~1.3 and Proposition~1.4]{LL} credit
+Guerrero and Lebeau \cite[Theorem~2]{GL} with long-time sufficiency
+and state that $C_h(T)\to\infty$ for $T<T_a=\tau/2$. A zero $x_0$, even at an
+endpoint, gives $\tau=\infty$ since $|a(x)|\le\|a'\|_\infty|x-x_0|$.
+This obstruction requires no assumption on the shape of $V$.
+We determine the infimum in \eqref{eq:cost} and prove boundedness at
+the infimum whenever it is finite.
+
+\begin{theorem}\label{thm:time}
+For every $h>0$ equation \eqref{eq:pde} is null-controllable at every
+$T>0$. The inviscid problem is null-controllable for all initial states
+exactly when $T\ge\tau/2$. The uniform time in \eqref{eq:cost} is
+\begin{equation}\label{eq:time}
+ T_{\rm u}=
+ \begin{cases}
+ \infty &\text{if }m=0,\\
+ \tau &\text{if }a>0,\\
+ T_*\ge\sqrt{2}\,\tau &\text{if }a<0 .
+ \end{cases}
+\end{equation}
+For fixed $0<T<T_{\rm u}$ the cost grows exponentially in $1/h$, and
+for $T>T_{\rm u}$ it decays exponentially. At every finite $T_{\rm u}$
+the cost converges to a finite limit. This limit is positive for $a>0$.
+For $a<0$ it is positive if and only if $Z$ has positive Lebesgue measure.
+\end{theorem}
+
+For the assertion on the inviscid equation, the multiplier along a
+characteristic is $\exp(-\int c\dd t)$ and never vanishes. If $m>0$,
+the interval has cleared by time $\tau/2$ with zero inflow. Before that
+time an open interval of starting points remains inside, independently of
+the inflow. If $m=0$, Lipschitz continuity gives $\tau=\infty$. For each
+finite duration there are interior trajectories staying in $(0,L)$ for
+that duration, by continuous dependence near an equilibrium, including an
+endpoint equilibrium. The set of such initial points contains an open
+interval.
+The remaining assertions follow from \propref{prop:gram},
+\thmref{thm:rate} and the two limits below.
+
+For $a=M\ne0$ constant, $m=v=M^2/4$ and $d(m)=0$. Formula
+\eqref{eq:time} gives $2L/M$ for $M>0$ and
+$(2+2\sqrt2)L/|M|$ for $M<0$. The latter case has $Z=\{m\}$. These
+times and the decay at negative-speed equality for $c=0$ were proved in
+\cite[Theorems~1.3 and 1.4]{KL}. We prove that the limit at equality
+is zero for every negative real analytic drift. Among smooth
+negative drifts with $m=9/10$, $v=1$ and strictly increasing $V$, every
+nonempty compact subset of $[47/50,1]$ can occur as $Z$
+(\thmref{thm:prescribe}).
+
+We also determine $\lim h\log C_h(T)$ locally uniformly for $T>0$
+(\thmref{thm:rate}). The sign of $a(L)$ selects between two formulas.
+When $a(L)\ge0$, it suffices to know $F(L)$ and the distribution of
+the values of $V$. When $a(L)<0$, the order of these values in space
+enters through $d(E)$. Even isospectral Dirichlet problems can then
+have different uniform times, as we show in \secref{sec:design}.
+
+\subsection{The critical limits}\label{ss:critical}
+For $a>0$ the extra time needed to change the limiting cost is of order
+$h^{2/3}$. Set
+\begin{equation}\label{eq:scale}
+ \begin{gathered}
+ \ell=\left(\frac38\int_0^L p^{-5}\dd x\right)^{1/3}h^{2/3},\qquad
+ \alpha(b)=\|\Air_b\|_{L^2(\Rp)\to L^2(\Rp)},\\
+ (\Air_b f)(u)=\int_0^\infty\Ai(b+u+v) f(v)\dd v .
+ \end{gathered}
+\end{equation}
+Here $\Ai$ is the Airy function decaying on the positive axis with its
+usual normalization.
+\begin{theorem}\label{thm:plus}
+Suppose $a>0$ and $T_h>0$. If $(T_h-\tau)/\ell\to b\in\R$, then
+\begin{equation}\label{eq:plus}
+ C_h(T_h)\longrightarrow
+ \frac{1}{\sqrt{a(0)}}\frac{\alpha(b)}{\sqrt{1-\alpha(b)^2}} .
+\end{equation}
+The function $\alpha$ is continuous and strictly decreasing from $1$ to
+$0$. The limits in \eqref{eq:plus} for $b=-\infty,+\infty$ are respectively
+$+\infty$ and $0$.
+\end{theorem}
+
+In particular $\sqrt{a(0)}\lim_{h\downarrow0}C_h(\tau)$ lies between
+$0.17753922$ and $0.17753923$ by the enclosure in
+Appendix~\ref{app:airy}. The square of $\Air_b$ has the familiar Airy
+kernel $\int_0^\infty\Ai(b+u+t)\Ai(b+v+t)\dd t$ of \cite[(4.5) and p.~166]{TW}.
+It is its largest eigenvalue that occurs in \eqref{eq:plus}.
+
+For $a<0$ a time shift of order $h$ changes the relative cost by a
+factor of order one.
+Define $W=c-a'/2$ and
+\begin{equation}\label{eq:rho}
+ \begin{split}
+ \Omega&=\{m<E<v:V'(b(E))>0\},\\
+ \rho(E)&=\frac{\sqrt{v-E}}{\pi}
+  \exp\left(-\int_{b(E)}^L\frac{W(x)}{\sqrt{V(x)-E}}\dd x\right),
+       \qquad E\in\Omega .
+ \end{split}
+\end{equation}
+For $E>0$ define a rank-one operator $U_E$ on $L^2(\Rp)$ by its kernel
+\begin{equation}\label{eq:U}
+ \begin{split}
+ U_E(\xi,u)&=B_0(E)e^{-p(L)\xi} S_{v-E}(\xi)e^{-Eu},\qquad
+ S_q(\xi)=\sum_{j=0}^\infty\frac{q^j\xi^{2j+1}}{(2j+1)!},\\
+ B_0(E)&=\frac{\exp\big(\tfrac12\int_0^L W(x)/\sqrt{V(x)+E}\dd x\big)}
+ {2[(V(0)+E)(v+E)]^{1/4}} .
+ \end{split}
+\end{equation}
+The function $S_q$ solves $S_q''=q S_q$ with initial data $(0,1)$.
+\begin{theorem}\label{thm:minus}
+Suppose $a<0$ and $s_h\to s\in\R$. Then $Z\setminus\Omega\subset\{v\}$ and
+\begin{equation}\label{eq:minus}
+ C_h(T_*+hs_h)\longrightarrow \|\U_s\|,\qquad
+ \U_s=\int_{Z\cap\Omega} e^{-sE}U_E\,\rho(E)\dd E .
+\end{equation}
+The integral converges in Hilbert--Schmidt norm. When $|Z|>0$, $\U_s$ has
+infinite rank.
+\end{theorem}
+For $a<0$ we obtain a relative equivalent for every sequence $T_h\to T_*$,
+including when $|Z|=0$. It determines the first time at which a given
+control budget suffices up to $o(h)$.
+
+For both signs we prove convergence in trace norm of the operators giving
+the minimum control energy after dilation of the initial data at one end.
+When $T_{\rm u}<\infty$, the cost for each fixed initial state tends to
+zero at $T=T_{\rm u}$. The worst initial states concentrate at the controlled
+end for $a>0$ and at the opposite end for $a<0$. The controls
+for these states also differ in time. In the first case the energy
+concentrates at time zero on the scale $\ell$. In the second case its
+normalized subsequential limits have support $[T_*-\tau,T_*]$.
+
+\subsection{Relation to earlier estimates and ideas of proof}
+Guerrero and Lebeau \cite[(2), (9), Property~2 and Theorem~2, (14)]{GL}
+prove exponential decay of the boundary cost for sufficiently long times
+under uniform backward exit. For $m>0$ the backward flow reaches an
+endpoint within $\tau/2$ and exits transversally. Thus any exit time
+$T_e>\tau/2$ works in Property~2. The exit
+endpoint need not be the controlled one. Their boundary multiplier can
+be taken to be one at $0$ and zero at $L$. The spatial $H^{-1/2}$ norm
+on the two-point boundary is equivalent to a Euclidean norm. Thus their
+$L^2$-in-time control bound for $H^{-1}$ data gives an upper bound for
+$L^2$ data by the continuous inclusion $L^2\hookrightarrow H^{-1}$.
+
+Their equation (2) has $c=0$. For the formulation with a lower-order term,
+see Laurent and L\'eautaud \cite[(1.9)--(1.10) and the paragraph after
+Definition~1.4]{LLgrad}. They state long-time uniform observability
+under the same exit condition for any nontrivial boundary observation.
+In their notation $f=2F$, $X=a\partial_x$ and
+$q=a'-c$. Their terminal $H^1_0$ estimate controls the $L^2$ norm, and
+the observed $H^{1/2}$ norm reduces to the absolute flux at $0$ up to a
+fixed factor. This gives the bound in \eqref{eq:obs} by duality.
+In the published version of \cite{LL} the finiteness
+statement and obstruction appear in Remark~3 and Proposition~4.
+Writing the uniform time as a minimum, as on p.~3 of the preprint,
+leaves the estimate at equality to be proved.
+
+The gap between transport time and uniform time occurs in other geometries.
+Laurent and L\'eautaud \cite[Theorems~1.2 and 1.3]{LLgrad} showed that
+the ratio can be arbitrarily large for observations of gradient flows
+with vanishing viscosity, and identified the geometric time for nonnegative
+solutions in their setting. The signed problem \eqref{eq:pde} permits
+cancellation between modes. For one-dimensional variable drift,
+\cite[Assumption~1.2, Theorems~1.5--1.7]{LL} gives lower bounds from
+localization and spectral interaction and an upper bound by moments.
+Their hypotheses vary with the bound. The full single-well assumption
+requires a positive potential, a unique critical point at a nondegenerate
+interior minimum, and different endpoint heights. In their notation $f'=a$ and $b=c$.
+Theorem~1.5 there uses only the second item of Assumption~1.2 among the
+four geometric conditions.
+Theorems~1.6 and 1.7 there require all four and $W=0$ in our notation.
+We allow arbitrary smooth $a,c$.
+For a single well and negative drift the spectral integral $\mathcal T_{E,0}$ of
+\cite[Theorem~1.6, (1.8)]{LL} occurs in our exact formula
+\eqref{eq:LL} with the spatial term from their Theorem~1.5.
+We discuss the role of the sign in the representation proposed in
+\cite[\S1.3.5]{LL}.
+
+For $m>0$ and sufficiently small $h$, we use the reflection of exponential
+sums in \cite[\S\S3 and 6]{KL} to obtain two operators. One measures the flux
+after time $T$ and the other gives the state at $T$. The loss in the
+denominator of the observation inequality tends to a nonzero operator at
+$\tau$. For $a>0$ the cubic term of a spectral determinant yields the
+same Airy transform for both operators, up to normalization. For $a<0$
+at $T_*$ this loss is exponentially small. The state near the uncontrolled
+endpoint depends instead on a positive sum of squared boundary derivatives.
+A local spectral average near the last allowed point avoids a gap assumption
+even when several wells are present.
+
+For $m>0$ and $T<\tau$ the norm of the operator measuring the lost
+flux tends to one. To treat $T<\tau$ also when $m=0$, we solve the moment
+problem directly on $(0,T)$. A fixed upward shift of $c$ ensures positive
+spectrum and preserves the logarithmic rate by \eqref{eq:shift}.
+We use entire interpolation, as in
+the moment method of Fattorini and Russell \cite{FR} and its application to
+vanishing viscosity by Glass \cite[\S\S3.2--3.4]{Glass}. Lissy
+\cite[Theorem~1.1 and \S\S2--3]{Lissy} obtained the exact fast-control
+exponent for the heat equation with $H^{-1}$ initial data using a constraint
+on the growth of entire functions. Here an analytic function on a slit plane
+yields both a multiplier and a dual test adapted to $V$. A single contour
+retains the signs of the residues for sources at every spatial point.
+
+\paragraph{Organization.}
+Section~\ref{sec:red} proves the finite-time identity used to pass from
+kernel limits to optimal costs. Section~\ref{sec:rates} states the rate
+formula and prepares the propagation estimates.
+Section~\ref{sec:plus} proves \thmref{thm:plus} and the late-time rate for
+positive drift. Sections~\ref{sec:minus} and \ref{sec:end} use boundary
+spectral measures to treat negative drift and prove \thmref{thm:minus}.
+Sections~\ref{sec:short} and \ref{sec:path} prove the short-time estimates
+and complete Theorems~\ref{thm:rate} and \ref{thm:time}.
+Section~\ref{sec:profiles} recovers the controls from the reflection and
+describes the singular vectors of largest cost.
+Section~\ref{sec:design} studies which sets $Z$ can occur.
+Section~\ref{sec:disc} discusses the scope of the results.
+
+\paragraph{Conventions and notation.}
+We write $\Rp=(0,\infty)$ and $u_+=\max(u,0)$. Integrals without an
+indicated measure use Lebesgue measure. We take principal square roots
+and logarithms and use $\widehat f(\xi)=\int e^{-it\xi}f(t)\dd t$.
+Real operators may be complexified without changing their norms.
+We use $\|\cdot\|$ for the ambient $L^2$ norm or operator norm, and
+$\|\cdot\|_{\HS}$ and $\|\cdot\|_{\trc}$ for Hilbert--Schmidt and trace
+norms. Spatial dilations into $L^2(\Rp)$ are extended by zero outside the
+rescaled interval. Constants in estimates may depend on the fixed
+coefficients and on $L$.
+

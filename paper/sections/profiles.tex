@@ -1,0 +1,277 @@
+\section{Optimal controls and the initial states of largest cost}\label{sec:profiles}
+
+The quadratic forms in \eqref{eq:airygram} and \eqref{eq:neggram}
+locate the initial states that are expensive to control. To recover when
+the control acts we return to the full reflection in \eqref{eq:optimal}.
+In this section time $t$ runs forward from the initial state, and all
+controls are extended by zero. We write $s_j$ for singular values in
+nonincreasing order, counted with multiplicity and completed by zeros.
+
+\subsection{The control at the positive-drift threshold}
+Suppose $a>0$ and $T_h=\tau+\ell b_h$, $b_h\to b\in\R$. For $g\in\HH$
+let
+\[
+ (\mathcal V_b g)(s)=\int_0^\infty\Ai(b-s+u)g(u)\dd u,\qquad s>0 .
+\]
+This takes the part of the full Airy transform complementary to
+$\Air_b$. In particular $\mathcal V_b^*\mathcal V_b=I-\Air_b^2$ by
+the proof of \propref{prop:airy}.
+
+\begin{proposition}\label{prop:pluscontrol}
+With the positive-drift scaling just specified,
+\begin{equation}\label{eq:pluscontrol}
+ D_\ell^{\,t} M_{h,T_h}(D_{a_0\ell}^{\,0})^*
+ \longrightarrow
+ \mathcal M_b^+=-\frac{1}{\sqrt{a_0}}\mathcal V_b(I-\Air_b^2)^{-1}\Air_b
+ \qquad\text{in }\HS .
+\end{equation}
+For each $j\ge1$,
+\[
+ s_j(M_{h,T_h})\longrightarrow
+ \frac{s_j(\Air_b)}{\sqrt{a_0(1-s_j(\Air_b)^2)}} .
+\]
+\end{proposition}
+\begin{proof}
+For $z\in\R$ consider $\sqrt\ell[J(D_\ell^{\,t})^*g](\tau+\ell z)$.
+Its Fourier transform in $z$ is
+\[
+ e^{i\tau\xi/\ell}B(i\xi/\ell)\widehat g(-\xi)
+ \longrightarrow e^{i\xi^3/3}\widehat g(-\xi)
+ \quad\text{in }L^2(\R).
+\]
+Indeed the expansion in Step~1 of the proof of \propref{prop:airy}
+also holds for fixed purely imaginary $w=i\xi$ by \eqref{eq:wkb}.
+The multipliers have modulus one. Substituting $z=b_h-s$ and restricting
+to $0<s<T_h/\ell$ gives strong operator convergence to $\mathcal V_b$,
+by continuity of translations and $T_h/\ell\to\infty$.
+A uniformly bounded strongly convergent family composed on the right
+with a fixed Hilbert--Schmidt operator converges in $\HS$, by finite-rank
+approximation. Apply this fact in \eqref{eq:optimal} together with
+\eqref{eq:airyops} and convergence of the inverse in operator norm.
+This gives \eqref{eq:pluscontrol}. The assertion on singular values follows
+by the min--max principle applied to \eqref{eq:airygram}.
+\end{proof}
+
+\subsection{The time distribution for negative drift}
+Take $a<0$ and any $T_h\to T_*$. Here the time variable in the kernel
+$\widetilde R_{T_h}$ has scale $h$, but it is the argument of the
+reflected flux. In physical time the energy can occupy an interval
+of fixed length.
+
+Fix a cutoff as in Definition~\ref{def:beta} and set
+$\beta=\beta_{h,T_h}$, $m_h^\beta=\beta([m,v])$
+and $\varpi_h=\beta/m_h^\beta$. Use the expression for $B_0$ in
+\eqref{eq:U} also at purely imaginary arguments, taking the fourth roots
+separately. Define an isometry $\mathcal V_h^-:\HH\to L^2(\R)$ by
+\begin{equation}\label{eq:phaseop}
+ \begin{split}
+ h^{-1/2}\widehat{\mathcal V_h^-g}(\xi/h)
+  &=\frac{B_0(i\xi)}{\overline{B_0(i\xi)}}
+        e^{-i\Psi_h(\xi)/h}\widehat g(\xi),\\
+ \Psi_h(\xi)&=T_h\xi-2\im A(i\xi),\qquad
+ t_*(\xi)=T_*-2\re A'(i\xi).
+ \end{split}
+\end{equation}
+The isometry follows from Plancherel. We use $\varpi_h$ because both
+the scale and the dominant energies may change as $T_h$ tends to $T_*$.
+
+\begin{theorem}\label{thm:negcontrol}
+In the negative-drift regime just specified one has
+\begin{equation}\label{eq:negcontrol}
+ \left\|\frac{M_{h,T_h}(D_h^{\,L})^*}{m_h^\beta}
+            +\mathcal V_h^-\mathcal R(\varpi_h)^*\right\|_{\HS}\to0 .
+\end{equation}
+Along any subsequence with $\varpi_h\rightharpoonup\varpi$ the limit
+is a probability on $Z$, and
+$s_j(M_{h,T_h})/m_h^\beta\to s_j(\mathcal R(\varpi))$ for each $j\ge1$.
+If $y_h\in L^2(0,L)$ satisfies $D_h^{\,L}y_h\rightharpoonup y$ weakly
+in $\HH$ along that subsequence, set $g=\mathcal R(\varpi)^*y$.
+For every bounded continuous function $w$ on $\R$,
+\begin{equation}\label{eq:energytime}
+ \frac{1}{(m_h^\beta)^2}\int_0^{T_h}w(t)|(M_{h,T_h}y_h)(t)|^2\dd t
+ \longrightarrow
+ \int_{\R}w(t_*(\xi))|\widehat g(\xi)|^2\,\frac{\dd\xi}{2\pi}.
+\end{equation}
+If $g\ne0$, the limiting measure has support $[T_*-\tau,T_*]$
+and is equivalent to Lebesgue measure there.
+\end{theorem}
+\begin{proof}
+The probabilities have subsequential limits by compactness. Each is
+supported on $Z$ by the exponential estimates in the proof of
+\thmref{thm:relative}. Along such a subsequence
+$\mathcal R(\varpi_h)\to\mathcal R(\varpi)$ in $\HS$, since
+$E\mapsto U_E$ is continuous there and admits uniform approximation
+by finite sums of scalar continuous functions times fixed operators.
+
+In \eqref{eq:optimal} the inverse differs from the identity by
+$O(\|K_{T_h}\|^2)$ in norm. For inputs in $\E$ the reflected function
+vanishes on negative times and the norm past $T_h$ is at most
+$\|K_{T_h}\|$ times the input norm by \eqref{eq:images}. As
+$\operatorname{ran} R_{T_h}^*\subset\E$ and
+$\|R_{T_h}\|_{\HS}=O(m_h^\beta)$ by \eqref{eq:cl}, we may omit both
+the inverse and the time cutoff with error $o(m_h^\beta)$ in $\HS$.
+For the full time reversal,
+\[
+ h^{-1/2}\int_\R e^{-it\xi/h}
+     [J(D_h^{\,t})^*g](T_h-t)\dd t
+ = e^{-i T_h\xi/h} B(-i\xi/h)\widehat g(\xi)
+\]
+in the $L^2$ Fourier sense. On $\xi\in\R$, \eqref{eq:wkb} gives
+$D(-i\xi)=B_0(i\xi)e^{A(i\xi)/h}(1+O(h))$ uniformly, since
+$\re\sqrt{Q+i\xi}\ge c\sqrt{1+|\xi|}$. The other determinant is its
+complex conjugate. This proves \eqref{eq:negcontrol} by \eqref{eq:cl}
+and \eqref{eq:phaseop}. The singular value assertion follows from the
+isometry and norm convergence of $\mathcal R(\varpi_h)$.
+
+For the indicated initial states, compactness of $\mathcal R(\varpi)^*$
+gives $\mathcal R(\varpi_h)^*D_h^{\,L}y_h\to g$ strongly. It remains to
+compute the energy of $\mathcal V_h^-g$. Multiplication by $e^{i\lambda t}$
+shifts the frequency in \eqref{eq:phaseop} from $\xi$ to $\xi-h\lambda$.
+The quotient of the two phase factors is
+\[
+ \exp\left(i\frac{\Psi_h(\xi)-\Psi_h(\xi-h\lambda)}{h}\right)
+ \longrightarrow e^{i\lambda t_*(\xi)} .
+\]
+The quotient of the amplitude factors tends to one. By strong continuity
+of translations of $\widehat g$ and dominated convergence against
+$|\widehat g|^2$, Plancherel proves \eqref{eq:energytime} for these tests.
+Both the actual energies on the left and the proposed limit have support
+in a common compact interval, and their masses stay bounded. Uniform
+approximation there by sums of exponentials proves the assertion for $w$.
+
+Finally $t_*$ is even and increases strictly from $T_*-\tau$ to $T_*$
+for $\xi\ge0$. Its derivative is positive on $\xi>0$, since
+$\im (V+i\xi)^{-3/2}<0$ there. By \eqref{eq:U}, $|g(u)|\le C_y e^{-mu}$,
+so $\widehat g$ extends analytically across the real line. When $g\ne0$
+its real zeros are isolated. Changing variable on each half of the real
+line proves the statement on the limiting measure.
+\end{proof}
+
+\subsection{Simplicity and concentration of the maximizing data}
+By the min--max principle, $s_{n+1}(M_{h,T})$ is the smallest worst-case
+cost on a closed subspace of initial states of codimension $n$.
+Simplicity of the leading singular value in the limit will also identify
+the spatial shape of near maximizers. For a probability $\varpi$ on $[m,v]$ write
+$\#\supp\varpi=\infty$ if the support is infinite.
+
+\begin{proposition}\label{prop:simple}
+For $b\in\R$ all nonzero singular values of $\mathcal M_b^+$ are simple.
+For $a<0$ and a probability $\varpi$ on $[m,v]$ the operator
+$\mathcal R(\varpi)$ has rank $\#\supp\varpi$ and all its nonzero
+singular values are simple.
+\end{proposition}
+\begin{proof}
+\noindent\textbf{Positive drift.}
+It suffices to show simplicity for the nonzero eigenvalues of $\Air_b^2$.
+This is a property of the Airy kernel \cite[pp.~166, 170--171, Lemma~1]{TW}.
+We give a short argument by differentiating the commutation relation.
+On smooth functions rapidly decreasing with their derivatives on the
+closed half-line set
+\[
+ L_b f=-(Xf')'+X(X+b)f,\qquad r_b(X)=\Ai(b+X).
+\]
+By the Airy equation $L_b$ applied in either kernel variable of $\Air_b$
+gives the same result. Integration by parts has no term at zero because
+of the factor $X$. Thus $L_b$ commutes with $\Air_b$ and $\Air_b^2$.
+The integral for $\Air_b^2$ in \secref{ss:critical} gives
+$\partial_b\Air_b^2=-r_b\otimes r_b$, where $(u\otimes v)f=u\ip{v}{f}$.
+Differentiation and decay with polynomial weights follow from
+\eqref{eq:airyint}.
+
+Each nonzero eigenspace of $\Air_b^2$ is finite dimensional, consists
+of such smooth functions and is invariant under $L_b$. The restriction
+of $L_b$ is symmetric with simple eigenvalues. Indeed $L_b f=\chi f$ gives
+\[
+ f'(X)=X^{-1}\int_0^X(t(t+b)-\chi)f(t)\dd t .
+\]
+If $f(0)=0$, integration bounds $\sup_{[0,d]}|f|$ by $Cd$ times itself
+for small $d$. Uniqueness away from zero then gives $f=0$. Thus each
+eigenvector in an orthogonal $L_b$-eigenbasis has nonzero value at zero
+and is also an eigenvector of $\Air_b$. If $f_1,f_2$ are two such vectors
+in the same eigenspace of $\Air_b^2$, differentiate
+$[L_b,\Air_b^2]=0$ between the fixed vectors. The term with
+$\partial_b L_b=X$ vanishes since the two eigenvalues of $\Air_b^2$
+coincide. As the eigenvalues of $L_b$ differ, we get
+$\ip{f_1}{r_b}\ip{r_b}{f_2}=0$. This is impossible because
+$\ip{r_b}{f_i}=(\Air_b f_i)(0)\ne0$ for real eigenvectors.
+
+\noindent\textbf{Negative drift.}
+Write $H(\xi,u)$ for the kernel of $\mathcal R(\varpi)$.
+For every $1\le n\le\#\supp\varpi$ we show that
+\begin{equation}\label{eq:minor}
+ \det[H(\xi_i,u_j)]_{i,j=1}^n>0,\qquad
+ 0<\xi_1<\cdots<\xi_n,\quad 0<u_1<\cdots<u_n .
+\end{equation}
+Remove the positive factors $e^{-p(L)\xi_i}$ and $e^{-v u_j}$.
+The remaining kernel is
+$\int S_q(\xi)e^{qu}\dd\gamma(q)$, where $\gamma$ is the image of
+$B_0(E)\dd\varpi(E)$ under $q=v-E$. For
+$0\le q_1<\cdots<q_n$, both determinants
+$\det[S_{q_j}(\xi_i)]$ and $\det[e^{q_j u_i}]$ are strictly positive.
+Indeed truncate the two series in $q$ at order $N\ge n-1$. By
+Cauchy--Binet the resulting determinants are sums of positive multiples
+of products of generalized Vandermonde determinants. For
+$0<x_1<\cdots<x_n$ and integers $0\le k_1<\cdots<k_n$ one has
+$\det[x_i^{k_j}]>0$. Factoring out $x_i^{k_1}$, subtracting consecutive
+rows and integrating the derivatives of the remaining monomials over
+$[x_i,x_{i+1}]$ proves this by induction. For $x_1=0$ the determinant
+is nonnegative by continuity. In both series the term with powers
+$0,\ldots,n-1$ of $q$ is strictly positive even for $q_1=0$.
+Pass to the limit and expand the determinant of the integral. By Fubini
+and symmetrization it is $1/n!$ times the integral of the product of
+the two determinants against $\gamma^{\otimes n}$. The product is
+nonnegative, and is positive on ordered disjoint neighborhoods of $n$
+support points. This proves \eqref{eq:minor}.
+
+On the simplex of ordered positive $n$-tuples the kernel in
+\eqref{eq:minor} represents the $n$-th exterior power of
+$\mathcal R(\varpi)$. Indeed extend functions antisymmetrically to the
+product, with factor $1/\sqrt{n!}$, and partition the input integral into
+the $n!$ orderings. Antisymmetrizing the singular vector expansion shows
+that its nonzero singular values are the products of $n$ distinct
+indexed singular values of $\mathcal R(\varpi)$. This follows first for
+finite sums, then by norm convergence of tensor powers. The exterior
+power is nonzero by \eqref{eq:minor}, giving the rank lower bound.
+For finite support the opposite bound follows from the rank-one integral.
+
+The product of this exterior power with its adjoint has a strictly
+positive integral kernel almost everywhere. Its largest eigenvalue is
+simple. A real maximizing vector changing sign would increase its
+Rayleigh quotient upon taking absolute values, and a nonnegative
+maximizer is strictly positive almost everywhere by the eigenvalue
+equation. Thus two orthogonal maximizers are impossible. Equality of the
+$n$-th and $(n+1)$-st positive singular values of $\mathcal R(\varpi)$
+would give two largest products at order $n$. This proves simplicity.
+\end{proof}
+
+We give the consequences in the original state space. In the setting of
+\propref{prop:pluscontrol} use $D_h=D_{a_0\ell}^{\,0}$ and
+$H=(\mathcal M_b^+)^*\mathcal M_b^+$. In the setting of
+\thmref{thm:negcontrol} work along a subsequence as there and use
+$D_h=D_h^{\,L}$ and $H=\mathcal R(\varpi)\mathcal R(\varpi)^*$.
+Then
+\begin{equation}\label{eq:normalized}
+ D_h\G_{h,T_h}D_h^*/C_h(T_h)^2\longrightarrow H/\|H\|
+ \qquad\text{in trace norm}.
+\end{equation}
+This follows from \eqref{eq:pluscontrol}, \eqref{eq:negcontrol} and the
+Hilbert--Schmidt product estimate. In particular every fixed $y_0$ satisfies
+$\|M_{h,T_h}y_0\|/C_h(T_h)\to0$. Indeed $D_hy_0\rightharpoonup0$
+by absolute continuity of the integral of $|y_0|^2$ near the endpoint
+and density of compactly supported tests. Now use compactness of $H$.
+For negative drift this conclusion holds along the entire sequence
+by subsequence extraction.
+
+Let $y_h$ be real unit states with
+$\|M_{h,T_h}y_h\|/C_h(T_h)\to1$. By \propref{prop:simple} and
+\eqref{eq:normalized}, $D_h y_h$ converges up to sign to the unit top
+eigenvector $y$ of $H$. Indeed the spectral gap bounds the squared
+orthogonal component by a constant times the deficit in the limiting
+Rayleigh quotient. For positive drift the normalized controls in the
+variable $t/\ell$ converge with the same sign choice in $L^2$ to
+$\mathcal M_b^+ y/\|\mathcal M_b^+\|$. For negative drift the normalized
+energy distribution is given by \eqref{eq:energytime} with
+$g=\mathcal R(\varpi)^*y/\|\mathcal R(\varpi)\|$.
+These conclusions hold also for null controls whose norm divided by the
+minimum for $y_h$ tends to one. Their difference from the minimum norm
+control is orthogonal to it, hence is $o(C_h(T_h))$ in norm.

@@ -1,0 +1,286 @@
+\section{The Airy limit and the rate after two transit times}\label{sec:plus}
+
+Assume $m>0$ in this section. We analyze $K_T$ for either sign, and $R_T$
+for $a>0$. At time $\tau$ the linear term in the exponent of
+\eqref{eq:cont} cancels at zero. The cubic term determines both the time
+scale of the flux and the spatial scale at the controlled endpoint.
+
+\subsection{Control of the complete contour}
+Take $\zeta=-d-y\pm iy$ in \eqref{eq:cont}, $0<d\le d_0<m$,
+$y\ge0$. For small $h$ both $\sqrt{Q\pm\zeta}$ have real parts bounded
+below by $c\sqrt{1+y}$, by compactness for bounded $y$ and by the angles of
+the two rays at infinity. The prefactors from \eqref{eq:wkb} are bounded
+in \eqref{eq:cont}. Replacing $Q$ by $V$ in the roots changes the real
+exponents by at most a constant since the root error is $O(h/\sqrt{1+y})$.
+Write
+\[
+ g_1=\re(\sqrt{V-\zeta}-\sqrt{V+\zeta}),\qquad
+ g_2=\re\sqrt{V-\zeta}-p .
+\]
+For $k$ the real phase before division by $h$ is
+$t\re\zeta+\int_0^L g_1$. For $r$ with $a>0$ it is
+\begin{equation}\label{eq:realp}
+ t\re\zeta+\int_0^x g_2+\int_x^L g_1.
+\end{equation}
+Thus we can treat $k$ by putting $x=0$ in \eqref{eq:realp}.
+
+For $q>0$ the two elementary inequalities
+\begin{equation}\label{eq:root}
+ \re\sqrt{1+(1-i)q}<1+q/2,\qquad
+ \re\sqrt{1-(1-i)q}>1-q/2
+\end{equation}
+follow by using $(\re\sqrt z)^2=(|z|+\re z)/2$. After squaring the
+remaining comparison, the positive differences are $q^3+q^4/4$ and
+$q^3-q^4/4$, respectively, with only $q<2$ needed for the latter.
+At $d=0$ this gives $g_1<y/p$ and $g_2<y/(2p)$ for $y>0$.
+
+For $D_0=d+y$ small the expansions are
+\[
+ g_1=\frac{D_0}{p}+\frac{D_0^3-3D_0 y^2}{8p^5}+O(D_0^5),
+ \qquad g_2=\frac{D_0}{2p}+O(D_0^2).
+\]
+Since $D_0^3-3D_0 y^2=d^3+3d^2y-2y^3\le C d^3-y^3$, for all sufficiently
+small $d$ and all $y\ge0$,
+\[
+ g_1\le D_0/p+Cd^3-c_1\min(y^3,y),\qquad
+ g_2\le D_0/p-c_1D_0-c_1\min(y^3,y).
+\]
+Indeed, away from zero on a compact set we use the strict inequalities at
+$d=0$, and at infinity the roots are $O(\sqrt y)$. It follows that
+\eqref{eq:realp} is bounded above by
+\begin{equation}\label{eq:global}
+ -(t-\tau)(d+y)+Cd^3-c_2\min(y^3,y)-c_2 x(d+y).
+\end{equation}
+With $T>\tau$ and a sufficiently small fixed $d>0$, integration gives
+$\|K_T\|_{\HS}=O(e^{-\gamma/h})$ and the same bound for $\|R_T\|_{\HS}$
+if $a>0$, for some $\gamma>0$. The bounds hold uniformly on compact
+subsets of $T>\tau$.
+
+\subsection{Simultaneous limits in the two kernels}
+For $\delta>0$ write $(D_\delta^{\,t}g)(u)=\sqrt{\delta}\,g(\delta u)$
+on $\HH$, and let $D_\delta^{\,0}$ denote the isometry from $L^2(0,L)$ to
+$\HH$ given by the same dilation and zero extension. The superscript $0$
+indicates the spatial endpoint. For $a>0$ write $a_0=a(0)$.
+
+\begin{proposition}\label{prop:airy}
+Let $T_h=\tau+\ell b_h$ with $b_h\to b\in\R$. In Hilbert--Schmidt norm
+we have
+\begin{equation}\label{eq:airyops}
+ \begin{split}
+ D_\ell^{\,t} K_{T_h}(D_\ell^{\,t})^*&\longrightarrow\Air_b,\\
+ D_{a_0\ell}^{\,0} R_{T_h}(D_\ell^{\,t})^*
+       &\longrightarrow a_0^{-1/2}\Air_b\qquad (a>0).
+ \end{split}
+\end{equation}
+For $a>0$, in trace norm,
+\begin{equation}\label{eq:airygram}
+ D_{a_0\ell}^{\,0}\G_{h,T_h}(D_{a_0\ell}^{\,0})^*
+ \longrightarrow a_0^{-1}\Air_b^2(I-\Air_b^2)^{-1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+We first rescale the integrals and then prove the strict contraction
+needed to pass to the inverse in \eqref{eq:gram}.
+
+\noindent\textbf{Step 1. Convergence of the kernels.}
+Set $\zeta=h w/\ell$, $w=-1-|v|+iv$, $v$ increasing on $\R$.
+This is the path with $d=h/\ell$. Since $d^3/h$ is constant,
+\eqref{eq:global} implies for $s,X\ge0$
+\begin{equation}\label{eq:airyenv}
+ \ell |k(T_h+\ell s)|\le C e^{-s},\qquad
+ \ell |r(T_h+\ell s,a_0\ell X)|\le C e^{-s-c_3X}\quad(a>0).
+\end{equation}
+In fact for $y=d|v|\le1$ the remaining integrand is bounded by a constant
+times $e^{-c|v|^3+C|v|}$, and for $y\ge1$ by $e^{-c|v|/\ell+C|v|}$.
+
+For fixed $w$, \lemref{lem:wkb} gives, with $p_h=\sqrt{Q}$,
+\[
+ B(w/\ell)=(1+o(1))\exp\left(
+ \frac{-\tau_h\zeta-\beta_h\zeta^3+O(|\zeta|^5)}{h}\right),\quad
+ \tau_h=\int_0^L p_h^{-1},\quad \beta_h=\tfrac18\int_0^L p_h^{-5}.
+\]
+Here $\tau_h=\tau+O(h)$ and $3\beta_h h^2/\ell^3\to1$. Thus
+$e^{(T_h+\ell s)w/\ell}B(w/\ell)\to e^{(b+s)w-w^3/3}$. For fixed $X>0$
+and $x=a_0\ell X$, $a>0$, we also have
+\[
+ e^{-F(x)/h}Y(x,-\zeta)\longrightarrow a_0^{-1} e^{Xw}.
+\]
+Indeed the reflected exponential in \eqref{eq:wkb} is negligible since
+$x/h\to\infty$. The linear term of $h^{-1}\int_0^x(\sqrt{Q+\zeta}-p)$
+is $x\zeta/(2hp(0))=Xw$, with total error
+$O(x+x|\zeta|^2/h+x^2|\zeta|/h)=o(1)$.
+
+The Airy integral in this orientation is
+\begin{equation}\label{eq:airyint}
+ \Ai(s)=\frac1{2\pi i}\int_{-1-|v|+iv,\ v\uparrow} e^{sw-w^3/3}\dd w.
+\end{equation}
+Changing $w$ to $-w$ and deforming inside the decay sectors gives the
+standard contour \cite[\S9.5(ii)]{DLMF}. The rescaled kernels are $\ell k$
+and $\sqrt{a_0}\ell r$ with the indicated arguments. Dominated convergence
+on the path and then in the two kernel variables, using
+\eqref{eq:airyenv}, proves \eqref{eq:airyops}. The exceptional value at
+$X=0$ has measure zero.
+
+\noindent\textbf{Step 2. The Airy transform on a half-line.}
+Integral \eqref{eq:airyint} defines an entire function with exponential
+decay to the right in each fixed horizontal strip. Its Fourier transform
+on $\R$ is $e^{i\xi^3/3}$. To see this, move the contour to
+$w=-\epsilon+i\xi$, $\epsilon>0$. The connecting segments tend to zero
+since $\re(-w^3/3)=u^3/3-u\xi^2$ for $u=-\re w\in[\epsilon,1+|\xi|]$.
+Pairing with a smooth compactly supported test function of $s$ permits
+$\epsilon\downarrow0$ by rapid Fourier decay, uniformly after multiplication
+of the test by $e^{-\epsilon s}$. Hence the full-line map
+$f\mapsto\int_\R\Ai(x+y)f(y)\dd y$ is unitary, by reflection and Plancherel.
+
+For $f\in\HH$ extended by zero, its full-line output is entire by the decay
+in strips. The operator $\Air_b$ restricts that output to $[b,\infty)$ and
+translates. It is Hilbert--Schmidt, self-adjoint and injective, since
+vanishing on a half-line implies vanishing everywhere. Its norm is below
+one, since otherwise a maximizing unit vector would have output zero on
+$(-\infty,b)$, again impossible. This also proves strict decrease of the
+norm by testing a maximizing vector for the shorter output interval on
+the longer one. Continuity and the limit zero at $+\infty$ follow in
+Hilbert--Schmidt norm. At $-\infty$ the image norm for any fixed unit input
+tends to one.
+
+\noindent\textbf{Step 3. The quadratic form.}
+By \eqref{eq:airyops}, the time factors $(I-K_{T_h}^2)^{-1}$ after dilation
+converge in operator norm. Formula \eqref{eq:airygram} follows from
+\eqref{eq:gram} and $\|AB^*\|_{\trc}\le\|A\|_{\HS}\|B\|_{\HS}$.
+\end{proof}
+
+\begin{proof}[Proof of \thmref{thm:plus}]
+For finite $b$, take norms in \eqref{eq:airygram} and use the spectral
+theorem and $\|\G_{h,T}\|=C_h(T)^2$. The properties of $\alpha$ proved
+in \propref{prop:airy} give the two infinite limits by comparison with
+each fixed $b$ and monotonicity in $T$. More generally, for any family
+$T_h>0$ the cost remains bounded as $h\downarrow0$ if and only if
+$(T_h-\tau)/\ell$ is bounded below for small $h$. It tends to zero if and
+only if this scaled difference tends to $+\infty$.
+\end{proof}
+
+\subsection{The positive-drift rate for later times}
+We next prove the first line of \eqref{eq:rate} for $T>\tau$. The
+maximizer of $Td-D_+(d)$ may lie at $m$, where an expansion about a fixed
+complex saddle would meet the bottom of the spectrum. For the lower bound
+we tilt the exact product \eqref{eq:blaschke} and test its distributional
+limit. This does not require resolving individual low eigenvalues.
+
+\begin{proposition}\label{prop:late}
+If $a>0$ and $T>\tau$, then
+\[
+ \lim_{h\downarrow0}h\log C_h(T)
+   =\min_{0\le d\le m}\big(D_+(d)-Td\big).
+\]
+\end{proposition}
+\begin{proof}
+\noindent\textbf{Upper bound.}
+Fix $0<d<m$ with $D_+'(d)\le T$. On the contour of \eqref{eq:realp},
+apply \eqref{eq:root} with reference squares $V+d$ and $V-d$. This gives
+\[
+ \begin{aligned}
+ g_1&\le \sqrt{V+d}-\sqrt{V-d}
+       +\tfrac{y}{2}\big((V+d)^{-1/2}+(V-d)^{-1/2}\big),\\
+ g_2&\le \sqrt{V+d}-p+\tfrac{y}{2}(V+d)^{-1/2}.
+ \end{aligned}
+\]
+The second bound is at most the first. Thus for $t\ge T$ the phase in
+\eqref{eq:realp} is at most
+$D_+(d)-Td-(t-T)d+y(D_+'(d)-T)$, with additional linear decay for
+large $y$ by the sublinear growth of the roots. Integration of
+\eqref{eq:cont} and \eqref{eq:gram}, using $\|K_T\|\to0$, gives the
+limsup bound $D_+(d)-Td$. Strict convexity permits $d$ to approach the
+minimizer from the left even when it is $m$.
+
+\noindent\textbf{Lower bound.}
+We proceed from the tilted boundary kernel to a flux detectable immediately
+after $T$, and then estimate that flux in terms of the state at $T$.
+
+\noindent\textbf{Step 1. Choice of tilt.}
+Take $\eta>0$ and $t_0=T+\eta/2$. For small $h$ choose $0<d_h<E_1$ by
+\begin{equation}\label{eq:tilt}
+ \sum_j\left(\frac h{E_j-d_h}+\frac h{E_j+d_h}\right)=t_0 .
+\end{equation}
+The sum increases strictly to infinity. At fixed $0\le d<m$ its limit is
+$D_+'(d)$, by \eqref{eq:phase} and \eqref{eq:count}, the latter bounding
+the sum over $E_j>R$ by $C/\sqrt R$ for large $R$. In particular the
+limit at zero is $\tau$. Since $E_1\to m$, $d_h$ tends to the unique
+minimizer $d_*$ of $D_+(d)-t_0 d$ on $[0,m]$. For each $0<d<d_*$,
+$B(-d_h/h)\ge B(-d/h)>0$ eventually by the product. By
+\eqref{eq:wkb} and continuity as $d\uparrow d_*$,
+\begin{equation}\label{eq:Btilt}
+ \liminf_{h\downarrow0} h\log B(-d_h/h)\ge D_+(d_*).
+\end{equation}
+
+\noindent\textbf{Step 2. A nonzero distributional test.}
+Put $a_j^h=h/(E_j-d_h)$ and $b_j^h=h/(E_j+d_h)$. On the open half-line
+$t>0$, in distributions,
+\begin{equation}\label{eq:ktilt}
+ \frac{e^{d_h t/h} k(t)}{B(-d_h/h)}
+ =\mathcal F^{-1}\left[\prod_j
+    \frac{1-i\xi b_j^h}{1+i\xi a_j^h}\right](t).
+\end{equation}
+For finite products this follows from partial fractions, omitting the
+mass at zero. Each residue in the truncated product has modulus bounded
+by that of the corresponding full residue, since the omitted factors
+have modulus greater than one at that pole. For fixed $h$ this gives
+convergence on positive compact time intervals by \eqref{eq:kr}.
+The Fourier multipliers have modulus at most one, giving distributional
+convergence as well.
+
+From every sequence $h\downarrow0$ we may extract a subsequence such
+that $a_j^h\to A_j\ge0$ for all $j$, with $\sum A_j\le t_0$.
+The $a_j^h$ decrease in $j$, so
+$\sum_{j>N}(a_j^h)^2\le t_0^2/(N+1)$, while
+$\sum_j (b_j^h)^2=O(h)$ since $\max b_j^h=O(h)$.
+Removing the linear phases by \eqref{eq:tilt} and using
+$\log(1+iu)-iu=O(u^2)$ near zero gives the pointwise multiplier limit
+\[
+ e^{-it_0\xi}\prod_j\frac{e^{i\xi A_j}}{1+i\xi A_j}.
+\]
+This is the Fourier transform of the law of
+$t_0+\sum_j A_j(X_j-1)$ for independent mean-one exponential random
+variables $X_j$. The series converges in $L^2$. Every neighborhood of
+$t_0$ has positive probability, since finitely many $X_j$ can be close to
+one simultaneously and the independent tail has arbitrarily small variance.
+It follows by subsequence extraction that for any nonnegative
+$\psi\in C_c^\infty(T,T+\eta)$ with $\psi(t_0)>0$ the pairing of
+\eqref{eq:ktilt} with $\psi$ has strictly positive liminf. Positivity is
+used here only for the limiting laws.
+
+\noindent\textbf{Step 3. Transfer to an observed solution.}
+Let $\Pi_\E$ be the orthogonal projection in $\HH$ onto $\E$ and set
+$q=J\Pi_\E(h^{-1/2}\mathbf1_{[0,h]})$. Then $\|q\|\le1$ and by
+\eqref{eq:images}, $q(t)=h^{-1/2}\int_0^h k(t+u)\dd u$ for $t>0$.
+Pairing $e^{d_h t/h}q(t)/(\sqrt h B(-d_h/h))$ with $\psi$ amounts to
+testing \eqref{eq:ktilt} against
+$\int_0^1 e^{-d_h v}\psi(\cdot-hv)\dd v$. These test functions converge
+in $C_c^\infty$ to a positive multiple of $\psi$, and the multipliers are
+uniformly bounded. Thus for $\delta>0$ small enough that
+$\supp\psi\subset(T+\delta,T+\eta)$,
+\begin{equation}\label{eq:qt}
+ \|q\|_{L^2(T+\delta,T+\eta)}
+ \ge c_\psi\sqrt h\,B(-d_h/h)e^{-d_h(T+\eta)/h}.
+\end{equation}
+
+For finite fluxes there is a polynomial bound
+\begin{equation}\label{eq:trans}
+ \|h z_x(\cdot,0)\|_{L^2(T+\delta,T+\eta)}
+ \le C_{\delta,\eta} h^{-1/2}\|z(T)\|.
+\end{equation}
+Indeed, starting the adjoint at time $T$, the energy inequality gives
+$\sup\|z\|^2+h\int\|z_x\|^2\le C_\eta\|z(T)\|^2$ up to $T+\eta$.
+Choose a time in $(T,T+\delta)$ with $\|z_x\|^2\le
+C_{\delta,\eta}h^{-1}\|z(T)\|^2$. From that time, testing by $-z_{xx}$
+and bounding the lower-order terms by
+$h\|z_{xx}\|^2/2+Ch^{-1}(\|z_x\|^2+\|z\|^2)$ gives
+$\int_{T+\delta}^{T+\eta}\|z_{xx}\|^2\le C_{\delta,\eta}h^{-3}\|z(T)\|^2$.
+The trace inequality gives \eqref{eq:trans}. Combining with
+\eqref{eq:obs} bounds its right side by
+$C_{\delta,\eta}h^{-1/2} C_h(T)\|q\|_{L^2(0,T)}$. By density the resulting
+flux inequality holds for $q\in\E$, hence for \eqref{eq:qt}.
+Using \eqref{eq:Btilt} yields
+$\liminf h\log C_h(T)\ge D_+(d_*)-(T+\eta)d_*$.
+Let $\eta\downarrow0$. Continuity of the minimum on the compact interval
+gives the required lower bound.
+\end{proof}

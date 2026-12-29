@@ -1,0 +1,337 @@
+\section{Finite-time interpolation before two transit times}\label{sec:short}
+
+Fix $0<T<\tau$. This includes every finite time when $a$ has a zero.
+For $m>0$ the norm of $K_T$ tends to one, by comparison of the flux tails
+in \eqref{eq:images} with the limits in \eqref{eq:airyops} as $b\to-\infty$.
+We estimate the expense of restriction to $(0,T)$ directly by solving
+the moment problem on this interval. An analytic function will serve
+twice, first in a necessary bound for all controls and then in constructing
+controls. Throughout Sections~\ref{sec:short} and \ref{sec:path} we may
+add a fixed constant to $c$ so that $W\ge1$, by \eqref{eq:shift}.
+In particular
+\begin{equation}\label{eq:Efloor}
+ E_j\ge h+h^2(j\pi/L)^2 .
+\end{equation}
+
+\subsection{The analytic function on a slit plane}
+For $g(t)=f(T-t)$ and $\mathcal F_g(z)=\int_0^T g(t)e^{-zt/h}\dd t$,
+the moment conditions in \eqref{eq:null} read
+\begin{equation}\label{eq:moment}
+ \mathcal F_g(E_j)=-c_j,\qquad c_j=e^{-TE_j/h}
+       \int_0^L y_0(x)e^{-F(x)/h}Y(x,E_j)\dd x.
+\end{equation}
+The zeros of $D$ specify where interpolation is required. We need to
+compensate for the growth of $D$ on the imaginary axis while leaving
+$\mathcal F_g$ the transform of a function supported in $[0,T]$.
+
+Take $\theta=T/2$, $\omega$ as in \eqref{eq:balance}, and set
+\begin{equation}\label{eq:slit}
+ \begin{gathered}
+ \mathcal D_\omega=\C\setminus\{iy:|y|\ge\omega\},\qquad
+ w(z)=\sqrt{\omega^2+z^2},\quad \re w>0,\\
+ \LL_T(z)=\theta w(z)-P-\int\log\frac{t_\omega+w(z)}{t}\dd\nu(t),
+ \qquad H_T(z)=-\theta z-\LL_T(z).
+ \end{gathered}
+\end{equation}
+The integral is analytic in $\mathcal D_\omega$ by \eqref{eq:phase};
+on $E\ge0$ we recover \eqref{eq:H}. Direct differentiation gives
+\begin{equation}\label{eq:Lder}
+ \LL_T'(z)=z\int\frac{\dd\nu(t)}{t_\omega(t_\omega+w(z))},
+ \qquad \LL_T(E)\ge\LL_T(0)\quad(E\ge0).
+\end{equation}
+On the imaginary axis
+\begin{equation}\label{eq:match}
+ \re A(iy)+\re\LL_T(iy)\le0,
+ \qquad\text{with equality on both banks of }|y|\ge\omega .
+\end{equation}
+On a cut, $|t_\omega+w(iy)|^2=t^2+y^2$. On the gap $|y|<\omega$,
+the negative of the left side is
+\[
+ \int\left(\operatorname{artanh}\frac{w(iy)}{t_\omega}
+                      -\frac{w(iy)}{t_\omega}\right)\dd\nu(t)\ge0,
+\]
+using $t_\omega^2-w(iy)^2=t^2+y^2$ and \eqref{eq:balance}.
+At $t=0$ the logarithmic singularity is integrable even for $m=0$
+by the bound in \eqref{eq:phase}. Globally we have
+\begin{equation}\label{eq:Lend}
+ \re\LL_T(z)\ge\theta|\re z|-C(1+\sqrt{|z|}).
+\end{equation}
+Indeed $\re w(z)\ge|\re z|$ by the square root formula, and the real
+part of the logarithmic integral is bounded by
+$\int\log(1+C(1+|z|)/t)\dd\nu(t)$, which equals
+$A(C(1+|z|))-P$. The estimates are uniform for durations in compact
+subsets of $(0,\tau)$.
+
+We give determinant estimates including the region near zero energy,
+where the strictly positive root hypothesis of \lemref{lem:wkb} may fail.
+For each fixed $y_{\min}>0$, that lemma gives
+\begin{equation}\label{eq:Docut}
+ |D(iy)|\asymp(1+|y|)^{-1/2} e^{\re A(iy)/h},\qquad |y|\ge y_{\min} .
+\end{equation}
+Here $\sqrt{Q-iy}$ has real part at least $c_{y_{\min}}\sqrt{1+|y|}$,
+the perturbation $hW$ changes the logarithm of the modulus by $O(1)$,
+and $\re A(-iy)=\re A(iy)$.
+For $|y|\le y_{\min}$ we have
+\begin{equation}\label{eq:Dzero}
+ h\log|D(iy)|\le\re A(iy)+o(1)\quad\text{uniformly},\qquad
+ h\log D(0)\longrightarrow P .
+\end{equation}
+For the first assertion, put $q=Q-iy$ and $l=|q|^{1/2}$. The system for
+$(lY,hY_x)$ after multiplying its derivative by $h$ has matrix with rows
+$(hl'/l,l)$ and $(q/l,0)$. Without its diagonal entry the largest
+eigenvalue of the Hermitian part is $|l+\overline q/l|/2=\re\sqrt q$.
+The diagonal term is $O(\sqrt h)$ since
+$|V'|\le C\sqrt V$ and $Q\ge V+h$. Also $l\ge\sqrt h$ and
+$|\sqrt q-\sqrt{V-iy}|\le C\sqrt h$. Integrating the norm bound proves
+the first assertion. For the lower bound at zero use a fixed partition
+and replace $Q$ on each interval by the minimum of $V$ there. The two
+components $(Y,hY_x)$ at zero energy remain nonnegative, and the integral
+equation gives componentwise comparison. For constant potential $q\ge0$
+and interval length $l$ the propagation matrix has diagonal entries
+$\cosh(\sqrt q\,l/h)$ and upper right entry $\sinh(\sqrt q\,l/h)/\sqrt q$,
+with the latter equal to $l/h$ for $q=0$. The upper right entry on the
+first interval and the diagonal entries thereafter give the lower sum
+for $\int p$ in the limit of $h\log D(0)$. Refining the partition proves
+\eqref{eq:Dzero}.
+
+\subsection{A necessary inequality retaining the residue signs}
+The moment conditions impose a bound on a linear combination of all
+residues. The following analytic factor ensures convergence on large arcs.
+\[
+ k_0(z)=(1+w(z))^{-4}\exp\big(-(1+w(z))^{3/4}\big).
+\]
+It is positive on the real axis. Define the spatial function
+\begin{equation}\label{eq:dualtest}
+ N_h(x)=e^{-F(x)/h}\sum_j k_0(E_j)e^{H_T(E_j)/h}
+                           \frac{Y(x,E_j)}{D'(E_j)} .
+\end{equation}
+Then
+\begin{equation}\label{eq:dualbound}
+ C_h(T)\ge c_T\|N_h\|_{L^2(0,L)}
+\end{equation}
+for small $h$. To prove this integrate the meromorphic function
+\[
+ k_0(z)\,\frac{e^{(\theta z-\LL_T(z))/h}\mathcal F_g(z)}{D(z)}
+\]
+over the truncated slit plane. On the two banks of each cut the modulus
+is at most $C_T\|g\|(1+|y|)^{-7/2}$ by \eqref{eq:match} and
+\eqref{eq:Docut}. Small arcs around the tips give zero in the limit.
+On large circles chosen as in \eqref{eq:circle},
+$|e^{\theta z/h}\mathcal F_g(z)|\le\sqrt T\|g\|e^{\theta|\re z|/h}$.
+By \eqref{eq:Lend}, the remaining growth for fixed $h$ is bounded by
+$\exp(C_h\sqrt{|z|}\log(2+|z|))$ before multiplication by $k_0$.
+Since $\re(1+w)^{3/4}\ge\cos(3\pi/8)|1+w|^{3/4}$ the circle integrals
+tend to zero. The sum of residues is $-\int_0^L y_0 N_h$ by
+\eqref{eq:moment}. It converges absolutely by \eqref{eq:res},
+\eqref{eq:rellich} and $H_T(E)\le-\theta E-\LL_T(0)$. Taking the infimum
+over controls and then the supremum over unit data proves \eqref{eq:dualbound}.
+
+\subsection{An entire multiplier with the prescribed duration}
+To construct controls at the same exponential scale as \eqref{eq:dualtest}
+we realize $\LL_T$ as a logarithmic potential. For $y\ge\omega$ put
+\begin{equation}\label{eq:sigma}
+ \sigma_T(y)=\frac{y\sqrt{y^2-\omega^2}}{\pi}
+          \int\frac{\dd\nu(t)}{t_\omega(t^2+y^2)} .
+\end{equation}
+Then $0\le\sigma_T\le\theta/\pi$, with strict positivity for $y>\omega$
+and limit $\theta/\pi$ at infinity by \eqref{eq:balance}. We have
+\begin{equation}\label{eq:logpot}
+ \LL_T(z)-\LL_T(0)
+ =\int_\omega^\infty\log(1+z^2/y^2)\sigma_T(y)\dd y,\qquad z\in\mathcal D_\omega .
+\end{equation}
+For $z>0$ differentiate the integral and set $u=\sqrt{y^2-\omega^2}$.
+Partial fractions give
+\[
+ \int_0^\infty\frac{2u^2\dd u}{\pi(u^2+c^2)(u^2+d^2)}=\frac1{c+d}
+ \quad(c,d>0).
+\]
+Taking $c=t_\omega$, $d=w(z)$ yields \eqref{eq:Lder}. Both sides
+of \eqref{eq:logpot} vanish at zero and are analytic. The real part
+extends continuously to the cuts by local integrability of the logarithm
+against the bounded density.
+
+Choose $y_n>\omega$ by $\int_\omega^{y_n}\sigma_T(y)\dd y=nh$ for $n\ge1$.
+Define
+\begin{equation}\label{eq:M}
+ \mathfrak m_{h,T}(z)=e^{\LL_T(0)/h}\prod_{n\ge1}(1+z^2/y_n^2).
+\end{equation}
+Since $y_n\ge n\pi h/\theta$, this is entire of exponential type at most
+$\theta/h$. Indeed for $r=|z|$ the logarithm of the product in modulus
+is bounded by
+$\int_0^\infty\log(1+(r\theta/(\pi h u))^2)\dd u=r\theta/h$,
+by monotonicity and integration by parts.
+
+\begin{lemma}\label{lem:mult}
+Write $\mathfrak m=\mathfrak m_{h,T}$. Uniformly for durations in a
+compact subset of $(0,\tau)$ there are constants $C,N$ such that
+\begin{align}
+ (1+E^2/\omega^2)^{-1} e^{\LL_T(E)/h}
+  &\le\mathfrak m(E)\le e^{\LL_T(E)/h},\qquad E\ge0,\label{eq:Mreal}\\
+ |\mathfrak m(iu)|&\le C h^{-N}(1+|u|)^N e^{\re\LL_T(iu)/h},\quad u\in\R.
+       \label{eq:Mimag}
+\end{align}
+On compact subsets away from the cuts and in sectors
+$\re z\ge c|z|$ for fixed $c>0$ one has
+\begin{equation}\label{eq:Minv}
+ |\mathfrak m(z)|^{-1}\le C(1+|z|)^C e^{-\re\LL_T(z)/h}
+\end{equation}
+with constants depending also on the compact set or sector.
+\end{lemma}
+\begin{proof}
+The cumulative count of the $y_n$ differs from
+$h^{-1}\int_\omega^y\sigma_T$ by a number in $(-1,0]$.
+Integration by parts against a function of bounded variation tending
+to zero therefore has error at most its total variation. For
+$\log(1+E^2/y^2)$ monotonicity gives the signed bounds \eqref{eq:Mreal}.
+For \eqref{eq:Mimag} take $u\ge0$ by symmetry. Replace
+$\log|1-u^2/y^2|$ by its maximum with
+$\log(h/(C_0(1+u)))$, for a large constant $C_0$. This only increases
+the discrete sum, and the variation is $O(\log(C(1+u)/h))$ since the
+function is monotone on either side of $u$. Where the function changes,
+$y\asymp u$ and $|y-u|\le C h$. The integral of the change against
+$\sigma_T/h$ is bounded by
+$Ch^{-1}\int_{-Ch}^{Ch}\log(Ch/|t|)\dd t=O(1)$.
+Equations \eqref{eq:logpot} and \eqref{eq:M} yield \eqref{eq:Mimag}.
+
+For \eqref{eq:Minv} the variation in $y$ of $\log|1+z^2/y^2|$ is
+bounded on the stated compact sets. In the sector we have
+$|y^2+z^2|\ge c'(y^2+|z|^2)$, and the absolute derivative is at most
+$C|z|^2/(y(y^2+|z|^2))$, of integral $O(\log(2+|z|))$.
+The same variation argument proves the result.
+\end{proof}
+
+\subsection{The interpolating control}
+We reserve a small part of the duration for polynomial decay on the
+imaginary axis. Take an integer $k>N+4$ with $N$ as in
+\lemref{lem:mult} on a fixed compact neighborhood of $T$ in $(0,\tau)$.
+For small $h$ let $S=T-2kh$ and use the multiplier at duration $S$.
+Define
+\begin{equation}\label{eq:inter}
+ \begin{split}
+ \mathcal M_h(z)&=\mathfrak m_{h,S}(z)(\sinh z/z)^k,\\
+ F_j(z)&=e^{-\theta(z-E_j)/h}
+    \frac{D(z)}{(z-E_j)D'(E_j)}
+    \frac{\mathcal M_h(z)}{\mathcal M_h(E_j)} .
+ \end{split}
+\end{equation}
+The function $F_j$ is entire with $F_j(E_i)=\mathbf1_{\{i=j\}}$.
+The centered function $e^{\theta z/h}F_j(z)$ has type at most
+$S/(2h)+k=\theta/h$ by \eqref{eq:Y} and \eqref{eq:M}.
+By \eqref{eq:match} at duration $S$, \eqref{eq:Docut},
+\eqref{eq:Dzero} and \eqref{eq:Mimag},
+\begin{equation}\label{eq:common}
+ \|D(iu)\mathcal M_h(iu)\|_{L^2(\R,du)}\le e^{o(1)/h}.
+\end{equation}
+The left side stays finite because $|\sin u/u|\le\min(1,|u|^{-1})$.
+Since $|iu-E_j|\ge h$ by \eqref{eq:Efloor}, $F_j(iu)$ is bounded and
+square integrable.
+
+Consequently $F_j=\mathcal F_{g_j}$ for some $g_j\in L^2(0,T)$.
+For completeness the support assertion follows by a contour shift.
+For fixed $h,j$ let $G_j=e^{\theta z/h}F_j(z)$. For every $\delta>0$,
+\[
+ |G_j(z)|\le C_\delta e^{(\theta/h+\delta)|\re z|}.
+\]
+On the right apply the maximum principle in each quadrant to
+$e^{-(\theta/h+\delta)z}G_j(z)$. It is bounded on the two rays by
+the type and the imaginary-axis bound. To justify passage to infinity
+first multiply by $\exp(-\epsilon(e^{-i\varphi}z)^{3/2})$, with $\varphi$
+the angle of the quadrant bisector. The real part of the power is bounded
+below by $c|z|^{3/2}$ in the quadrant. Then let $\epsilon\downarrow0$.
+The left quadrants follow by reflection. In the inverse Fourier transform
+of $G_j(ih\xi)$, pair against a smooth test supported in $(\theta,\infty)$
+and shift $\re z$ to $-\infty$. The factor $\int e^{zt/h}\psi(t)\dd t$
+decays faster than any inverse power of $|z|$ times
+$e^{(\inf\supp\psi)\re z/h}$ there, by integration by parts. A sufficiently
+small $\delta$ gives zero. The opposite shift treats $(-\infty,-\theta)$.
+Translation by $\theta$ now gives $g_j$ supported in $[0,T]$ and equality
+of the entire transforms. The functions $g_j$ are real by conjugation
+symmetry.
+
+Plancherel gives $\|g_j\|^2=(2\pi h)^{-1}\int_\R |F_j(iu)|^2\dd u$.
+Since $(\sinh E)/E\ge1$, the lower bound in \eqref{eq:Mreal} yields,
+uniformly in $j$,
+\begin{equation}\label{eq:gjbound}
+ \|g_j\|\le e^{o(1)/h}(1+E_j)^2
+    \frac{\exp((\theta E_j-\LL_S(E_j))/h)}{|D'(E_j)|}.
+\end{equation}
+Here and below the $o(1)$ in an exponential upper bound may absorb powers
+of $h^{-1}$. Since $\LL_S(E)\ge\LL_S(0)$, \eqref{eq:res},
+\eqref{eq:rellich}, Sobolev embedding and \eqref{eq:count} give absolute
+convergence of $-\sum_j c_j g_j$ in $L^2(0,T)$ for each small $h$.
+This is a time-reversed null control by \eqref{eq:moment}. Up to a minus
+sign its kernel as a map from initial data to controls is
+\begin{equation}\label{eq:source}
+ \mathcal C_h(x)=e^{-F(x)/h}\sum_j e^{-TE_j/h}Y(x,E_j)g_j
+       \ \in L^2(0,T),\qquad
+ C_h(T)\le\left(\int_0^L\|\mathcal C_h(x)\|^2\dd x\right)^{1/2}.
+\end{equation}
+The same bounds give convergence uniformly in $x$ at fixed $h$.
+For later use, the transform in time is
+\begin{equation}\label{eq:signed}
+ \begin{split}
+ \mathcal F_{\mathcal C_h(x)}(iu)
+  &=e^{-i\theta u/h}D(iu)\mathcal M_h(iu)\,\mathcal S_h(x,u),\\
+ \mathcal S_h(x,u)&=e^{-F(x)/h}\sum_j
+ \frac{e^{-\theta E_j/h}Y(x,E_j)}
+      {(iu-E_j)D'(E_j)\mathcal M_h(E_j)} .
+ \end{split}
+\end{equation}
+The common factor has subexponential norm by \eqref{eq:common}.
+Taking absolute values inside the series for $\mathcal S_h$ would in
+general lose the sharp bound for positive drift.
+
+\subsection{The last interval of negative drift}
+The estimates with absolute values are sharp where the weight grows all
+the way to $L$. For $a(L)\le0$ write
+\[
+ \Lambda_-(T)=-F(L)+\max_{m\le E\le v}\{H_T(E)-2d(E)\}.
+\]
+For the upper estimate suppose $a(L)<0$. Let $x_*$ be the last zero of
+$a$, or zero if $a<0$ everywhere. On $x_*\le x\le L$, \eqref{eq:res} and \eqref{eq:Z} give
+\begin{equation}\label{eq:sourceZ}
+ \frac{Y(x,E_j)}{D'(E_j)}
+       =-h w_j Z_h((L-x)/h,E_j).
+\end{equation}
+Here $-F(x)=-F(L)-\int_x^L p$. By \eqref{eq:prop},
+$\sqrt{(Q-E_j)_+}\le p+C\sqrt h$ since $E_j>0$. First choosing
+$\delta$ small and then taking $h\to0$ gives, uniformly in $j,x$ on the
+indicated range,
+\[
+ e^{-F(x)/h}\left|\frac{Y(x,E_j)}{D'(E_j)}\right|
+ \le h w_j \exp\big((-F(L)+o(1))/h\big).
+\]
+Use \eqref{eq:gjbound} in \eqref{eq:source}. On compact energies
+$-\theta E-\LL_S(E)\to H_T(E)$ uniformly. For larger energies the bound
+$-\theta E-\LL_S(0)$ controls the tail by \eqref{eq:count} and
+\eqref{eq:rellich}. Applying \eqref{eq:upw} to a maximal term on the
+compact part gives
+\begin{equation}\label{eq:negshort}
+ \limsup_{h\downarrow0}h\log\sup_{x_*\le x\le L}\|\mathcal C_h(x)\|
+ \le \Lambda_-(T).
+\end{equation}
+
+The matching lower estimate in fact holds whenever $a(L)\le0$.
+For $x=L-h\xi$ on a fixed small interval
+$\xi_0\le\xi\le2\xi_0$, we have
+$e^{-F(x)/h}\asymp e^{-F(L)/h}$.
+On any prescribed bounded energy interval $0\le E\le R$ the solution
+$Z_h(\xi,E)$ is bounded below by a positive constant for sufficiently
+small fixed $\xi_0$ by \eqref{eq:Z}. Thus by \eqref{eq:sourceZ} every
+term of \eqref{eq:dualtest} in this range has the same sign. Here
+\eqref{eq:sourceZ} is an identity independent of the sign of $a$. On the
+same spatial interval \eqref{eq:prop} bounds $|Z_h|$ uniformly for all
+$E\ge0$, so by the tail estimate just used the sum outside the range
+can be made exponentially small at any prescribed rate by taking $R$
+large first. Also $k_0$ is bounded below on $[0,R]$. For each
+$m<E<R$ as in \lemref{lem:weight}, the selected term there gives the
+exponent $-F(L)+H_T(E)-2d(E)$ as a lower bound on this spatial interval.
+Choose $R>v+1$ so the tail is negligible for $E\in[m,v+1]$.
+The interval length $h\xi_0$ costs only a power of $h$ in the norm.
+Right approximation and \eqref{eq:dualbound} give
+\begin{equation}\label{eq:neglo}
+ \liminf_{h\downarrow0}h\log C_h(T)\ge\Lambda_-(T),\qquad a(L)\le0.
+\end{equation}
+This settles the strict short-time case for $a<0$. For a negative last
+interval preceded by zeros, we still have to estimate the same control
+on the preceding part of the interval.

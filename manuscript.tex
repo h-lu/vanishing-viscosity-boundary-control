@@ -1,0 +1,3771 @@
+% The only figure is native TikZ. The build requires no EPS conversion.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{link}{RGB}{15,74,132}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  bookmarksnumbered=true,pdfencoding=auto,psdextra]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdftitle={Uniform boundary control times and critical costs for transport with vanishing viscosity},
+ pdfauthor={Haibo Lu}, pdfsubject={One-sided boundary null controllability with variable drift}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Rp}{\mathbb R_+}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\Bi}{\operatorname{Bi}}
+\newcommand{\Air}{\mathcal A}
+\newcommand{\HS}{\mathfrak S_2}
+\newcommand{\trc}{\mathfrak S_1}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\,d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\G}{\mathcal G}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\U}{\mathcal U}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\thmref}[1]{Theorem~\ref{#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{#1}}
+\newcommand{\propref}[1]{Proposition~\ref{#1}}
+\newcommand{\corref}[1]{Corollary~\ref{#1}}
+\title{Uniform boundary control times and critical costs for transport with vanishing viscosity}
+\author{Haibo Lu\\Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+% Begin sections/introduction.tex
+\begin{abstract}
+We study the unweighted $L^2$ cost of Dirichlet null control at the left
+endpoint of an interval for transport with vanishing viscosity and fixed
+smooth stationary real coefficients. When the drift has no zero on the
+closed interval, we determine the sharp time for bounded cost as the
+viscosity $h$ vanishes. We prove attainment and compute the limiting cost.
+For positive drift the threshold is twice the transit time. A truncated Airy transform gives a strictly positive limit there
+and the profile on the time scale $h^{2/3}$.
+For negative drift a maximum over energies determines the time. The
+critical limit is positive exactly when the maximizing set has positive
+Lebesgue measure. We realize every nonempty compact subset of $[47/50,1]$
+as the maximizing set for a smooth negative drift. We compute the
+logarithmic rate at every positive time, including for drifts with zeros.
+\end{abstract}
+
+\section{Introduction}
+
+How much time does a small diffusion add to the time needed to clear an
+interval by transport? Coron and Guerrero \cite{CG} posed this question for
+a constant velocity and a control at one endpoint. See also
+\cite[\S3, Open Problem~5]{Coron}. Koike and Laheurte
+\cite[Theorems~1.3 and 1.4]{KL} determined the two uniform times. For
+positive velocity they left open whether the cost stays bounded at equality
+\cite[p.~5, first paragraph after Theorem~1.3]{KL}. We obtain a finite, strictly positive limit there.
+For variable drift we find two different laws for the cost at equality.
+For positive drift a universal integral operator describes the limit.
+For negative drift the variation of the speed determines whether the
+limit is zero or positive.
+
+Fix $L>0$ and real $a,c\in C^\infty[0,L]$, independent of $h$ and of time.
+The inequalities $a>0$ and $a<0$ refer to the entire closed interval.
+For $h,T>0$ consider
+\begin{equation}\label{eq:pde}
+ \begin{cases}
+ y_t+a(x)y_x+c(x)y=h y_{xx}, & 0<t<T,\quad 0<x<L,\\
+ y(t,0)=f(t),\quad y(t,L)=0, & 0<t<T,\\
+ y(0,x)=y_0(x), & 0<x<L .
+ \end{cases}
+\end{equation}
+We use the unweighted norms and define
+\begin{equation}\label{eq:cost}
+ C_h(T)=\sup_{\|y_0\|_{L^2(0,L)}\le1}\ \inf_{y(T)=0}\|f\|_{L^2(0,T)},
+ \qquad T_{\rm u}=\inf\{T>0:\limsup_{h\downarrow0} C_h(T)<\infty\}.
+\end{equation}
+The inner infimum is over $f\in L^2(0,T)$ with terminal state zero
+by transposition as in \eqref{eq:null}. We use $\inf\varnothing=+\infty$.
+All limits involving $h$ below are as $h\downarrow0$ unless otherwise stated.
+The inviscid equation takes boundary values only at inflow. In particular
+the control disappears from the inviscid problem for $a<0$.
+
+\subsection{Uniform times and their attainment}
+For the drift we use the integrals
+\begin{equation}\label{eq:notation}
+ \begin{gathered}
+ p=|a|/2,\quad V=p^2,\quad m=\min_{[0,L]}V,\quad v=V(L),\\
+ F(x)=\tfrac12\int_0^x a,\quad P(x)=\int_0^x p,\quad P=P(L),\qquad
+ \tau=\int_0^L\frac{\dd x}{p(x)} .
+ \end{gathered}
+\end{equation}
+Thus $\tau$ is twice the transit time, possibly infinite. For $E\ge m$
+let $b(E)$ be the last point allowed at energy $E$ by the potential $V$.
+Define
+\begin{equation}\label{eq:action}
+ b(E)=\max\{x\in[0,L]: V(x)\le E\},\quad
+ d(E)=\int_{b(E)}^L\sqrt{V-E}\dd x,\quad
+ A(E)=\int_0^L\sqrt{V+E}\dd x .
+\end{equation}
+Only the interval to the right of $b(E)$ enters $d(E)$. For example, a
+local minimum can create a new component of the allowed set and a downward
+jump of $d$. For $a<0$ put
+\begin{equation}\label{eq:Tstar}
+ G(E)=P+A(E)-2d(E),\quad T_*=\max_{m\le E\le v}\frac{G(E)}{E},\quad
+ Z=\{E\in[m,v]:G(E)=T_* E\}.
+\end{equation}
+The maximum exists by the right continuity and monotonicity of $d$ proved
+in \secref{sec:rates}.
+
+It was known that $T_{\rm u}<\infty$ exactly when $m>0$.
+For the cost \eqref{eq:cost}, Laurent and L\'eautaud
+\cite[Definition~1.1, Remark~1.3 and Proposition~1.4]{LL} credit
+Guerrero and Lebeau \cite[Theorem~2]{GL} with long-time sufficiency
+and state that $C_h(T)\to\infty$ for $T<T_a=\tau/2$. A zero $x_0$, even at an
+endpoint, gives $\tau=\infty$ since $|a(x)|\le\|a'\|_\infty|x-x_0|$.
+This obstruction requires no assumption on the shape of $V$.
+We determine the infimum in \eqref{eq:cost} and prove boundedness at
+the infimum whenever it is finite.
+
+\begin{theorem}\label{thm:time}
+For every $h>0$ equation \eqref{eq:pde} is null-controllable at every
+$T>0$. The inviscid problem is null-controllable for all initial states
+exactly when $T\ge\tau/2$. The uniform time in \eqref{eq:cost} is
+\begin{equation}\label{eq:time}
+ T_{\rm u}=
+ \begin{cases}
+ \infty &\text{if }m=0,\\
+ \tau &\text{if }a>0,\\
+ T_*\ge\sqrt{2}\,\tau &\text{if }a<0 .
+ \end{cases}
+\end{equation}
+For fixed $0<T<T_{\rm u}$ the cost grows exponentially in $1/h$, and
+for $T>T_{\rm u}$ it decays exponentially. At every finite $T_{\rm u}$
+the cost converges to a finite limit. This limit is positive for $a>0$.
+For $a<0$ it is positive if and only if $Z$ has positive Lebesgue measure.
+\end{theorem}
+
+For the assertion on the inviscid equation, the multiplier along a
+characteristic is $\exp(-\int c\dd t)$ and never vanishes. If $m>0$,
+the interval has cleared by time $\tau/2$ with zero inflow. Before that
+time an open interval of starting points remains inside, independently of
+the inflow. If $m=0$, Lipschitz continuity gives $\tau=\infty$. For each
+finite duration there are interior trajectories staying in $(0,L)$ for
+that duration, by continuous dependence near an equilibrium, including an
+endpoint equilibrium. The set of such initial points contains an open
+interval.
+The remaining assertions follow from \propref{prop:gram},
+\thmref{thm:rate} and the two limits below.
+
+For $a=M\ne0$ constant, $m=v=M^2/4$ and $d(m)=0$. Formula
+\eqref{eq:time} gives $2L/M$ for $M>0$ and
+$(2+2\sqrt2)L/|M|$ for $M<0$. The latter case has $Z=\{m\}$. These
+times and the decay at negative-speed equality for $c=0$ were proved in
+\cite[Theorems~1.3 and 1.4]{KL}. We prove that the limit at equality
+is zero for every negative real analytic drift. Among smooth
+negative drifts with $m=9/10$, $v=1$ and strictly increasing $V$, every
+nonempty compact subset of $[47/50,1]$ can occur as $Z$
+(\thmref{thm:prescribe}).
+
+We also determine $\lim h\log C_h(T)$ locally uniformly for $T>0$
+(\thmref{thm:rate}). The sign of $a(L)$ selects between two formulas.
+When $a(L)\ge0$, it suffices to know $F(L)$ and the distribution of
+the values of $V$. When $a(L)<0$, the order of these values in space
+enters through $d(E)$. Even isospectral Dirichlet problems can then
+have different uniform times, as we show in \secref{sec:design}.
+
+\subsection{The critical limits}\label{ss:critical}
+For $a>0$ the extra time needed to change the limiting cost is of order
+$h^{2/3}$. Set
+\begin{equation}\label{eq:scale}
+ \begin{gathered}
+ \ell=\left(\frac38\int_0^L p^{-5}\dd x\right)^{1/3}h^{2/3},\qquad
+ \alpha(b)=\|\Air_b\|_{L^2(\Rp)\to L^2(\Rp)},\\
+ (\Air_b f)(u)=\int_0^\infty\Ai(b+u+v) f(v)\dd v .
+ \end{gathered}
+\end{equation}
+Here $\Ai$ is the Airy function decaying on the positive axis with its
+usual normalization.
+\begin{theorem}\label{thm:plus}
+Suppose $a>0$ and $T_h>0$. If $(T_h-\tau)/\ell\to b\in\R$, then
+\begin{equation}\label{eq:plus}
+ C_h(T_h)\longrightarrow
+ \frac{1}{\sqrt{a(0)}}\frac{\alpha(b)}{\sqrt{1-\alpha(b)^2}} .
+\end{equation}
+The function $\alpha$ is continuous and strictly decreasing from $1$ to
+$0$. The limits in \eqref{eq:plus} for $b=-\infty,+\infty$ are respectively
+$+\infty$ and $0$.
+\end{theorem}
+
+In particular $\sqrt{a(0)}\lim_{h\downarrow0}C_h(\tau)$ lies between
+$0.17753922$ and $0.17753923$ by the enclosure in
+Appendix~\ref{app:airy}. The square of $\Air_b$ has the familiar Airy
+kernel $\int_0^\infty\Ai(b+u+t)\Ai(b+v+t)\dd t$ of \cite[(4.5) and p.~166]{TW}.
+It is its largest eigenvalue that occurs in \eqref{eq:plus}.
+
+For $a<0$ a time shift of order $h$ changes the relative cost by a
+factor of order one.
+Define $W=c-a'/2$ and
+\begin{equation}\label{eq:rho}
+ \begin{split}
+ \Omega&=\{m<E<v:V'(b(E))>0\},\\
+ \rho(E)&=\frac{\sqrt{v-E}}{\pi}
+  \exp\left(-\int_{b(E)}^L\frac{W(x)}{\sqrt{V(x)-E}}\dd x\right),
+       \qquad E\in\Omega .
+ \end{split}
+\end{equation}
+For $E>0$ define a rank-one operator $U_E$ on $L^2(\Rp)$ by its kernel
+\begin{equation}\label{eq:U}
+ \begin{split}
+ U_E(\xi,u)&=B_0(E)e^{-p(L)\xi} S_{v-E}(\xi)e^{-Eu},\qquad
+ S_q(\xi)=\sum_{j=0}^\infty\frac{q^j\xi^{2j+1}}{(2j+1)!},\\
+ B_0(E)&=\frac{\exp\big(\tfrac12\int_0^L W(x)/\sqrt{V(x)+E}\dd x\big)}
+ {2[(V(0)+E)(v+E)]^{1/4}} .
+ \end{split}
+\end{equation}
+The function $S_q$ solves $S_q''=q S_q$ with initial data $(0,1)$.
+\begin{theorem}\label{thm:minus}
+Suppose $a<0$ and $s_h\to s\in\R$. Then $Z\setminus\Omega\subset\{v\}$ and
+\begin{equation}\label{eq:minus}
+ C_h(T_*+hs_h)\longrightarrow \|\U_s\|,\qquad
+ \U_s=\int_{Z\cap\Omega} e^{-sE}U_E\,\rho(E)\dd E .
+\end{equation}
+The integral converges in Hilbert--Schmidt norm. When $|Z|>0$, $\U_s$ has
+infinite rank.
+\end{theorem}
+For $a<0$ we obtain a relative equivalent for every sequence $T_h\to T_*$,
+including when $|Z|=0$. It determines the first time at which a given
+control budget suffices up to $o(h)$.
+
+For both signs we prove convergence in trace norm of the operators giving
+the minimum control energy after dilation of the initial data at one end.
+When $T_{\rm u}<\infty$, the cost for each fixed initial state tends to
+zero at $T=T_{\rm u}$. The worst initial states concentrate at the controlled
+end for $a>0$ and at the opposite end for $a<0$. The controls
+for these states also differ in time. In the first case the energy
+concentrates at time zero on the scale $\ell$. In the second case its
+normalized subsequential limits have support $[T_*-\tau,T_*]$.
+
+\subsection{Relation to earlier estimates and ideas of proof}
+Guerrero and Lebeau \cite[(2), (9), Property~2 and Theorem~2, (14)]{GL}
+prove exponential decay of the boundary cost for sufficiently long times
+under uniform backward exit. For $m>0$ the backward flow reaches an
+endpoint within $\tau/2$ and exits transversally. Thus any exit time
+$T_e>\tau/2$ works in Property~2. The exit
+endpoint need not be the controlled one. Their boundary multiplier can
+be taken to be one at $0$ and zero at $L$. The spatial $H^{-1/2}$ norm
+on the two-point boundary is equivalent to a Euclidean norm. Thus their
+$L^2$-in-time control bound for $H^{-1}$ data gives an upper bound for
+$L^2$ data by the continuous inclusion $L^2\hookrightarrow H^{-1}$.
+
+Their equation (2) has $c=0$. For the formulation with a lower-order term,
+see Laurent and L\'eautaud \cite[(1.9)--(1.10) and the paragraph after
+Definition~1.4]{LLgrad}. They state long-time uniform observability
+under the same exit condition for any nontrivial boundary observation.
+In their notation $f=2F$, $X=a\partial_x$ and
+$q=a'-c$. Their terminal $H^1_0$ estimate controls the $L^2$ norm, and
+the observed $H^{1/2}$ norm reduces to the absolute flux at $0$ up to a
+fixed factor. This gives the bound in \eqref{eq:obs} by duality.
+In the published version of \cite{LL} the finiteness
+statement and obstruction appear in Remark~3 and Proposition~4.
+Writing the uniform time as a minimum, as on p.~3 of the preprint,
+leaves the estimate at equality to be proved.
+
+The gap between transport time and uniform time occurs in other geometries.
+Laurent and L\'eautaud \cite[Theorems~1.2 and 1.3]{LLgrad} showed that
+the ratio can be arbitrarily large for observations of gradient flows
+with vanishing viscosity, and identified the geometric time for nonnegative
+solutions in their setting. The signed problem \eqref{eq:pde} permits
+cancellation between modes. For one-dimensional variable drift,
+\cite[Assumption~1.2, Theorems~1.5--1.7]{LL} gives lower bounds from
+localization and spectral interaction and an upper bound by moments.
+Their hypotheses vary with the bound. The full single-well assumption
+requires a positive potential, a unique critical point at a nondegenerate
+interior minimum, and different endpoint heights. In their notation $f'=a$ and $b=c$.
+Theorem~1.5 there uses only the second item of Assumption~1.2 among the
+four geometric conditions.
+Theorems~1.6 and 1.7 there require all four and $W=0$ in our notation.
+We allow arbitrary smooth $a,c$.
+For a single well and negative drift the spectral integral $\mathcal T_{E,0}$ of
+\cite[Theorem~1.6, (1.8)]{LL} occurs in our exact formula
+\eqref{eq:LL} with the spatial term from their Theorem~1.5.
+We discuss the role of the sign in the representation proposed in
+\cite[\S1.3.5]{LL}.
+
+For $m>0$ and sufficiently small $h$, we use the reflection of exponential
+sums in \cite[\S\S3 and 6]{KL} to obtain two operators. One measures the flux
+after time $T$ and the other gives the state at $T$. The loss in the
+denominator of the observation inequality tends to a nonzero operator at
+$\tau$. For $a>0$ the cubic term of a spectral determinant yields the
+same Airy transform for both operators, up to normalization. For $a<0$
+at $T_*$ this loss is exponentially small. The state near the uncontrolled
+endpoint depends instead on a positive sum of squared boundary derivatives.
+A local spectral average near the last allowed point avoids a gap assumption
+even when several wells are present.
+
+For $m>0$ and $T<\tau$ the norm of the operator measuring the lost
+flux tends to one. To treat $T<\tau$ also when $m=0$, we solve the moment
+problem directly on $(0,T)$. A fixed upward shift of $c$ ensures positive
+spectrum and preserves the logarithmic rate by \eqref{eq:shift}.
+We use entire interpolation, as in
+the moment method of Fattorini and Russell \cite{FR} and its application to
+vanishing viscosity by Glass \cite[\S\S3.2--3.4]{Glass}. Lissy
+\cite[Theorem~1.1 and \S\S2--3]{Lissy} obtained the exact fast-control
+exponent for the heat equation with $H^{-1}$ initial data using a constraint
+on the growth of entire functions. Here an analytic function on a slit plane
+yields both a multiplier and a dual test adapted to $V$. A single contour
+retains the signs of the residues for sources at every spatial point.
+
+\paragraph{Organization.}
+Section~\ref{sec:red} proves the finite-time identity used to pass from
+kernel limits to optimal costs. Section~\ref{sec:rates} states the rate
+formula and prepares the propagation estimates.
+Section~\ref{sec:plus} proves \thmref{thm:plus} and the late-time rate for
+positive drift. Sections~\ref{sec:minus} and \ref{sec:end} use boundary
+spectral measures to treat negative drift and prove \thmref{thm:minus}.
+Sections~\ref{sec:short} and \ref{sec:path} prove the short-time estimates
+and complete Theorems~\ref{thm:rate} and \ref{thm:time}.
+Section~\ref{sec:profiles} recovers the controls from the reflection and
+describes the singular vectors of largest cost.
+Section~\ref{sec:design} studies which sets $Z$ can occur.
+Section~\ref{sec:disc} discusses the scope of the results.
+
+\paragraph{Conventions and notation.}
+We write $\Rp=(0,\infty)$ and $u_+=\max(u,0)$. Integrals without an
+indicated measure use Lebesgue measure. We take principal square roots
+and logarithms and use $\widehat f(\xi)=\int e^{-it\xi}f(t)\dd t$.
+Real operators may be complexified without changing their norms.
+We use $\|\cdot\|$ for the ambient $L^2$ norm or operator norm, and
+$\|\cdot\|_{\HS}$ and $\|\cdot\|_{\trc}$ for Hilbert--Schmidt and trace
+norms. Spatial dilations into $L^2(\Rp)$ are extended by zero outside the
+rescaled interval. Constants in estimates may depend on the fixed
+coefficients and on $L$.
+% End sections/introduction.tex
+% Begin sections/reduction.tex
+\section{An exact formula for the cost at finite time}\label{sec:red}
+
+The ratio of the terminal adjoint norm to the observed flux involves a
+restriction to $(0,T)$. We express the part of the flux lost under restriction
+and the terminal adjoint state in the same coordinates. This gives an identity
+for the full quadratic form of the least control norm.
+
+\subsection{The adjoint flux and transposition}\label{ss:dual}
+We first specify the terminal condition for the $L^2$ boundary data in
+\eqref{eq:pde}. In forward elapsed time the adjoint is
+$z_t=h z_{xx}+(az)_x-cz$ with zero Dirichlet values. Setting $z=e^{-F/h}u$
+gives
+\begin{equation}\label{eq:sch}
+ h u_t=-P_hu,\qquad P_h=-h^2\partial_x^2+V+hW,\qquad
+ W=c-a'/2,\qquad q(t)=h z_x(t,0)=h u_x(t,0).
+\end{equation}
+Write $Q=V+hW$. The Dirichlet realization of $P_h$ has compact resolvent.
+Let $E_j$ be its eigenvalues in increasing order, $j\ge1$, and $\phi_j$
+corresponding real orthonormal eigenfunctions. Uniqueness for the initial
+value problem gives simple eigenvalues and nonzero derivatives at each end.
+Put $\lambda_j=E_j/h$. The min--max principle gives
+$|E_j-h^2(j\pi/L)^2|\le\|Q\|_\infty$. Multiplication by $2x\phi_j'$ and
+integration by parts give
+\begin{equation}\label{eq:rellich}
+ L w_j=2h^2\int_0^L|\phi_j'|^2\dd x-\int_0^L x Q'|\phi_j|^2\dd x,
+ \qquad w_j=h^2|\phi_j'(L)|^2.
+\end{equation}
+Thus $w_j+h^2|\phi_j'(0)|^2\le C(1+|E_j|)$ for $0<h\le1$, by reflection
+at $L/2$ for the left derivative.
+
+Integration by parts for smooth data leads to the null condition
+\begin{equation}\label{eq:null}
+ \ip{y_0}{z(T)}+\int_0^T f(T-t)q(t)\dd t=0
+\end{equation}
+for all finite linear combinations of the $\phi_j$ as $u(0)$. We use real
+pairings for this identity. For fixed $h,T>0$, the flux of
+$u(0)=\sum u_j\phi_j$ satisfies
+$\|q\|_{L^2(0,T)}\le C_{h,T}\sum|u_j|\le C'_{h,T}\|u(0)\|_{H^1_0}$.
+Indeed, the time norm of $e^{-\lambda_j t}$ is $O_h(j^{-1})$ for large $j$,
+and the form norm after adding a constant is equivalent to the $H^1_0$ norm.
+Finite sums are dense in this space and multiplication by $e^{-F/h}$ is an
+isomorphism on it. The left side of \eqref{eq:null} therefore defines the
+terminal state in $H^{-1}$ by transposition. Its vanishing is equivalent to
+\eqref{eq:null}. No strong terminal trace for arbitrary inputs is required.
+
+Every flux in \eqref{eq:null} is a finite sum $q=\sum a_j e^{-\lambda_j t}$
+and determines its coefficients uniquely. Conversely, every such sum occurs.
+If the functional $q\mapsto-\ip{y_0}{z(T)}$ is bounded in $L^2(0,T)$,
+its Riesz representative in the closed span of the restricted fluxes,
+reversed in time, is the unique least norm control. For an unbounded
+functional no control exists. Thus
+\begin{equation}\label{eq:obs}
+ C_h(T)=\sup_{q\ne0}\frac{\|z(T)\|_{L^2(0,L)}}{\|q\|_{L^2(0,T)}}.
+\end{equation}
+
+\subsection{Reflection of the exponential family}
+Assume first $E_1>0$. The entire functions used to reflect the flux can
+be computed from a single initial value problem, even when eigenvalues are
+very close. Let
+\begin{equation}\label{eq:Y}
+ (P_h-z)Y(\cdot,z)=0,\quad Y(0,z)=0,\quad hY_x(0,z)=1,\qquad
+ D(z)=Y(L,z).
+\end{equation}
+Here and below a complex spectral parameter $z$ replaces the adjoint variable
+when it appears as an argument of $Y$ or $D$. At a zero $E_j$ of $D$,
+Green's formula applied to $Y,\partial_z Y$ gives
+\begin{equation}\label{eq:res}
+ h^2 Y_x(L,E_j)D'(E_j)=\int_0^L Y(x,E_j)^2\dd x,\qquad
+ \frac{Y(x,E_j)}{D'(E_j)}=h^2\phi_j'(L)\phi_j(x).
+\end{equation}
+In particular $1/D'(E_j)=h^3\phi_j'(0)\phi_j'(L)$. Applying Gronwall's
+inequality to $(Y,hY_x/\sqrt{1+|z|})$ bounds the solution by
+$C_h\exp(C_h\sqrt{|z|})$. We next verify the product for $D$ and
+the estimate needed to move contours.
+
+The product $D_0(z)=\prod_j(1-z/E_j)$ converges locally uniformly by the
+eigenvalue estimate after \eqref{eq:sch}. Take $R$ midway between
+consecutive high eigenvalues. On $|z|=R$ the $O_h(\sqrt R)$ factors with
+$E_j\le2R$ have modulus at least $c_h/(1+R)$ since the gaps tend to
+infinity at fixed $h$. For the others the logarithmic loss is at most
+$2R\sum_{E_j>2R}E_j^{-1}=O_h(\sqrt R)$. Thus
+\begin{equation}\label{eq:circle}
+ |D_0(z)|^{-1}\le C_h\exp(C_h\sqrt R\log(2+R))\qquad (|z|=R).
+\end{equation}
+The entire function $D/(D(0)D_0)$ has no zeros, so it equals $e^g$ with
+$g$ entire and $g(0)=0$. On these circles $\re g$ has mean zero and
+upper bound $O_h(\sqrt R\log R)$. Its mean absolute value is at most twice
+that bound. For every $n\ge1$,
+\[
+ \frac{g^{(n)}(0)}{n!}
+  =\frac{1}{\pi R^n}\int_0^{2\pi}\re g(Re^{it})e^{-int}\dd t
+  \longrightarrow0.
+\]
+Hence $D=D(0)D_0$. In particular
+\begin{equation}\label{eq:blaschke}
+ B(s)=\frac{D(hs)}{D(-hs)}=\prod_j\frac{\lambda_j-s}{\lambda_j+s},
+ \quad d_j=\mathop{\rm Res}_{s=-\lambda_j} B(s)
+ =-\frac1{B'(\lambda_j)}=-\frac{D(-E_j)}{hD'(E_j)}.
+\end{equation}
+
+We use the reflection underlying \cite[\S6.2]{KL}, with the product for
+\eqref{eq:sch}. In $L^2(\R)$ identify functions on $\Rp$ with their zero
+extensions. Set $\HH=L^2(\Rp)$ and
+$\E=\overline{\operatorname{span}}\{e^{-\lambda_j t}:j\ge1\}\subset\HH$.
+Define $J$ by $\widehat{Jq}(\xi)=B(i\xi)\widehat q(-\xi)$. This is a unitary
+involution since $B(i\xi)B(-i\xi)=|B(i\xi)|^2=1$. It maps $\E$ onto itself.
+Indeed, for a finite flux and a product truncated after all its indices,
+the Laplace transform of the reflected function is
+$B_N(s)\sum_j a_j/(\lambda_j-s)$. Its partial fractions have poles only
+at $-\lambda_1,\dots,-\lambda_N$ and no polynomial part. We pass to the
+limit by Plancherel and dominated convergence on $i\R$. Evaluation at
+$\lambda_j$ is continuous on Laplace transforms of $\HH$, so for $g=Jq$
+\begin{equation}\label{eq:reflect}
+ \int_0^\infty e^{-\lambda_j u}g(u)\dd u=-B'(\lambda_j)a_j.
+\end{equation}
+
+For $T>0$ let $K_T:\HH\to\HH$ and $R_T:\HH\to L^2(0,L)$ have kernels
+$k(T+v+u)$ and $r(T+u,x)$, with input variable $u$, where
+\begin{equation}\label{eq:kr}
+\begin{split}
+ k(t)&=\sum_j d_j e^{-\lambda_j t},\\
+ r(t,x)&=e^{-F(x)/h}\sum_j d_jY(x,E_j)e^{-\lambda_j t}\\
+       &=-e^{-F(x)/h}\sum_j D(-E_j)h\phi'_j(L)\phi_j(x)e^{-\lambda_j t}.
+\end{split}
+\end{equation}
+Both operators vanish on $\E^\perp$. They are Hilbert--Schmidt and
+continuous in that norm for $T>0$. The series are analytic for $\re t>0$,
+since \eqref{eq:rellich}, \eqref{eq:res}, the bound for $D$ and the
+one-dimensional Sobolev inequality bound the coefficients by $C_h e^{C_hj}$.
+By \eqref{eq:reflect},
+\begin{equation}\label{eq:images}
+ K_Tg=q(T+\cdot),\qquad R_Tg=z(T),\qquad g=Jq.
+\end{equation}
+The factor $Y$ in \eqref{eq:kr} occurs because the initial derivative in
+\eqref{eq:Y} gives unit flux. In particular $K_T$ is self-adjoint and
+contractive. Its norm is strictly below one. Otherwise compactness gives
+a unit vector $g\in\E$ for which $Jg$ vanishes on $(0,T)$. By density the
+first identity in \eqref{eq:images} holds for every $g\in\E$ and every
+positive time. The series for $K_\delta g$, $\delta>0$, thus give an analytic
+representative of $Jg$ on $(0,\infty)$, a contradiction.
+
+\subsection{The least control norm as a quadratic form}
+We can now keep the loss under restriction exactly. This is important when
+the norm of $K_T$ has a nonzero limit.
+\begin{proposition}\label{prop:gram}
+For every $h,T>0$ the linear map $M_{h,T}$ from $y_0$ to the least norm
+null control exists and is bounded. Write $\G_{h,T}=M_{h,T}^*M_{h,T}$.
+If $E_1>0$, then
+\begin{equation}\label{eq:gram}
+ \G_{h,T}=R_T(I-K_T^2)^{-1}R_T^*,\qquad
+ C_h(T)=\|R_T(I-K_T^2)^{-1/2}\|.
+\end{equation}
+The cost is continuous and nonincreasing in $T$. The same cost is obtained
+by taking the infimum over $C_c^\infty(0,T)$ null controls.
+\end{proposition}
+\begin{proof}
+If $E_1>0$, the squared norm of the functional for $y_0$ in
+\eqref{eq:null} equals
+\[
+ \sup_{0\ne g\in\E}\frac{|\ip{R_T^*y_0}{g}|^2}{\|g\|^2-\|K_Tg\|^2}.
+\]
+Indeed the images of finite sums under $J$ are dense in $\E$, and the
+denominator is equivalent to $\|g\|^2$. This proves boundedness, linearity
+by the minimum norm representation, and \eqref{eq:gram} by polarization.
+
+For later use the control itself, extended by zero to $\R$, is
+\begin{equation}\label{eq:optimal}
+ (M_{h,T}y_0)(t)=-\mathbf1_{(0,T)}(t)
+ \left[J(I-K_T^2)^{-1}R_T^*y_0\right](T-t).
+\end{equation}
+Indeed $z_0=(I-K_T^2)^{-1}R_T^*y_0\in\E$. By \eqref{eq:images},
+$\ip{Jz_0}{Jg}_{L^2(0,T)}=\ip{(I-K_T^2)z_0}{g}$ for $g\in\E$.
+This verifies \eqref{eq:null}, and $Jz_0$ is in the closed flux span
+after restriction.
+
+In general, choose $\kappa\ge0$ so $c+\kappa$ gives positive spectrum.
+This multiplies the adjoint and flux by $e^{-\kappa t}$. Using the shifted
+$J,K_T,R_T$ in the last quotient, replace $R_T$ by $e^{\kappa T}R_T$
+and the denominator by $\int_0^T e^{2\kappa t}|Jg(t)|^2\dd t$.
+The latter remains coercive locally in $T$ and is continuous in operator
+norm on $\E$. On any interval $[T_0,T_1]\subset(0,\infty)$ the restricted
+map $g\mapsto Jg|_{(T_0,T_1)}$ is compact by \eqref{eq:images}, and
+multiplication by the time cutoffs is strongly continuous. This proves the
+general assertion on boundedness and continuity. Zero extension past the
+null time gives monotonicity. We will also use
+\begin{equation}\label{eq:shift}
+ e^{-\kappa T} C_h(T;c)\le C_h(T;c+\kappa)\le C_h(T;c),
+\end{equation}
+which follows by multiplying the state and input by $e^{-\kappa t}$.
+
+For the assertion on smooth inputs let $S(t)$ be the free Dirichlet
+semigroup on states. It is analytic by conjugation and satisfies
+$\|S(t)\|\le e^{Ct}$ by the energy inequality. For $0<\delta<T$ take
+$\eta\in C_c^\infty(0,\delta)$ nonnegative of integral one. With controls
+extended by zero, use
+\[
+ f(t)=\int_0^\delta\eta(s)[M_{h,T-\delta}S(s)y_0](t-s)\dd s.
+\]
+Each delay gives a null control at $T$, so \eqref{eq:null} holds for the
+average. Differentiation in $t$ transfers by integration by parts to the
+smooth compactly supported $L^2$-valued map
+$s\mapsto\eta(s)M_{h,T-\delta}S(s)y_0$. Such derivatives of every order belong to $L^2$ by integration in $s$,
+and the support stays a positive distance from both ends. Hence
+$f\in C_c^\infty(0,T)$. Its norm is at most
+$e^{C\delta} C_h(T-\delta)\|y_0\|$. Letting $\delta\downarrow0$ proves
+the assertion.
+\end{proof}
+
+Later we move the contours of both kernels. For a path $\Gamma$ running
+upwards through $(-E_1,0)$, off the real line elsewhere, with straight ends
+in $\re\zeta\le-c_0|\zeta|$, $c_0>0$, we have
+\begin{equation}\label{eq:cont}
+ \binom{k(t)}{r(t,x)}=
+ \frac1{2\pi i h}\int_\Gamma e^{t\zeta/h}\frac{D(\zeta)}{D(-\zeta)}
+ \binom{1}{e^{-F(x)/h}Y(x,-\zeta)}\dd\zeta,\quad t>0.
+\end{equation}
+Here the negative poles lie to the left of the oriented path. Close to
+the left on the circles of \eqref{eq:circle}. The decay of $e^{t\zeta/h}$
+there dominates the bounds for $Y$, $D$ and $1/D$. The proof of
+\eqref{eq:circle} also gives the estimate at all large radii on rays
+separated from the real axis, hence absolute convergence on the straight
+ends. Taking residues gives \eqref{eq:kr}. This argument uses large
+gaps only at infinity for each fixed $h$.
+% End sections/reduction.tex
+% Begin sections/rates.tex
+\section{The cost on the exponential scale}\label{sec:rates}
+
+When finite, the uniform time in \thmref{thm:time} is the unique zero
+of the logarithmic rate of the cost.
+To state it for every positive duration, we use one integral transform of
+the distribution of $V$ and one spatial quantity, $d(E)$ from
+\eqref{eq:action}. We first describe how these enter the formula.
+
+\subsection{A time parameter determined by the spectrum}
+Let $\nu$ be the image of $dx\dd\xi/\pi$ on $[0,L]\times[0,\infty)$ under
+$(x,\xi)\mapsto V(x)+\xi^2$. Thus
+\begin{equation}\label{eq:phase}
+ \nu([0,t])=\frac{\Phi(t)}{\pi},\qquad
+ \Phi(t)=\int_0^L\sqrt{(t-V(x))_+}\dd x,\qquad
+ A(z)=P+\int\log(1+z/t)\dd\nu(t).
+\end{equation}
+Here $A(z)=\int_0^L\sqrt{V+z}\dd x$ off $(-\infty,-m]$ and the continuous
+value is used at $-m$. Indeed, for $z>0$ the derivative of the integral in
+\eqref{eq:phase} is
+$\pi^{-1}\int_0^L\int_0^\infty(V+z+\xi^2)^{-1}\dd\xi\dd x=A'(z)$.
+The bound $\nu([0,t])\le L\sqrt t/\pi$ gives continuity at zero, including
+when $m=0$. Analytic continuation and monotone convergence at $-m$ give
+\eqref{eq:phase}. In particular $\int t^{-1}\dd\nu=\tau/2$, possibly infinite.
+For a subinterval $I$ the subscript $I$ restricts the spatial integral in
+$\nu,A$ or $P$ to $I$.
+
+The measure $\nu$ also describes the eigenvalue count. Uniformly for
+$0<h\le1$ and $E\ge0$ we have
+\begin{equation}\label{eq:count}
+ h\#\{j:E_j\le E\}\le C(1+\sqrt E),\qquad
+ h\#\{j:E_j\le E\}\ \longrightarrow\ \Phi(E)/\pi .
+\end{equation}
+The bound follows from min--max. For the limit, partition $[0,L]$ into
+fixed intervals and use Dirichlet and Neumann bracketing with the maximum
+and minimum of $Q$ on each interval. For a constant potential the count
+differs by at most one from the interval length times
+$\sqrt{(E-Q)_+}/(\pi h)$. For a partition with $n$ pieces the resulting
+error in $h$ times the count is at most
+$nh+(L/\pi)\sqrt{h\|W\|_\infty+\max_I\operatorname{osc}_I V}$, since
+$|\sqrt{u_+}-\sqrt{v_+}|\le\sqrt{|u-v|}$. Let $h\to0$ and then refine
+the partition.
+In particular $E_1\to m$, since $\Phi(m+\epsilon)>0$ for all $\epsilon>0$.
+
+For $T>0$ put $\theta=T/2$. For $T<\tau$ choose $\omega>0$ by
+\begin{equation}\label{eq:balance}
+ \int\frac{\dd\nu(t)}{t_\omega}=\theta,\qquad
+ t_\omega=\sqrt{t^2+\omega^2}.
+\end{equation}
+The integral decreases continuously from $\tau/2$ to zero. For $T\ge\tau$
+put $\omega=0$. Define, for $E\ge0$,
+\begin{equation}\label{eq:H}
+ H_T(E)=P+\int\log\frac{t_\omega+\sqrt{\omega^2+E^2}}{t}\dd\nu(t)
+          -\theta(E+\sqrt{\omega^2+E^2}).
+\end{equation}
+For $T\ge\tau$ this is $A(E)-TE$. For $T<\tau$ the difference
+\begin{equation}\label{eq:g}
+ g(T)=H_T(0)-P
+     =\int\left(\arsinh(\omega/t)-\omega/t_\omega\right)\dd\nu(t)
+\end{equation}
+is strictly positive, as follows by differentiation of the integrand with
+respect to $\omega$. The value of $g(T)$ for $T\ge\tau$ is zero.
+
+\subsection{Two variational formulas}
+The sign at the uncontrolled end selects which extremum occurs. In
+particular, when $a$ vanishes, the position of its last zero may be relevant
+even if it has infinitely many zeros.
+\begin{theorem}\label{thm:rate}
+For the coefficients of \eqref{eq:pde}, locally uniformly in $0<T<\infty$,
+\begin{equation}\label{eq:rate}
+ \lim_{h\downarrow0} h\log C_h(T)=\Lambda(T)=
+ \begin{cases}
+ P-F(L)+\displaystyle\min_{0\le E\le m}\{H_T(E)-A(-E)\},
+       & a(L)\ge0,\\[2mm]
+ -F(L)+\displaystyle\max_{m\le E\le v}\{H_T(E)-2d(E)\},
+       & a(L)\le0 .
+ \end{cases}
+\end{equation}
+The two expressions agree for $a(L)=0$. When $T\le\tau$ the minimum
+in the first line equals $g(T)$.
+\end{theorem}
+
+We record the properties that reduce the proof to strict inequalities in
+time. By dominated convergence $H_T(E)$ is jointly continuous for $T>0$,
+$E\ge0$, also across $\tau$ when $\tau$ is finite. For $T<\tau$ and
+$w=\sqrt{\omega^2+E^2}$, differentiation using \eqref{eq:balance} gives
+\begin{equation}\label{eq:Hder}
+ -H_T'(E)=\theta+E\int\frac{\dd\nu(t)}{t_\omega(t_\omega+w)},\quad
+ -H_T''(E)=\int\frac{t_\omega+\omega^2/w}{t_\omega(t_\omega+w)^2}\dd\nu(t).
+\end{equation}
+Thus $H_T$ is strictly decreasing. This also holds for $T\ge\tau$ since
+$A'(E)\le\tau/2$. For $m>0$ and $T<\tau$ the derivative of
+$H_T(E)-A(-E)$ at zero is $(\tau-T)/2>0$. Its second derivative is positive
+on $[0,m)$, by \eqref{eq:Hder} and
+\[
+ -H_T''(E)\le\int\frac{\dd\nu(t)}{t_\omega(t_\omega+\omega)}
+ <\int\frac{\dd\nu(t)}{(t-E)^2}=-A''(-E).
+\]
+For $m>0$ put
+\begin{equation}\label{eq:Leg}
+ D_+(d)=A(d)-A(-d),\qquad 0\le d\le m.
+\end{equation}
+Then $D_+'(0)=\tau$ and $D_+''(d)>0$ on $(0,m)$. This proves the assertion
+about the minimum also at $T=\tau$ and yields strict negativity for
+$a>0$, $T>\tau$. When $m=0$, only $E=0$ occurs in the minimum.
+
+The function $b(E)$ in \eqref{eq:action} is nondecreasing and right
+continuous by compactness. Hence $d(E)$ is nonincreasing, right continuous
+and lower semicontinuous. In particular the maximum in \eqref{eq:rate}
+is attained, and extending it to $E\ge m$ gives the same value since
+$d=0$ for $E\ge v$. Both expressions are continuous in $T$ by uniform
+continuity of $H_T$ on compact sets. When $a(L)=0$ we have $m=v=d(0)=0$.
+If $a$ has zeros and $a(L)<0$, write $x_*$ for the last zero. At $E=0$
+the value in the second line of \eqref{eq:rate} is
+\begin{equation}\label{eq:lastzero}
+ g(T)+P(x_*)-F(x_*)>0,
+\end{equation}
+since $d(0)=P-P(x_*)$ and $F(L)-F(x_*)=-d(0)$. Thus either sign gives
+a strictly positive rate at every finite time when $m=0$.
+
+Figure~\ref{fig:last} illustrates the role of equality in $V(x)\le E$.
+On $[0,3]$ consider
+\begin{equation}\label{eq:well}
+ V(x)=2+t^4-2t^2-\tfrac4{15}t^3+\tfrac45 t,\qquad t=x-\tfrac32.
+\end{equation}
+Since $V'=4(t^2-1)(t-1/5)$, the two minima are $7/15$ and $23/15$.
+For $E_{\mathrm a}=V(1)=287/240$ one has $b(E_{\mathrm a})=1$.
+At $E_{\mathrm b}=23/15$ the isolated point $5/2$ becomes allowed.
+Thus $b(E_{\mathrm b}-)<17/10$ while $b(E_{\mathrm b})=5/2$.
+The intervening positive integral is lost from $d$ at this level.
+% Begin figures/last-point.tex
+\begin{figure}[bp]
+\centering
+\begin{tikzpicture}[x=1.83cm,y=1.08cm]
+ \foreach \offset/\level/\last/\tag/\abscissa in
+  {0/1.19583333/1/a/1,4.12/1.53333333/2.5/b/{5/2}}{
+  \begin{scope}[shift={(\offset,0)}]
+   \draw[->] (-.07,0)--(3.22,0) node[right] {$x$};
+   \draw[->] (0,-.08)--(0,3.1) node[above] {$V$};
+   \draw (0,2)--(-.054,2) node[left] {$2$};
+   \node[below left] at (0,0) {$0$};
+   \draw[semithick,dashed] (0,\level) node[left] {$E_{\mathrm{\tag}}$} -- (3,\level);
+   \draw[link,line width=1pt] plot coordinates {
+      (0.00,2.262500000) (0.01,2.178763743) (0.02,2.097530027)
+      (0.03,2.018761610) (0.04,1.942421493) (0.05,1.868472917)
+      (0.06,1.796879360) (0.07,1.727604543) (0.08,1.660612427)
+      (0.09,1.595867210) (0.10,1.533333333) (0.11,1.472975477)
+      (0.12,1.414758560) (0.13,1.358647743) (0.14,1.304608427)
+      (0.15,1.252606250) (0.16,1.202607093) (0.17,1.154577077)
+      (0.18,1.108482560) (0.19,1.064290143) (0.20,1.021966667)
+      (0.21,0.981479210) (0.22,0.942795093) (0.23,0.905881877)
+      (0.24,0.870707360) (0.25,0.837239583) (0.26,0.805446827)
+      (0.27,0.775297610) (0.28,0.746760693) (0.29,0.719805077)
+      (0.30,0.694400000) (0.31,0.670514943) (0.32,0.648119627)
+      (0.33,0.627184010) (0.34,0.607678293) (0.35,0.589572917)
+      (0.36,0.572838560) (0.37,0.557446143) (0.38,0.543366827)
+      (0.39,0.530572010) (0.40,0.519033333) (0.41,0.508722677)
+      (0.42,0.499612160) (0.43,0.491674143) (0.44,0.484881227)
+      (0.45,0.479206250) (0.46,0.474622293) (0.47,0.471102677)
+      (0.48,0.468620960) (0.49,0.467150943) (0.50,0.466666667)
+      (0.51,0.467142410) (0.52,0.468552693) (0.53,0.470872277)
+      (0.54,0.474076160) (0.55,0.478139583) (0.56,0.483038027)
+      (0.57,0.488747210) (0.58,0.495243093) (0.59,0.502501877)
+      (0.60,0.510500000) (0.61,0.519214143) (0.62,0.528621227)
+      (0.63,0.538698410) (0.64,0.549423093) (0.65,0.560772917)
+      (0.66,0.572725760) (0.67,0.585259743) (0.68,0.598353227)
+      (0.69,0.611984810) (0.70,0.626133333) (0.71,0.640777877)
+      (0.72,0.655897760) (0.73,0.671472543) (0.74,0.687482027)
+      (0.75,0.703906250) (0.76,0.720725493) (0.77,0.737920277)
+      (0.78,0.755471360) (0.79,0.773359743) (0.80,0.791566667)
+      (0.81,0.810073610) (0.82,0.828862293) (0.83,0.847914677)
+      (0.84,0.867212960) (0.85,0.886739583) (0.86,0.906477227)
+      (0.87,0.926408810) (0.88,0.946517493) (0.89,0.966786677)
+      (0.90,0.987200000) (0.91,1.007741343) (0.92,1.028394827)
+      (0.93,1.049144810) (0.94,1.069975893) (0.95,1.090872917)
+      (0.96,1.111820960) (0.97,1.132805343) (0.98,1.153811627)
+      (0.99,1.174825610) (1.00,1.195833333) (1.01,1.216821077)
+      (1.02,1.237775360) (1.03,1.258682943) (1.04,1.279530827)
+      (1.05,1.300306250) (1.06,1.320996693) (1.07,1.341589877)
+      (1.08,1.362073760) (1.09,1.382436543) (1.10,1.402666667)
+      (1.11,1.422752810) (1.12,1.442683893) (1.13,1.462449077)
+      (1.14,1.482037760) (1.15,1.501439583) (1.16,1.520644427)
+      (1.17,1.539642410) (1.18,1.558423893) (1.19,1.576979477)
+      (1.20,1.595300000) (1.21,1.613376543) (1.22,1.631200427)
+      (1.23,1.648763210) (1.24,1.666056693) (1.25,1.683072917)
+      (1.26,1.699804160) (1.27,1.716242943) (1.28,1.732382027)
+      (1.29,1.748214410) (1.30,1.763733333) (1.31,1.778932277)
+      (1.32,1.793804960) (1.33,1.808345343) (1.34,1.822547627)
+      (1.35,1.836406250) (1.36,1.849915893) (1.37,1.863071477)
+      (1.38,1.875868160) (1.39,1.888301343) (1.40,1.900366667)
+      (1.41,1.912060010) (1.42,1.923377493) (1.43,1.934315477)
+      (1.44,1.944870560) (1.45,1.955039583) (1.46,1.964819627)
+      (1.47,1.974208010) (1.48,1.983202293) (1.49,1.991800277)
+      (1.50,2.000000000) (1.51,2.007799743) (1.52,2.015198027)
+      (1.53,2.022193610) (1.54,2.028785493) (1.55,2.034972917)
+      (1.56,2.040755360) (1.57,2.046132543) (1.58,2.051104427)
+      (1.59,2.055671210) (1.60,2.059833333) (1.61,2.063591477)
+      (1.62,2.066946560) (1.63,2.069899743) (1.64,2.072452427)
+      (1.65,2.074606250) (1.66,2.076363093) (1.67,2.077725077)
+      (1.68,2.078694560) (1.69,2.079274143) (1.70,2.079466667)
+      (1.71,2.079275210) (1.72,2.078703093) (1.73,2.077753877)
+      (1.74,2.076431360) (1.75,2.074739583) (1.76,2.072682827)
+      (1.77,2.070265610) (1.78,2.067492693) (1.79,2.064369077)
+      (1.80,2.060900000) (1.81,2.057090943) (1.82,2.052947627)
+      (1.83,2.048476010) (1.84,2.043682293) (1.85,2.038572917)
+      (1.86,2.033154560) (1.87,2.027434143) (1.88,2.021418827)
+      (1.89,2.015116010) (1.90,2.008533333) (1.91,2.001678677)
+      (1.92,1.994560160) (1.93,1.987186143) (1.94,1.979565227)
+      (1.95,1.971706250) (1.96,1.963618293) (1.97,1.955310677)
+      (1.98,1.946792960) (1.99,1.938074943) (2.00,1.929166667)
+      (2.01,1.920078410) (2.02,1.910820693) (2.03,1.901404277)
+      (2.04,1.891840160) (2.05,1.882139583) (2.06,1.872314027)
+      (2.07,1.862375210) (2.08,1.852335093) (2.09,1.842205877)
+      (2.10,1.832000000) (2.11,1.821730143) (2.12,1.811409227)
+      (2.13,1.801050410) (2.14,1.790667093) (2.15,1.780272917)
+      (2.16,1.769881760) (2.17,1.759507743) (2.18,1.749165227)
+      (2.19,1.738868810) (2.20,1.728633333) (2.21,1.718473877)
+      (2.22,1.708405760) (2.23,1.698444543) (2.24,1.688606027)
+      (2.25,1.678906250) (2.26,1.669361493) (2.27,1.659988277)
+      (2.28,1.650803360) (2.29,1.641823743) (2.30,1.633066667)
+      (2.31,1.624549610) (2.32,1.616290293) (2.33,1.608306677)
+      (2.34,1.600616960) (2.35,1.593239583) (2.36,1.586193227)
+      (2.37,1.579496810) (2.38,1.573169493) (2.39,1.567230677)
+      (2.40,1.561700000) (2.41,1.556597343) (2.42,1.551942827)
+      (2.43,1.547756810) (2.44,1.544059893) (2.45,1.540872917)
+      (2.46,1.538216960) (2.47,1.536113343) (2.48,1.534583627)
+      (2.49,1.533649610) (2.50,1.533333333) (2.51,1.533657077)
+      (2.52,1.534643360) (2.53,1.536314943) (2.54,1.538694827)
+      (2.55,1.541806250) (2.56,1.545672693) (2.57,1.550317877)
+      (2.58,1.555765760) (2.59,1.562040543) (2.60,1.569166667)
+      (2.61,1.577168810) (2.62,1.586071893) (2.63,1.595901077)
+      (2.64,1.606681760) (2.65,1.618439583) (2.66,1.631200427)
+      (2.67,1.644990410) (2.68,1.659835893) (2.69,1.675763477)
+      (2.70,1.692800000) (2.71,1.710972543) (2.72,1.730308427)
+      (2.73,1.750835210) (2.74,1.772580693) (2.75,1.795572917)
+      (2.76,1.819840160) (2.77,1.845410943) (2.78,1.872314027)
+      (2.79,1.900578410) (2.80,1.930233333) (2.81,1.961308277)
+      (2.82,1.993832960) (2.83,2.027837343) (2.84,2.063351627)
+      (2.85,2.100406250) (2.86,2.139031893) (2.87,2.179259477)
+      (2.88,2.221120160) (2.89,2.264645343) (2.90,2.309866667)
+      (2.91,2.356816010) (2.92,2.405525493) (2.93,2.456027477)
+      (2.94,2.508354560) (2.95,2.562539583) (2.96,2.618615627)
+      (2.97,2.676616010) (2.98,2.736574293) (2.99,2.798524277)
+      (3.00,2.862500000)
+   };
+   \draw[densely dotted,thick] (\last,0)--(\last,\level);
+   \draw[black!65,line width=2.2pt] (\last,0)--(3,0);
+   \draw (3,.065)--(3,-.07) node[below] {$3$};
+   \draw (\last,.065)--(\last,-.07) node[below] {$\abscissa$};
+   \fill (\last,\level) circle[radius=2.2pt];
+  \end{scope}
+ }
+\end{tikzpicture}
+\caption{The last allowed point $b(E)$ and the interval $[b(E),3]$ in \eqref{eq:well}.}
+\label{fig:last}
+\end{figure}
+% End figures/last-point.tex
+
+Once \eqref{eq:rate} is proved for fixed $T\ne\tau$, monotonicity of
+$C_h(T)$ and continuity of $\Lambda$ give the result at $\tau$ by
+squeezing. A finite subdivision in time then gives local uniformity.
+The next two sections treat $T>\tau$, and
+Sections~\ref{sec:short} and \ref{sec:path} treat $T<\tau$.
+
+\subsection{A propagation estimate away from real turning points}
+We will need the leading amplitude of the Dirichlet solution as well as
+its exponential growth. Here is the estimate used on complex paths and
+on strictly forbidden real intervals.
+\begin{lemma}\label{lem:wkb}
+On an interval $[l,r]\subset[0,L]$ let
+$q(x)=\sqrt{Q(x)-z}$ with $\re q\ge c\sqrt{1+|z|}$, and set
+$I(x)=\int_l^x q$. For $h^2Y''=q^2Y$, $Y(l)=0$, $hY'(l)=1$,
+\begin{equation}\label{eq:wkb}
+ Y(x)=\frac{e^{I(x)/h}}{2\sqrt{q(l)q(x)}}
+       \left(1-e^{-2 I(x)/h}+O(h)\right).
+\end{equation}
+The error is uniform for $l\le x\le r$ and all such parameters with $c$
+fixed. A product of square roots in an amplitude uses the separate roots.
+\end{lemma}
+\begin{proof}
+The functions $w_\pm=q^{-1/2}e^{\pm I/h}$ have Wronskian $-2/h$ and solve
+$w''=(q^2/h^2+U)w$, where $U=(q^{-1/2})''/q^{-1/2}$ is bounded.
+The initial solution for this modified equation is the main term of
+\eqref{eq:wkb}. Variation of constants for the additional source $-UY$
+has kernel bounded, for $l\le t\le x$, by
+\[
+ Ch|q(x)q(t)|^{-1/2}\exp(\re(I(x)-I(t))/h).
+\]
+After weighting by $|q(l)q(x)|^{1/2}e^{-\re I(x)/h}$, the integral
+operator has sup norm $O(h)$. The resulting convergent series proves
+\eqref{eq:wkb}. For bounded parameters and general data $(Y(l),hY'(l))$
+the same proof gives an additive error bounded by
+$Ch(|Y(l)|+|hY'(l)|)e^{\re I(x)/h}$ in the two-term solution.
+\end{proof}
+% End sections/rates.tex
+% Begin sections/forward.tex
+\section{The Airy limit and the rate after two transit times}\label{sec:plus}
+
+Assume $m>0$ in this section. We analyze $K_T$ for either sign, and $R_T$
+for $a>0$. At time $\tau$ the linear term in the exponent of
+\eqref{eq:cont} cancels at zero. The cubic term determines both the time
+scale of the flux and the spatial scale at the controlled endpoint.
+
+\subsection{Control of the complete contour}
+Take $\zeta=-d-y\pm iy$ in \eqref{eq:cont}, $0<d\le d_0<m$,
+$y\ge0$. For small $h$ both $\sqrt{Q\pm\zeta}$ have real parts bounded
+below by $c\sqrt{1+y}$, by compactness for bounded $y$ and by the angles of
+the two rays at infinity. The prefactors from \eqref{eq:wkb} are bounded
+in \eqref{eq:cont}. Replacing $Q$ by $V$ in the roots changes the real
+exponents by at most a constant since the root error is $O(h/\sqrt{1+y})$.
+Write
+\[
+ g_1=\re(\sqrt{V-\zeta}-\sqrt{V+\zeta}),\qquad
+ g_2=\re\sqrt{V-\zeta}-p .
+\]
+For $k$ the real phase before division by $h$ is
+$t\re\zeta+\int_0^L g_1$. For $r$ with $a>0$ it is
+\begin{equation}\label{eq:realp}
+ t\re\zeta+\int_0^x g_2+\int_x^L g_1.
+\end{equation}
+Thus we can treat $k$ by putting $x=0$ in \eqref{eq:realp}.
+
+For $q>0$ the two elementary inequalities
+\begin{equation}\label{eq:root}
+ \re\sqrt{1+(1-i)q}<1+q/2,\qquad
+ \re\sqrt{1-(1-i)q}>1-q/2
+\end{equation}
+follow by using $(\re\sqrt z)^2=(|z|+\re z)/2$. After squaring the
+remaining comparison, the positive differences are $q^3+q^4/4$ and
+$q^3-q^4/4$, respectively, with only $q<2$ needed for the latter.
+At $d=0$ this gives $g_1<y/p$ and $g_2<y/(2p)$ for $y>0$.
+
+For $D_0=d+y$ small the expansions are
+\[
+ g_1=\frac{D_0}{p}+\frac{D_0^3-3D_0 y^2}{8p^5}+O(D_0^5),
+ \qquad g_2=\frac{D_0}{2p}+O(D_0^2).
+\]
+Since $D_0^3-3D_0 y^2=d^3+3d^2y-2y^3\le C d^3-y^3$, for all sufficiently
+small $d$ and all $y\ge0$,
+\[
+ g_1\le D_0/p+Cd^3-c_1\min(y^3,y),\qquad
+ g_2\le D_0/p-c_1D_0-c_1\min(y^3,y).
+\]
+Indeed, away from zero on a compact set we use the strict inequalities at
+$d=0$, and at infinity the roots are $O(\sqrt y)$. It follows that
+\eqref{eq:realp} is bounded above by
+\begin{equation}\label{eq:global}
+ -(t-\tau)(d+y)+Cd^3-c_2\min(y^3,y)-c_2 x(d+y).
+\end{equation}
+With $T>\tau$ and a sufficiently small fixed $d>0$, integration gives
+$\|K_T\|_{\HS}=O(e^{-\gamma/h})$ and the same bound for $\|R_T\|_{\HS}$
+if $a>0$, for some $\gamma>0$. The bounds hold uniformly on compact
+subsets of $T>\tau$.
+
+\subsection{Simultaneous limits in the two kernels}
+For $\delta>0$ write $(D_\delta^{\,t}g)(u)=\sqrt{\delta}\,g(\delta u)$
+on $\HH$, and let $D_\delta^{\,0}$ denote the isometry from $L^2(0,L)$ to
+$\HH$ given by the same dilation and zero extension. The superscript $0$
+indicates the spatial endpoint. For $a>0$ write $a_0=a(0)$.
+
+\begin{proposition}\label{prop:airy}
+Let $T_h=\tau+\ell b_h$ with $b_h\to b\in\R$. In Hilbert--Schmidt norm
+we have
+\begin{equation}\label{eq:airyops}
+ \begin{split}
+ D_\ell^{\,t} K_{T_h}(D_\ell^{\,t})^*&\longrightarrow\Air_b,\\
+ D_{a_0\ell}^{\,0} R_{T_h}(D_\ell^{\,t})^*
+       &\longrightarrow a_0^{-1/2}\Air_b\qquad (a>0).
+ \end{split}
+\end{equation}
+For $a>0$, in trace norm,
+\begin{equation}\label{eq:airygram}
+ D_{a_0\ell}^{\,0}\G_{h,T_h}(D_{a_0\ell}^{\,0})^*
+ \longrightarrow a_0^{-1}\Air_b^2(I-\Air_b^2)^{-1}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+We first rescale the integrals and then prove the strict contraction
+needed to pass to the inverse in \eqref{eq:gram}.
+
+\noindent\textbf{Step 1. Convergence of the kernels.}
+Set $\zeta=h w/\ell$, $w=-1-|v|+iv$, $v$ increasing on $\R$.
+This is the path with $d=h/\ell$. Since $d^3/h$ is constant,
+\eqref{eq:global} implies for $s,X\ge0$
+\begin{equation}\label{eq:airyenv}
+ \ell |k(T_h+\ell s)|\le C e^{-s},\qquad
+ \ell |r(T_h+\ell s,a_0\ell X)|\le C e^{-s-c_3X}\quad(a>0).
+\end{equation}
+In fact for $y=d|v|\le1$ the remaining integrand is bounded by a constant
+times $e^{-c|v|^3+C|v|}$, and for $y\ge1$ by $e^{-c|v|/\ell+C|v|}$.
+
+For fixed $w$, \lemref{lem:wkb} gives, with $p_h=\sqrt{Q}$,
+\[
+ B(w/\ell)=(1+o(1))\exp\left(
+ \frac{-\tau_h\zeta-\beta_h\zeta^3+O(|\zeta|^5)}{h}\right),\quad
+ \tau_h=\int_0^L p_h^{-1},\quad \beta_h=\tfrac18\int_0^L p_h^{-5}.
+\]
+Here $\tau_h=\tau+O(h)$ and $3\beta_h h^2/\ell^3\to1$. Thus
+$e^{(T_h+\ell s)w/\ell}B(w/\ell)\to e^{(b+s)w-w^3/3}$. For fixed $X>0$
+and $x=a_0\ell X$, $a>0$, we also have
+\[
+ e^{-F(x)/h}Y(x,-\zeta)\longrightarrow a_0^{-1} e^{Xw}.
+\]
+Indeed the reflected exponential in \eqref{eq:wkb} is negligible since
+$x/h\to\infty$. The linear term of $h^{-1}\int_0^x(\sqrt{Q+\zeta}-p)$
+is $x\zeta/(2hp(0))=Xw$, with total error
+$O(x+x|\zeta|^2/h+x^2|\zeta|/h)=o(1)$.
+
+The Airy integral in this orientation is
+\begin{equation}\label{eq:airyint}
+ \Ai(s)=\frac1{2\pi i}\int_{-1-|v|+iv,\ v\uparrow} e^{sw-w^3/3}\dd w.
+\end{equation}
+Changing $w$ to $-w$ and deforming inside the decay sectors gives the
+standard contour \cite[\S9.5(ii)]{DLMF}. The rescaled kernels are $\ell k$
+and $\sqrt{a_0}\ell r$ with the indicated arguments. Dominated convergence
+on the path and then in the two kernel variables, using
+\eqref{eq:airyenv}, proves \eqref{eq:airyops}. The exceptional value at
+$X=0$ has measure zero.
+
+\noindent\textbf{Step 2. The Airy transform on a half-line.}
+Integral \eqref{eq:airyint} defines an entire function with exponential
+decay to the right in each fixed horizontal strip. Its Fourier transform
+on $\R$ is $e^{i\xi^3/3}$. To see this, move the contour to
+$w=-\epsilon+i\xi$, $\epsilon>0$. The connecting segments tend to zero
+since $\re(-w^3/3)=u^3/3-u\xi^2$ for $u=-\re w\in[\epsilon,1+|\xi|]$.
+Pairing with a smooth compactly supported test function of $s$ permits
+$\epsilon\downarrow0$ by rapid Fourier decay, uniformly after multiplication
+of the test by $e^{-\epsilon s}$. Hence the full-line map
+$f\mapsto\int_\R\Ai(x+y)f(y)\dd y$ is unitary, by reflection and Plancherel.
+
+For $f\in\HH$ extended by zero, its full-line output is entire by the decay
+in strips. The operator $\Air_b$ restricts that output to $[b,\infty)$ and
+translates. It is Hilbert--Schmidt, self-adjoint and injective, since
+vanishing on a half-line implies vanishing everywhere. Its norm is below
+one, since otherwise a maximizing unit vector would have output zero on
+$(-\infty,b)$, again impossible. This also proves strict decrease of the
+norm by testing a maximizing vector for the shorter output interval on
+the longer one. Continuity and the limit zero at $+\infty$ follow in
+Hilbert--Schmidt norm. At $-\infty$ the image norm for any fixed unit input
+tends to one.
+
+\noindent\textbf{Step 3. The quadratic form.}
+By \eqref{eq:airyops}, the time factors $(I-K_{T_h}^2)^{-1}$ after dilation
+converge in operator norm. Formula \eqref{eq:airygram} follows from
+\eqref{eq:gram} and $\|AB^*\|_{\trc}\le\|A\|_{\HS}\|B\|_{\HS}$.
+\end{proof}
+
+\begin{proof}[Proof of \thmref{thm:plus}]
+For finite $b$, take norms in \eqref{eq:airygram} and use the spectral
+theorem and $\|\G_{h,T}\|=C_h(T)^2$. The properties of $\alpha$ proved
+in \propref{prop:airy} give the two infinite limits by comparison with
+each fixed $b$ and monotonicity in $T$. More generally, for any family
+$T_h>0$ the cost remains bounded as $h\downarrow0$ if and only if
+$(T_h-\tau)/\ell$ is bounded below for small $h$. It tends to zero if and
+only if this scaled difference tends to $+\infty$.
+\end{proof}
+
+\subsection{The positive-drift rate for later times}
+We next prove the first line of \eqref{eq:rate} for $T>\tau$. The
+maximizer of $Td-D_+(d)$ may lie at $m$, where an expansion about a fixed
+complex saddle would meet the bottom of the spectrum. For the lower bound
+we tilt the exact product \eqref{eq:blaschke} and test its distributional
+limit. This does not require resolving individual low eigenvalues.
+
+\begin{proposition}\label{prop:late}
+If $a>0$ and $T>\tau$, then
+\[
+ \lim_{h\downarrow0}h\log C_h(T)
+   =\min_{0\le d\le m}\big(D_+(d)-Td\big).
+\]
+\end{proposition}
+\begin{proof}
+\noindent\textbf{Upper bound.}
+Fix $0<d<m$ with $D_+'(d)\le T$. On the contour of \eqref{eq:realp},
+apply \eqref{eq:root} with reference squares $V+d$ and $V-d$. This gives
+\[
+ \begin{aligned}
+ g_1&\le \sqrt{V+d}-\sqrt{V-d}
+       +\tfrac{y}{2}\big((V+d)^{-1/2}+(V-d)^{-1/2}\big),\\
+ g_2&\le \sqrt{V+d}-p+\tfrac{y}{2}(V+d)^{-1/2}.
+ \end{aligned}
+\]
+The second bound is at most the first. Thus for $t\ge T$ the phase in
+\eqref{eq:realp} is at most
+$D_+(d)-Td-(t-T)d+y(D_+'(d)-T)$, with additional linear decay for
+large $y$ by the sublinear growth of the roots. Integration of
+\eqref{eq:cont} and \eqref{eq:gram}, using $\|K_T\|\to0$, gives the
+limsup bound $D_+(d)-Td$. Strict convexity permits $d$ to approach the
+minimizer from the left even when it is $m$.
+
+\noindent\textbf{Lower bound.}
+We proceed from the tilted boundary kernel to a flux detectable immediately
+after $T$, and then estimate that flux in terms of the state at $T$.
+
+\noindent\textbf{Step 1. Choice of tilt.}
+Take $\eta>0$ and $t_0=T+\eta/2$. For small $h$ choose $0<d_h<E_1$ by
+\begin{equation}\label{eq:tilt}
+ \sum_j\left(\frac h{E_j-d_h}+\frac h{E_j+d_h}\right)=t_0 .
+\end{equation}
+The sum increases strictly to infinity. At fixed $0\le d<m$ its limit is
+$D_+'(d)$, by \eqref{eq:phase} and \eqref{eq:count}, the latter bounding
+the sum over $E_j>R$ by $C/\sqrt R$ for large $R$. In particular the
+limit at zero is $\tau$. Since $E_1\to m$, $d_h$ tends to the unique
+minimizer $d_*$ of $D_+(d)-t_0 d$ on $[0,m]$. For each $0<d<d_*$,
+$B(-d_h/h)\ge B(-d/h)>0$ eventually by the product. By
+\eqref{eq:wkb} and continuity as $d\uparrow d_*$,
+\begin{equation}\label{eq:Btilt}
+ \liminf_{h\downarrow0} h\log B(-d_h/h)\ge D_+(d_*).
+\end{equation}
+
+\noindent\textbf{Step 2. A nonzero distributional test.}
+Put $a_j^h=h/(E_j-d_h)$ and $b_j^h=h/(E_j+d_h)$. On the open half-line
+$t>0$, in distributions,
+\begin{equation}\label{eq:ktilt}
+ \frac{e^{d_h t/h} k(t)}{B(-d_h/h)}
+ =\mathcal F^{-1}\left[\prod_j
+    \frac{1-i\xi b_j^h}{1+i\xi a_j^h}\right](t).
+\end{equation}
+For finite products this follows from partial fractions, omitting the
+mass at zero. Each residue in the truncated product has modulus bounded
+by that of the corresponding full residue, since the omitted factors
+have modulus greater than one at that pole. For fixed $h$ this gives
+convergence on positive compact time intervals by \eqref{eq:kr}.
+The Fourier multipliers have modulus at most one, giving distributional
+convergence as well.
+
+From every sequence $h\downarrow0$ we may extract a subsequence such
+that $a_j^h\to A_j\ge0$ for all $j$, with $\sum A_j\le t_0$.
+The $a_j^h$ decrease in $j$, so
+$\sum_{j>N}(a_j^h)^2\le t_0^2/(N+1)$, while
+$\sum_j (b_j^h)^2=O(h)$ since $\max b_j^h=O(h)$.
+Removing the linear phases by \eqref{eq:tilt} and using
+$\log(1+iu)-iu=O(u^2)$ near zero gives the pointwise multiplier limit
+\[
+ e^{-it_0\xi}\prod_j\frac{e^{i\xi A_j}}{1+i\xi A_j}.
+\]
+This is the Fourier transform of the law of
+$t_0+\sum_j A_j(X_j-1)$ for independent mean-one exponential random
+variables $X_j$. The series converges in $L^2$. Every neighborhood of
+$t_0$ has positive probability, since finitely many $X_j$ can be close to
+one simultaneously and the independent tail has arbitrarily small variance.
+It follows by subsequence extraction that for any nonnegative
+$\psi\in C_c^\infty(T,T+\eta)$ with $\psi(t_0)>0$ the pairing of
+\eqref{eq:ktilt} with $\psi$ has strictly positive liminf. Positivity is
+used here only for the limiting laws.
+
+\noindent\textbf{Step 3. Transfer to an observed solution.}
+Let $\Pi_\E$ be the orthogonal projection in $\HH$ onto $\E$ and set
+$q=J\Pi_\E(h^{-1/2}\mathbf1_{[0,h]})$. Then $\|q\|\le1$ and by
+\eqref{eq:images}, $q(t)=h^{-1/2}\int_0^h k(t+u)\dd u$ for $t>0$.
+Pairing $e^{d_h t/h}q(t)/(\sqrt h B(-d_h/h))$ with $\psi$ amounts to
+testing \eqref{eq:ktilt} against
+$\int_0^1 e^{-d_h v}\psi(\cdot-hv)\dd v$. These test functions converge
+in $C_c^\infty$ to a positive multiple of $\psi$, and the multipliers are
+uniformly bounded. Thus for $\delta>0$ small enough that
+$\supp\psi\subset(T+\delta,T+\eta)$,
+\begin{equation}\label{eq:qt}
+ \|q\|_{L^2(T+\delta,T+\eta)}
+ \ge c_\psi\sqrt h\,B(-d_h/h)e^{-d_h(T+\eta)/h}.
+\end{equation}
+
+For finite fluxes there is a polynomial bound
+\begin{equation}\label{eq:trans}
+ \|h z_x(\cdot,0)\|_{L^2(T+\delta,T+\eta)}
+ \le C_{\delta,\eta} h^{-1/2}\|z(T)\|.
+\end{equation}
+Indeed, starting the adjoint at time $T$, the energy inequality gives
+$\sup\|z\|^2+h\int\|z_x\|^2\le C_\eta\|z(T)\|^2$ up to $T+\eta$.
+Choose a time in $(T,T+\delta)$ with $\|z_x\|^2\le
+C_{\delta,\eta}h^{-1}\|z(T)\|^2$. From that time, testing by $-z_{xx}$
+and bounding the lower-order terms by
+$h\|z_{xx}\|^2/2+Ch^{-1}(\|z_x\|^2+\|z\|^2)$ gives
+$\int_{T+\delta}^{T+\eta}\|z_{xx}\|^2\le C_{\delta,\eta}h^{-3}\|z(T)\|^2$.
+The trace inequality gives \eqref{eq:trans}. Combining with
+\eqref{eq:obs} bounds its right side by
+$C_{\delta,\eta}h^{-1/2} C_h(T)\|q\|_{L^2(0,T)}$. By density the resulting
+flux inequality holds for $q\in\E$, hence for \eqref{eq:qt}.
+Using \eqref{eq:Btilt} yields
+$\liminf h\log C_h(T)\ge D_+(d_*)-(T+\eta)d_*$.
+Let $\eta\downarrow0$. Continuity of the minimum on the compact interval
+gives the required lower bound.
+\end{proof}
+% End sections/forward.tex
+% Begin sections/reverse.tex
+\section{The uncontrolled boundary and the negative-drift rate}\label{sec:minus}
+
+For negative drift the weight $e^{-F/h}$ in \eqref{eq:kr} is largest near
+$L$. At this endpoint the eigenfunction and its boundary derivative occur
+together. We first prove exponential estimates on the squared derivatives
+$w_j$ that are valid for any drift, including drifts with zeros. We then
+obtain an operator approximation for $a<0$ by a positive spectral measure.
+
+\subsection{How much spectral mass reaches the last allowed point?}
+For $0\le\xi\le L/h$ let
+\begin{equation}\label{eq:Z}
+ Z_h''(\xi,E)=(Q(L-h\xi)-E) Z_h(\xi,E),\qquad
+ Z_h(0,E)=0,\quad Z_h'(0,E)=1 .
+\end{equation}
+Then $\phi_j(L-h\xi)=-h\phi_j'(L)Z_h(\xi,E_j)$. To bound propagation
+through any number of turning points take $q=Q(L-h\xi)-E$ for real $E$
+and $\lambda=(q^2+\delta^2)^{1/4}$, $\delta>0$. The vector
+$(\lambda Z_h,Z_h')$ has system matrix with rows
+$(\lambda'/\lambda,\lambda)$ and $(q/\lambda,0)$. The largest eigenvalue
+of its symmetric part is bounded by
+\[
+ |\lambda'/\lambda|+\tfrac12|\lambda+q/\lambda|
+ \le C_\delta h+\sqrt{q_+}+C\sqrt\delta .
+\]
+Here $|\partial_\xi q|\le Ch$, and the last bound follows from
+$|q|\le\lambda^2\le |q|+\delta$ separately for $q\ge0$ and $q<0$.
+Consequently
+\begin{equation}\label{eq:prop}
+ |Z_h(\xi,E)|\le C_\delta
+ \exp\left[\int_0^\xi\big(\sqrt{(Q(L-hu)-E)_+}
+                +C\sqrt\delta+C_\delta h\big)\dd u\right].
+\end{equation}
+For later use we state the upper bound along arbitrary sequences and
+the lower bound along selected eigenvalues separately.
+\begin{lemma}\label{lem:weight}
+If $E_{j(h)}\to E<\infty$ then $E\ge m$ and
+\begin{equation}\label{eq:upw}
+ \limsup_{h\downarrow0}h\log w_{j(h)}\le-2d(E).
+\end{equation}
+For each regular value $E>m$ of $V$ distinct from $V(0),V(L)$ there
+are indices $j(h)$ with $E_{j(h)}\to E$ and
+$h\log w_{j(h)}\to-2d(E)$. Such energies approximate every $E\ge m$
+from above with convergence of $d$.
+\end{lemma}
+\begin{proof}
+By min--max $E\ge m$. If $b(E)=L$, \eqref{eq:upw} follows from
+\eqref{eq:rellich}. Otherwise take $b(E)<x_1<L$. On $[x_1,L]$,
+$Q-E_j$ is uniformly positive for the indicated sequence. Apply
+\lemref{lem:wkb} starting at $L$ in the reversed coordinate to obtain
+\[
+ |\phi_j(x_1)|\ge c\sqrt{w_j}
+     \exp\left(\frac1h\int_{x_1}^L\sqrt{Q-E_j}\dd x\right).
+\]
+The left side grows at most polynomially in $1/h$ by the energy bound
+and Sobolev embedding. Let $x_1\downarrow b(E)$ after taking the limsup.
+
+For the lower bound fix a regular $E$ as in the statement. There is an
+interval $I$ immediately to the left of $b(E)$ with $V<E$ on $I$ and
+$\int_{\inf I}^L\sqrt{(V-E)_+}=d(E)$. This includes $E>v$. Choose
+$\chi\in C_c^\infty(I)$ with $\|\chi\|=1$ and a real phase $s$ with
+$s'=\sqrt{E-V}$ on $I$. Direct differentiation gives
+$\|(P_h-E)(\chi e^{is/h})\|\le Ch$.
+Thus the spectral projection onto $|E_j-E|\le\sqrt h$ captures squared
+norm at least $1-Ch$. By \eqref{eq:count} and Cauchy--Schwarz there is an
+index there with $\|\phi_j\|_{L^2(I)}\ge c\sqrt h$. Applying \eqref{eq:prop}
+to that eigenfunction yields
+\[
+ c\sqrt h\le C_\delta\sqrt{w_j}\exp\left(
+ \frac{\int_{\inf I}^L\sqrt{(Q-E_j)_+}\dd x+CL\sqrt\delta+C_\delta Lh}{h}
+ \right).
+\]
+First let $h\to0$, then $\delta\downarrow0$. This gives the reverse
+inequality to \eqref{eq:upw} along the chosen indices. Finally the
+critical values of a smooth real function on an interval have measure
+zero. Indeed the critical set lies in $\{|V'|<\epsilon\}$, whose interval
+components have images of total length at most $L\epsilon$. Now use right
+continuity of $d$.
+\end{proof}
+
+In particular the lower bound requires only some eigenfunction of
+appreciable mass in $I$. No common lower estimate on the mass of all
+eigenfunctions in a well is used.
+
+\subsection{A measure of boundary derivatives}
+Assume $a<0$. Define
+\begin{equation}\label{eq:mu}
+ \mu_{h,T}=h\sum_{j\ge1} w_j
+       \exp\left(\frac{P+A(E_j)-T E_j}{h}\right)\delta_{E_j},
+ \qquad m_{h,T}=\mu_{h,T}(\R).
+\end{equation}
+We use $h$ small enough that $E_1\ge m/2$. Denote by
+$D_h^{\,L}$ the isometry from $L^2(0,L)$ to $\HH$ given by
+$y\mapsto\sqrt h\, y(L-h\xi)$ and zero extension. Set
+$\widetilde R_T=D_h^{\,L}R_T(D_h^{\,t})^*$. Formula \eqref{eq:kr}
+and the terminal data in \eqref{eq:Z} give the exact kernel identity
+\begin{equation}\label{eq:Uh}
+ \begin{split}
+ \widetilde R_T&=\int U_{h,E}\dd\mu_{h,T}(E),\\
+ U_{h,E}(\xi,u)&=D(-E)e^{-A(E)/h}
+ e^{-\int_0^\xi p(L-hs)\dd s}Z_h(\xi,E)e^{-Eu}\mathbf1_{\{\xi\le L/h\}} .
+ \end{split}
+\end{equation}
+In fact the rescaled kernel is $h r(T+hu,L-h\xi)$, and the two boundary
+derivatives give exactly $w_j$. In particular the very small spacings of
+the $E_j$ do not occur in the weights.
+
+\begin{proposition}\label{prop:relative}
+For $a<0$, uniformly for $T$ in a compact subset of $(0,\infty)$,
+\begin{equation}\label{eq:relative}
+ \left\|\widetilde R_T-\int U_E\dd\mu_{h,T}(E)\right\|_{\HS}
+      =o(m_{h,T}),\qquad
+ c\,m_{h,T}\le\|R_T\|\le\|R_T\|_{\HS}\le C\,m_{h,T}.
+\end{equation}
+For $T$ in a compact subset of $(\tau,\infty)$,
+\begin{equation}\label{eq:costrel}
+ C_h(T)=(1+o(1))\left\|\int U_E\dd\mu_{h,T}(E)\right\|.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expanding the root in \eqref{eq:wkb} gives, uniformly on $E\ge m/2$,
+\[
+ D(-E)e^{-A(E)/h}=B_0(E)(1+O(h)).
+\]
+In \eqref{eq:prop},
+$\sqrt{(Q-E)_+}\le p-2c_0$ for a fixed $c_0>0$ when $h$ is sufficiently
+small. With $\delta$ small and then $h$ small we obtain
+\[
+ |U_{h,E}(\xi,u)|+|U_E(\xi,u)|\le C e^{-c_0\xi-Eu}.
+\]
+By continuous dependence in \eqref{eq:Z}, $U_{h,E}\to U_E$ uniformly on
+compact sets in $(\xi,u,E)$ with $E\ge m/2$. The convergence in
+$\HS$ is therefore uniform on compact energy intervals.
+
+By \eqref{eq:rellich}, \eqref{eq:count} and $A(E)\le C(1+\sqrt E)$,
+summing on unit intervals gives for any $N>0$ a fixed $R$ such that
+$\mu_{h,T}([R,\infty))\le e^{-N/h}$ for small $h$. The total mass is
+at least $e^{-C/h}$ by \lemref{lem:weight} at any one fixed regular energy.
+Thus the tail can be made exponentially small relative to $m_{h,T}$.
+This proves the approximation and upper bound in \eqref{eq:relative}.
+For $m/2\le E\le R$ the kernels $U_E$ are uniformly positive on
+\begin{equation}\label{eq:box}
+  \xi_0\le\xi\le2\xi_0,\qquad 0\le u\le1
+\end{equation}
+for a fixed sufficiently small $\xi_0>0$, since
+$S_{v-E}(\xi)=\xi+O_R(\xi^3)$. Testing against the two normalized interval
+indicators gives the lower bound. For $T>\tau$ use \eqref{eq:gram} and
+the exponential bound for $K_T$ following \eqref{eq:global}.
+\end{proof}
+
+\subsection{Optimization over the last forbidden interval}
+On the exponential scale a single well-chosen eigenvalue suffices in
+\eqref{eq:mu}. For fixed $T>\tau$ we obtain
+\begin{equation}\label{eq:reverse}
+ \lim_{h\downarrow0}h\log C_h(T)
+ =\lim_{h\downarrow0}h\log m_{h,T}
+ =\max_{m\le E\le v}\{G(E)-TE\}.
+\end{equation}
+Indeed, for the upper bound remove the tail as in \propref{prop:relative}.
+The remaining count is $O(1/h)$. Take a maximizing summand and extract
+a convergent energy subsequence, then apply \eqref{eq:upw}. The lower
+bound follows from \lemref{lem:weight} at regular energies and approximation
+from above. For $E\ge v$, $d(E)=0$ and $A'(E)\le\tau/2<T$, which explains
+the upper limit $v$ in \eqref{eq:reverse}. This proves \eqref{eq:rate} for
+$a<0$, $T>\tau$ since $F(L)=-P$.
+
+To locate the zero in \eqref{eq:reverse}, evaluate $G$ at $m$ and use
+$d(m)\le\int_0^L\sqrt{V-m}$. The pointwise bounds
+\[
+ 2p-2\sqrt{p^2-m}\ge m/p,\qquad
+ \sqrt{p^2+m}-p\ge \frac{m}{(1+\sqrt2)p}
+\]
+give $T_*\ge G(m)/m\ge\sqrt2\,\tau$. Moreover $(P+A(E))/E$ is strictly
+decreasing on $E>0$, by concavity and $P+A(0)>0$. Thus
+$G(E)\le T_* E$ also for $E>v$, strictly there. The right side of
+\eqref{eq:reverse} is strictly decreasing and vanishes precisely at $T_*$.
+Consequently $T_{\rm u}=T_*$ for $a<0$, by monotonicity for earlier times.
+To determine whether the infimum is attained we need the actual mass
+distribution in \eqref{eq:mu}.
+% End sections/reverse.tex
+% Begin sections/endpoint.tex
+\section{The critical spectral measure for negative drift}\label{sec:end}
+
+Throughout this section $a<0$. At $T_*$ put
+\[
+ \Delta(E)=T_*E-G(E)\quad(E\ge m),\qquad \mu_h=\mu_{h,T_*}.
+\]
+The function $\Delta$ is nonnegative, with zero set $Z$. We prove
+\begin{equation}\label{eq:weak}
+ \mu_h\rightharpoonup \mathbf1_{Z\cap\Omega}(E)\rho(E)\dd E
+\end{equation}
+as finite measures, including convergence of total masses. The weights
+in \eqref{eq:mu} contain exponentials. An unweighted counting law alone
+would give no control of the mass on a compact set with empty interior.
+
+\subsection{Regularity at maximizing energies}\label{ss:regular}
+The constraint $\Delta\ge0$ rules out a degenerate last turning point at
+any contact below $v$. This will allow us to use a local Airy approximation
+without imposing nondegeneracy on the drift.
+
+\begin{lemma}\label{lem:contact}
+The set $Z$ is compact and $\Omega$ is open. For every $E\in Z$ with
+$E<v$,
+\begin{equation}\label{eq:contact}
+ \int_{b(E)}^L\frac{\dd x}{\sqrt{V(x)-E}}\le T_*,
+ \qquad V'(b(E))>0,\qquad E>m.
+\end{equation}
+In particular $\rho$ is bounded on $Z\cap\Omega$.
+\end{lemma}
+\begin{proof}
+Compactness follows from lower semicontinuity of $\Delta$.
+When $V'(b(E))>0$ and $m<E<v$, the root is interior. It continues
+smoothly by the implicit function theorem and stays rightmost, since
+on the closed interval to the right of a small root neighborhood
+$V-E$ has a positive minimum. This also proves openness.
+
+At a contact $E<v$ we have $V(b(E))=E$ and $V'(b(E))\ge0$. Since
+$G(E+\delta)\le T_*(E+\delta)$ and $A$ is increasing,
+\[
+ \frac{T_*}2\ge\frac{d(E)-d(E+\delta)}{\delta}
+ \ge \int_{b(E)}^L\frac{\sqrt{V-E}-\sqrt{(V-E-\delta)_+}}{\delta}\dd x.
+\]
+The second inequality uses $b(E+\delta)\ge b(E)$. Fatou's lemma proves
+the integral bound. A vanishing derivative at $b(E)$ would imply
+$V(x)-E\le C(x-b(E))^2$ there, contradicting integrability.
+
+Suppose $E=m<v$ is a contact. Then $b(m)=0$ and $V'(0)>0$.
+For energies just above $m$ this is the only root branch. Differentiation
+of the action on that branch, justified by extracting the square root at
+the simple root, gives, with $r=m/V(x)$,
+\begin{equation}\label{eq:exclude}
+ mG'(m+)-G(m)=
+ \int_0^L p(x)\left(\frac{2-r}{\sqrt{1-r}}-1-
+                \frac{2+r}{2\sqrt{1+r}}\right)\dd x>0 .
+\end{equation}
+Indeed the bracket equals
+$(1-\sqrt{1-r})^2/\sqrt{1-r}-(\sqrt{1+r}-1)^2/(2\sqrt{1+r})$,
+positive for $0<r<1$ and integrable in $x$ at zero. This contradicts
+maximality of $G(E)/E$ at $m$. Finally the exponential in \eqref{eq:rho}
+is bounded on contacts by $e^{T_*\|W\|_\infty}$.
+\end{proof}
+
+For any closed energy set disjoint from $Z$ its $\mu_h$-mass is
+$O(e^{-c/h})$ for some $c>0$. Indeed, remove the high-energy tail as in
+\propref{prop:relative}. If the remaining mass failed the assertion, a
+subsequence of largest terms, by \eqref{eq:count} and \eqref{eq:upw},
+would have a limiting energy in that closed set with $\Delta=0$.
+This argument also covers eigenvalues tending to $m$ from below.
+
+\subsection{Connection across a simple turning point}
+We now determine the constant relating a boundary derivative to the
+mass just inside an allowed interval. We give the local argument since a
+factor in this connection changes the limiting cost.
+
+\begin{lemma}\label{lem:turn}
+On a fixed $[l,r]$ let $q$ be smooth and have exactly one zero $b\in(l,r)$,
+with $q'(b)>0$. If $\epsilon^2 H''=qH$, $H(r)=0$ and
+$\epsilon H'(r)=-1$, then on compact subintervals of $[l,b)$
+\begin{equation}\label{eq:turn}
+ H(x)=\frac{\exp(\epsilon^{-1}\int_b^r\sqrt q)}{q(r)^{1/4}(-q(x))^{1/4}}
+ \left[\sin\left(\frac1\epsilon\int_x^b\sqrt{-q}+\frac\pi4\right)
+ +O(\epsilon)\right].
+\end{equation}
+The estimate is uniform for compact smooth families with these properties
+and with the observation interval a fixed distance to the left of the zero.
+\end{lemma}
+\begin{proof}
+Set
+\[
+ \sigma(x)=\operatorname{sgn}(x-b)
+ \left(\tfrac32\left|\int_b^x\sqrt{|q|}\right|\right)^{2/3}.
+\]
+Factoring out $x-b$ in $q$ shows that $\sigma$ is smooth, $\sigma'>0$ and
+$q=\sigma(\sigma')^2$. With $H=(\sigma')^{-1/2}u(\sigma)$ we have
+\[
+ u''=(\sigma/\epsilon^2+R)u,\qquad
+ R=-\frac{((\sigma')^{-1/2})''}{(\sigma')^{3/2}},
+\]
+where $R$ is bounded and its formula uses $x$ derivatives. The two
+reference solutions for $R=0$ are
+\[
+ u_-=2\sqrt\pi\,\epsilon^{-1/6}\Ai(\sigma/\epsilon^{2/3}),\qquad
+ u_+=\sqrt\pi\,\epsilon^{-1/6}\Bi(\sigma/\epsilon^{2/3}).
+\]
+Their Wronskian is $2/\epsilon$. Put
+$M=(|\sigma|+\epsilon^{2/3})^{-1/4}$ and
+$P_\epsilon=2(\sigma_+)^{3/2}/(3\epsilon)$.
+The real Airy formulas \cite[(9.2.7), (9.7.5)--(9.7.12)]{DLMF} give
+\[
+ |u_\pm|\le CM e^{\pm P_\epsilon},\qquad
+ |u_\pm'|\le C\epsilon^{-1}M^{-1}e^{\pm P_\epsilon}.
+\]
+On a fixed positive subinterval $u_\pm=\sigma^{-1/4}e^{\pm P_\epsilon}
+(1+O(\epsilon))$. On a fixed negative subinterval $u_-$ is
+$2|\sigma|^{-1/4}$ times the sine with phase
+$2|\sigma|^{3/2}/(3\epsilon)+\pi/4$, with an additive $O(\epsilon)$
+inside that factor.
+
+Choose exact solutions with the data of $u_-$ at the right end and of
+$u_+$ at the left end. In variation of constants the kernel is, up to
+sign,
+\[
+ \tfrac{\epsilon}{2}\big(u_+(\sigma)u_-(s)-u_-(\sigma)u_+(s)\big)R(s).
+\]
+For the minus solution integrate to the left, for the plus solution to the
+right. After division by the respective envelope $M e^{\pm P_\epsilon}$,
+monotonicity of $P_\epsilon$ bounds the integral operator in sup norm
+by $C\epsilon\int M^2\le C'\epsilon$. The difference from each reference
+solution is thus bounded by $O(\epsilon)$ times its envelope. Differentiating
+the integral gives the same relative-to-envelope estimate for the derivative.
+The Wronskian is $(2/\epsilon)(1+O(\epsilon))$ by evaluation at $\sigma=0$.
+It is unchanged on returning to $x$. Denote the resulting solutions by
+$H_-,H_+$. Then
+\[
+ H(x)=\frac{H_-(x)H_+(r)-H_+(x)H_-(r)}
+            {\epsilon\,\operatorname{Wr}(H_-,H_+)} .
+\]
+On the indicated left interval the second term is exponentially smaller
+than the amplitude of the first. Substitution gives \eqref{eq:turn},
+including cancellation of the factor two.
+\end{proof}
+
+Fix a sufficiently small open interval $J$ with $\overline J\subset\Omega$.
+There is an interval $I$ to the left of the common branch $b(E)$, with
+$E-V$ uniformly positive on $\overline I$ and no intervening turning
+point for $E\in\overline J$. Choose $0\le\chi\in C_c^\infty(I)$, nonzero,
+and put $I_\chi(E)=\int\chi(x)/\sqrt{E-V(x)}\dd x$ over $I$.
+For small $h$ write $b_h(E)$ for the nearby root of $Q-E$ and
+$d_h(E)=\int_{b_h(E)}^L\sqrt{Q-E}$. Substituting
+$x=b_h(E)+(L-b_h(E))t$ and factoring out $\sqrt t$ shows smooth
+dependence on $(h,E)$ and gives
+\[
+ d_h(E)=d(E)+\tfrac h2\int_{b(E)}^L W/\sqrt{V-E}+O(h^2)
+\]
+uniformly on $\overline J$. Apply \lemref{lem:turn} to $Q-E_j$ on
+$[\inf I,L]$ with $\epsilon=h$. The eigenfunction there is
+$-h\phi_j'(L)H$. After squaring, the oscillatory term integrated against
+$\chi/\sqrt{E_j-Q}$ is $O(h)$ by integration by parts, since the phase
+derivative before division by $h$ is bounded away from zero. It follows that
+\begin{equation}\label{eq:wfrom}
+ w_j e^{2d(E_j)/h}
+ =\frac{2\pi\rho(E_j)}{I_\chi(E_j)}
+ (1+O(h))\int\chi|\phi_j|^2,\qquad E_j\in J .
+\end{equation}
+The error is multiplicative even when the local eigenfunction mass is
+small.
+
+\subsection{A local spectral average on shrinking intervals}
+We transfer \eqref{eq:wfrom} to a measure at a resolution finer than
+$\sqrt h$. This suffices to integrate $e^{-\Delta/h}$ with relative
+precision near an arbitrary compact set of regular contacts.
+
+\begin{lemma}\label{lem:mesh}
+With $J,\chi$ as above, let $J'\Subset J$. Uniformly for intervals
+$B\subset J'$ of length $h^{2/3}/2\le l\le2h^{2/3}$, with either
+convention on endpoints,
+\begin{equation}\label{eq:mesh}
+ h\sum_{E_j\in B} w_j e^{2d(E_j)/h}
+     =\int_B\rho(E)\dd E+o(l).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first regularize the local measure and then estimate the error at
+the two ends of $B$. Set
+\[
+ \nu_h=h\sum_j\left(\int\chi|\phi_j|^2\right)\delta_{E_j},\quad
+ \eta=h^{3/4},\qquad P_\eta(t)=\frac{\eta}{\pi(t^2+\eta^2)}.
+\]
+We claim that uniformly on $J$,
+\begin{equation}\label{eq:smoothed}
+ (P_\eta*\nu_h)(E)=\frac{I_\chi(E)}{2\pi}+o(1).
+\end{equation}
+In the spectral expansion the left side is $h/\pi$ times the integral
+against $\chi(y)$ of the imaginary part of the diagonal kernel of
+$(P_h-E-i\eta)^{-1}$. For fixed $h$ evaluation at $y$ is continuous on
+the form domain $H^1_0$, so
+$\sum_j|\phi_j(y)|^2/(1+E_j)<\infty$. This justifies evaluation of the
+resolvent on a point source and the diagonal expansion. The imaginary
+parts are nonnegative.
+
+On a fixed small neighborhood of $y\in\supp\chi$ put
+$q=\sqrt{Q-E-i\eta}$. Here $|q|\asymp1$, $\re q\ge c\eta$ and its first
+two derivatives are bounded. With a smooth cutoff $\vartheta$ equal to
+one at and near zero and supported in that neighborhood after translation,
+use the approximate Green function
+\[
+ \frac{\vartheta(x-y)}{2h\sqrt{q(x)q(y)}}
+ \exp\left(-\frac1h\int_{\min(x,y)}^{\max(x,y)} q\right).
+\]
+Its derivative jump is $-1/h^2$. Away from $y$, applying $P_h-E-i\eta$
+leaves a residual of $L^2$ norm $O(h\sqrt{h/\eta})$. Indeed the terms
+with one phase derivative cancel by the factor $q(x)^{-1/2}$, leaving
+$O(h)e^{-c\eta|x-y|/h}$ and exponentially small cutoff terms. For
+$u=(P_h-E-i\eta)^{-1}f$, we have
+$\|u\|+h\|u'\|\le C\eta^{-1}\|f\|$ by the spectral bound and the real
+part of the equation. Hence $\|u\|_\infty\le C h^{-1/2}\eta^{-1}\|f\|$.
+The error on the diagonal after multiplication by $h$ is
+$O(h^2\eta^{-3/2})=o(1)$. Since $\im(1/(2q(y)))$ tends uniformly to
+$1/(2\sqrt{E-V(y)})$, this proves \eqref{eq:smoothed}.
+
+For intervals of length $r\ge\eta$ in a fixed compact neighborhood of
+$J'$ inside $J$, $\nu_h$ assigns mass at most $Cr$. Integrate
+\eqref{eq:smoothed} on the enlargement by $\eta$ at either end to see this.
+We now estimate
+$\int|\mathbf1_B-P_\eta*\mathbf1_B|\dd\nu_h$.
+The $\eta$-neighborhoods of the endpoints contribute $O(\eta)$.
+At distance $s$ from the nearer endpoint, $\eta<s\le l$, the difference
+is at most $C\eta/s$. Each dyadic layer gives $O(\eta)$.
+At larger distance the bound $C\eta l/s^2$ gives another $O(\eta)$ by
+summation, using \eqref{eq:count} outside the compact neighborhood.
+Thus the error is $O(\eta(1+\log(l/\eta)))=o(l)$. This includes any
+endpoint atoms. Integrating \eqref{eq:smoothed} on $B$ now gives
+$\nu_h(B)=\int_B I_\chi/(2\pi)+o(l)$. Since $\rho/I_\chi$ is smooth on
+the compact neighborhood, \eqref{eq:wfrom} gives \eqref{eq:mesh}.
+\end{proof}
+
+We will also use the local counting argument in rescaled variables. In
+this form it requires no uniform bound on the potential outside the
+allowed interval.
+\begin{corollary}\label{cor:local}
+Let $-\epsilon^2\partial_y^2+U_\epsilon$ be Dirichlet on finite intervals
+which may vary with $\epsilon\downarrow0$, with smooth real potentials.
+On a fixed interior interval containing $\supp\chi$ in its interior assume
+uniform smooth bounds and $e-U_\epsilon\ge c>0$ for $e$ in a neighborhood
+of a fixed compact energy interval. For the normalized eigenpairs
+$(e_j,\psi_j)$ and cells $B$ there of length between
+$\epsilon^{2/3}/2$ and $2\epsilon^{2/3}$,
+\begin{equation}\label{eq:localcount}
+ \epsilon\sum_{e_j\in B}\int\chi|\psi_j|^2
+ =\int_B\int\frac{\chi(y)}{2\pi\sqrt{e-U_\epsilon(y)}}\dd y\dd e
+    +o(|B|)
+\end{equation}
+uniformly, where $0\le\chi$ is a fixed smooth compactly supported function.
+\end{corollary}
+\begin{proof}
+Only two estimates in the proof of \lemref{lem:mesh} used global bounds.
+For the point evaluation of the resolvent take a cutoff $\vartheta$ in
+the fixed interior interval equal to one near $\supp\chi$. The real part
+of the equation gives
+$\epsilon^2\|(\vartheta u)'\|^2\le C(\|u\|^2+\|f\|\|u\|)$,
+since differentiation of the cutoff adds
+$\epsilon^2\|\vartheta' u\|^2$. The norm bound $\|u\|\le\eta^{-1}\|f\|$
+uses only self-adjointness. Thus the local argument for
+\eqref{eq:smoothed} applies with the new potential in the main term.
+For the distant part of the smoothing error the same Green function
+estimate at a fixed energy and $\eta=1$ gives
+$\epsilon\sum_j(1+e_j^2)^{-1}\int\chi|\psi_j|^2\le C$.
+This replaces \eqref{eq:count} there. The interval estimate now gives
+\eqref{eq:localcount}.
+\end{proof}
+
+\subsection{Exponential weights on a moving energy range}
+To obtain a relative estimate when the time varies, it is important to
+include cells on which the maximum of the integrand moves towards an end.
+We give a comparison valid for a varying exponent. It will be used both
+on fixed compact energy intervals in $\Omega$ and after dilation near $v$.
+
+\begin{lemma}\label{lem:cells}
+Let $I_0$ be a compact interval of positive length in the interior of
+a bounded interval
+$I_1$. Suppose positive measures $\Theta_\epsilon,\Theta$ on $I_1$ depend
+on $\epsilon$ and that $\Theta$ has density between $cD$ and $CD$ there
+for some $D=D_\epsilon>0$. Assume, uniformly on subintervals $B$ of
+length between $\epsilon^{2/3}/2$ and $2\epsilon^{2/3}$,
+\[
+ |\Theta_\epsilon(B)-\Theta(B)|=o(D|B|).
+\]
+Let $F_\epsilon$ be real with $|F_\epsilon''|\le C$ on $I_1$. For
+uniformly bounded, equicontinuous tests $f_\epsilon$ there, allowing
+values in a Banach space, one has
+\begin{equation}\label{eq:weighted}
+ \left\|\int_{I_0} f_\epsilon e^{-F_\epsilon/\epsilon}
+          \dd(\Theta_\epsilon-\Theta)\right\|
+ \le o(1)\int_{I_1} e^{-F_\epsilon/\epsilon}\dd\Theta .
+\end{equation}
+Either endpoint of $I_0$ may be omitted.
+\end{lemma}
+\begin{proof}
+Partition $I_0$ into cells of the indicated lengths. If $|F_\epsilon'|$
+is at most $\epsilon^{5/12}$ somewhere in the cell, then $F_\epsilon/\epsilon$
+has oscillation $O(\epsilon^{1/12})$ there. Freezing the exponential with
+relative error $o(1)$ and the test with additive error $o(1)$ gives an
+error of $o(1)$ times the continuous weighted mass of that cell.
+
+On every other cell move from the endpoint of smaller $F_\epsilon$ in the
+direction of decrease by a distance between $c_0\epsilon^{5/12}$ and
+$2c_0\epsilon^{5/12}$. For small fixed $c_0>0$, the derivative keeps its
+sign and at least half the stated lower bound in modulus by the second
+derivative estimate. Throughout this new interval in $I_1$,
+$F_\epsilon$ is at least $c_1\epsilon^{5/6}$ below its minimum on the
+original cell. The ratio of the sum of both weighted cell masses to the
+continuous weighted mass on $I_1$ is therefore at most
+$C\epsilon^{2/3-5/12}e^{-c_1\epsilon^{-1/6}}$. This remains negligible
+after summing over $O(\epsilon^{-2/3})$ cells.
+\end{proof}
+
+In particular for $T_h\to T_*$, on compact subintervals of $\Omega$
+we use
+\begin{equation}\label{eq:phaseh}
+ \Delta_h(E)=\Delta(E)+(T_h-T_*)E,\qquad
+ d\Theta_h=h\sum_j w_j e^{2d(E_j)/h}\delta_{E_j},\qquad
+ d\Theta=\rho(E)\dd E .
+\end{equation}
+The sum here and below is restricted to energies in the stated regular
+region. Then $d\mu_{h,T_h}=e^{-\Delta_h(E)/h}\dd\Theta_h$ on that region,
+and \eqref{eq:weighted} applies by \lemref{lem:mesh} with $\epsilon=h$.
+
+\subsection{A relative formula using only the coefficients}\label{ss:relative}
+We describe the contribution of $v$ before stating the formula. Put
+\[
+ \sigma=T_*-A'(v)>0,\qquad \sigma_h=T_h-A'(v),\qquad
+ \kappa=\tfrac12 V''(L),\qquad
+ \sigma_c=\begin{cases}
+   \pi/(2\sqrt{-\kappa}) &\text{if }\kappa<0,\\
+   +\infty &\text{if }\kappa\ge0 .
+ \end{cases}
+\]
+We use $\sigma_c$ only for $V'(L)=0$. Suppose $v\in Z$. If $V'(L)>0$,
+$d(v-\delta)=O(\delta^{3/2})$ at a simple root, contradicting
+$\Delta(v-\delta)=-\sigma\delta+2d(v-\delta)+O(\delta^2)\ge0$.
+If $V'(L)<0$, or $V'(L)=0$ and $\kappa>0$, the endpoint is a strict
+local minimum with a fixed barrier to its left. Thus $v$ is isolated in
+$Z$, since $d(v-)>0$ when $m<v$. For $V'(L)=\kappa=0$ and $m<v$ we have
+$d(v-\delta)/\delta\to\infty$. Indeed on $0\le L-x\le R\sqrt\delta$
+we have $V\ge v-\delta/2$ for every fixed $R$ and all sufficiently small
+$\delta>0$. Again $v$ is isolated.
+
+For $V'(L)=0$ and $\kappa<0$, write $y=L-x$ and invert
+$u=\sqrt{v-V(L-y)}$ locally as $y=\psi(u)$, with
+$\psi'(0)=1/\sqrt{-\kappa}$. For small $\delta>0$,
+\begin{equation}\label{eq:criticaledge}
+ \begin{split}
+ 2d(v-\delta)&=2\delta\int_0^1\sqrt{1-t^2}\,\psi'(\sqrt\delta\,t)\dd t
+   =\sigma_c\delta+O(\delta^{3/2}),\\
+ \rho(v-\delta)&=\frac{\sqrt\delta}{\pi}
+         \big(e^{-\sigma_c W(L)}+O(\sqrt\delta)\big).
+ \end{split}
+\end{equation}
+For the second identity substitute $u=\sqrt\delta\,t$ in
+\eqref{eq:rho}. Both quotients by the leading powers of $\delta$ are
+smooth in $\sqrt\delta$ up to zero. In particular $\sigma\le\sigma_c$.
+If the inequality is strict, $v$ is again isolated. When
+$\sigma=\sigma_c$, we must integrate up to $v$, since the leading
+linear terms in $\Delta(v-\delta)$ cancel.
+
+The following definition combines the integral over regular energies
+with the boundary contribution. Write $\zeta_1$ for the smallest positive
+zero of $\Ai(-z)$. For $0<t<\sigma_c$ define
+\begin{equation}\label{eq:osc}
+ D_\kappa(t)=\frac{1}{2\sqrt\pi\,S_{4\kappa}(t)^{3/2}},
+ \qquad S_{4\kappa}(0)=0,\quad S_{4\kappa}'(0)=1,\quad
+ S_{4\kappa}''=4\kappa S_{4\kappa}.
+\end{equation}
+
+\begin{definition}\label{def:beta}
+Suppose $a<0$. Fix one smooth cutoff $0\le\chi_0\le1$ on $[m,v]$,
+independently of $h$ and of the times $T_h$. In both cases below the
+neighborhoods and supports are fixed in the relative topology of $[m,v]$.
+Smoothness means restriction from an open neighborhood.
+For any $T_h>0$ tending to $T_*$ and all sufficiently small $h$, put
+\begin{equation}\label{eq:beta}
+ \beta_{h,T_h}(dE)=
+ \chi_0(E)\mathbf1_\Omega(E)e^{-\Delta_h(E)/h}\rho(E)\dd E+
+ e^{-(T_h-T_*)v/h} b_h^{\,v}\,\delta_v(dE),
+\end{equation}
+where the coefficient of the possible atom is determined by
+\begin{equation}\label{eq:atom}
+ b_h^{\,v}=
+ \begin{cases}
+ h\gamma\,e^{-\sigma_h(\gamma^{2/3}\zeta_1 h^{-1/3}+W(L))}
+   & v\in Z,\ V'(L)=-\gamma<0,\\
+ h^{3/2}e^{-\sigma_h W(L)}D_\kappa(\sigma_h)
+   & v\in Z,\ V'(L)=0,\ \sigma<\sigma_c,\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\end{equation}
+The comparison with $\sigma_c$ uses the limiting slope $\sigma$, even
+if $\sigma_h$ crosses $\sigma_c$ repeatedly. In the second line
+$0<\sigma_h<\sigma_c$ eventually. The density in \eqref{eq:beta} is integrated only on $\Omega$.
+
+If $b_h^{\,v}>0$, require $\chi_0=1$ near $Z\setminus\{v\}$ and
+$\supp\chi_0\Subset\Omega$. One may take $\chi_0=0$ when $Z=\{v\}$,
+in particular when $m=v$.
+
+If $b_h^{\,v}=0$, require $\chi_0=1$ near all of $Z$. This case occurs
+exactly when $v\notin Z$ or when $v\in Z$, $V'(L)=0$, $\kappa<0$
+and $\sigma=\sigma_c$. In the former case require
+$\supp\chi_0\Subset\Omega$. In the latter require
+$\supp\chi_0\subset\Omega\cup\{v\}$, with $\chi_0=1$ on $[v-r,v]$
+for some fixed $r>0$.
+\end{definition}
+
+Indeed, by \lemref{lem:contact} the contacts below $v$ lie in $\Omega$.
+They form a compact subset there if $v\notin Z$ or $v$ is isolated in
+$Z$. In the case $\sigma=\sigma_c<\infty$ with $v\in Z$ and $V'(L)=0$,
+the inverse $\psi$ used in \eqref{eq:criticaledge} gives a simple last
+root for every $E\in(v-r,v)$ for small $r$. Thus the required cutoff exists in each case.
+For a finite positive measure $\beta$ on $[m,v]$ define
+$\mathcal R(\beta)=\int U_E\dd\beta(E)$. Since $v-E\ge0$, the kernels are
+nonnegative, and \eqref{eq:box} gives $\|\mathcal R(\beta)\|\asymp
+\beta([m,v])$. All quantities in \eqref{eq:beta} can be computed without
+the eigenvalues of $P_h$.
+
+\begin{theorem}\label{thm:relative}
+Suppose $a<0$. For each fixed cutoff in Definition~\ref{def:beta}
+and every sequence $T_h>0$ with $T_h\to T_*$, write
+$\beta=\beta_{h,T_h}$. Then
+\begin{equation}\label{eq:cl}
+ \|\widetilde R_{T_h}-\mathcal R(\beta)\|_{\HS}
+       =o(\beta([m,v])),\qquad
+ C_h(T_h)\sim\|\mathcal R(\beta)\|.
+\end{equation}
+The errors may depend on the fixed cutoff. There is no restriction
+on $(T_h-T_*)/h$.
+\end{theorem}
+\begin{proof}
+We compare $\mu_{h,T_h}$ and $\beta$ on the fixed tests $f=1$ and
+$f(E)=U_E$.
+The latter is continuous in $\HS$ on $E\ge m/2$ and bounded there.
+The mass of $\beta$ is at least $e^{-o(1)/h}$, in the sense that
+$\liminf h\log\beta([m,v])\ge0$. This follows from \eqref{eq:atom} if
+present, or by integrating on a fixed subinterval of $\Omega$ where
+$\chi_0=1$ and $\Delta$ is arbitrarily small. Such an interval exists
+even if $Z=\{v\}$ and $\sigma=\sigma_c$, by \eqref{eq:criticaledge}.
+On any closed set disjoint from $Z$, both measures have mass $O(e^{-c/h})$
+by \lemref{lem:weight} and lower semicontinuity of $\Delta$. In this
+argument the change $T_h-T_*=o(1)$ is uniform in the phase on compact
+energy sets, and the tail in \eqref{eq:mu} is uniformly negligible.
+
+If $v\in Z$, write $J_h(E)=A(E)-A(v)-T_h(E-v)$ and
+$\lambda_h=e^{(T_h-T_*)v/h}\mu_{h,T_h}$ as in \eqref{eq:cutweight}.
+First apply \propref{prop:edgemass} to $f$ times a fixed smooth function
+equal to one near $v$ and supported in $(v-r,v+r)$.
+For a positive atom choose this interval
+disjoint from $\supp\chi_0$. Multiplying \eqref{eq:edgeatom} by
+$e^{-(T_h-T_*)v/h}$ gives the atom in \eqref{eq:beta} with error
+$o(\beta([m,v]))$. For a zero atom choose $r$ so that $\chi_0=1$ on
+$[v-r,v]$ and $(v-r,v)\subset\Omega$. For the integral and error scale
+$M_{h,r}$ in \eqref{eq:edgecont} we have, on $(v-r,v)$,
+\[
+ J_h(E)-2d(E)-(T_h-T_*)v=-\Delta_h(E),\qquad
+ e^{-(T_h-T_*)v/h}M_{h,r}=\beta((v-r,v)).
+\]
+Thus the error is again $o(\beta([m,v]))$, even when contacts
+accumulate at $v$.
+
+The remaining test is $f$ itself if $v\notin Z$. In either case
+the contacts in its support form a compact subset of $\Omega$ on
+which $\chi_0$ is locally one. We cover these contacts by the interiors
+of finitely many fixed compact intervals $I_0$, each contained in the
+interior of a larger interval $I_1\Subset\Omega$ with $\chi_0=1$
+throughout $I_1$. We use a fixed smooth partition of unity near these
+contacts subordinate to the smaller intervals. For each piece \lemref{lem:cells} and
+\eqref{eq:phaseh} give an error $o(1)\beta(I_1)$.
+Off these neighborhoods the exponential bound applies. This proves
+\[
+ \left\|\int f\dd(\mu_{h,T_h}-\beta)\right\|=o(\beta([m,v])) .
+\]
+In particular $m_{h,T_h}\sim\beta([m,v])$. Applying \propref{prop:relative}
+and the lower bound for $\|\mathcal R(\beta)\|$ gives \eqref{eq:cl}.
+For two admissible fixed cutoffs their difference is supported on a
+compact subset of $\Omega$ disjoint from $Z$. The resulting measures
+therefore differ by $O(e^{-c/h})$ in total variation for some $c>0$.
+\end{proof}
+
+\subsection{The limiting quadratic form}
+We can now let $h$ tend to zero at equality. Both types of atoms in
+\eqref{eq:atom} have vanishing mass. Their size still matters for a
+relative estimate when the limiting cost is zero.
+
+\begin{proof}[Proof of \thmref{thm:minus}]
+By \lemref{lem:contact}, $Z\setminus\Omega\subset\{v\}$. With
+$T_h=T_*+hs_h$, $s_h\to s$, the density in \eqref{eq:beta} is
+$\chi_0\mathbf1_\Omega e^{-s_h E}e^{-\Delta/h}\rho$.
+It is bounded uniformly, by \eqref{eq:criticaledge} when the cutoff
+reaches $v$. For $s_h=0$, dominated convergence and the proof of
+\thmref{thm:relative}, which applies to any bounded continuous scalar test,
+give \eqref{eq:weak}. For the moving times, \eqref{eq:cl} and dominated
+convergence in $\HS$ give $\widetilde R_{T_h}\to\U_s$. Since $T_*>\tau$,
+$\|K_{T_h}\|\to0$. By \eqref{eq:gram} we obtain
+\begin{equation}\label{eq:neggram}
+ D_h^{\,L}\G_{h,T_h}(D_h^{\,L})^*\longrightarrow
+ \U_s\U_s^*\qquad\text{in trace norm}.
+\end{equation}
+Taking norms proves \eqref{eq:minus}.
+If $|Z|>0$, then $\U_s$ is injective. Indeed for $g\in\HH$ let
+$g^\sharp(E)=\int_0^\infty e^{-Eu}g(u)\dd u$, analytic in $\re E>0$.
+If $\U_s g=0$, multiply the output by $e^{p(L)\xi}$ and expand
+$S_{v-E}(\xi)$ at zero. Uniform convergence on compact $\xi$ sets implies
+that all polynomial moments of the finite measure
+\[
+ \mathbf1_{Z\cap\Omega}\,g^\sharp(E)e^{-sE}B_0(E)\rho(E)\dd E
+\]
+vanish, since $(v-E)^j$ span the polynomials. Polynomial density implies
+the measure is zero. Its weight is strictly positive apart from the factor
+$g^\sharp$ on a set of positive length. Analyticity gives $g^\sharp=0$,
+and Fourier uniqueness for $e^{-\sigma u}g(u)$ with $\sigma>0$ gives $g=0$.
+This proves infinite rank. If $|Z|=0$, the integral in \eqref{eq:minus}
+vanishes.
+\end{proof}
+
+\subsection{The earliest time for a fixed budget}\label{ss:budget}
+For a prescribed control norm $B>0$ write
+\[
+ \mathcal T_h(B)=\inf\{t>0:C_h(t)\le B\}.
+\]
+If the cost at $T_*$ tends to zero, the window $T_*+hs$ with bounded $s$
+does not locate $\mathcal T_h(B)$. The relative estimate
+\eqref{eq:cl} gives a single scalar equation for the correct center.
+
+\begin{corollary}\label{cor:budget}
+Let $a<0$ and $B>0$. Fix any cutoff as in Definition~\ref{def:beta}.
+For small $h$ let $u_h$ be the unique real solution
+of
+\begin{equation}\label{eq:budget}
+ \|\mathcal R(e^{u_h E}\beta_{h,T_*})\|=B.
+\end{equation}
+Then $\mathcal T_h(B)=T_*-h u_h+o(h)$. If $|Z|>0$ then $u_h$ converges
+to the unique $u$ with $\|\U_{-u}\|=B$. If $|Z|=0$ then $u_h\to+\infty$.
+\end{corollary}
+\begin{proof}
+Write $N_h(u)=\|\mathcal R(e^{uE}\beta_{h,T_*})\|$. For $u'>u$,
+\begin{equation}\label{eq:ratio}
+ e^{m(u'-u)}\le N_h(u')/N_h(u)\le e^{v(u'-u)}.
+\end{equation}
+The kernels in \eqref{eq:U} are nonnegative on the support of the measure,
+and their operator norm can be tested against nonnegative functions.
+Continuity and \eqref{eq:ratio} give existence and uniqueness.
+Now $N_h(0)$ is bounded and at least $e^{-C h^{-1/3}}$ for small $h$.
+For the lower bound use any atom in \eqref{eq:atom} or a regular interior
+contact, where $\Delta(E)\le C|E-E_0|^2$ yields mass at least $c\sqrt h$.
+If only $v$ is a contact and $\sigma=\sigma_c$, then
+$\Delta(v-\delta)\le C\delta^{3/2}$ and $\rho(v-\delta)\ge c\sqrt\delta$,
+giving mass at least $ch$ by integration up to $\delta=h^{2/3}$.
+Hence $u_h$ is bounded below and $u_h=O(h^{-1/3})$.
+
+Keep the same $\chi_0$ at $T_*$ and at $T_*-hu$ for $u=u_h+O(1)$.
+The density in \eqref{eq:beta} is multiplied by $e^{uE}$.
+Since $\sigma_h-\sigma=-hu=O(h^{2/3})$, the logarithm of a positive
+$b_h^{\,v}$ changes by $O(h^{1/3})$ in the first line of \eqref{eq:atom}
+and by $O(h^{2/3})$ in the second. Thus the atom, when present, is
+multiplied by $e^{uv}(1+o(1))$.
+By \thmref{thm:relative}, $C_h(T_*-hu)=(1+o(1))N_h(u)$.
+Evaluate at $u_h\pm\epsilon$ and use \eqref{eq:ratio} and time
+monotonicity, then let $\epsilon\downarrow0$. Finally $N_h(u)\to
+\|\U_{-u}\|$ for fixed $u$ by dominated convergence, and
+\eqref{eq:ratio} passes to any positive limiting profile. This proves
+the two alternatives.
+\end{proof}
+
+For $a>0$ the same monotonicity argument applied to
+\thmref{thm:plus} gives $\mathcal T_h(B)=\tau+\ell b+o(\ell)$, where
+the right side of \eqref{eq:plus} equals $B$ at the unique parameter $b$.
+
+The fixed neighborhood in Definition~\ref{def:beta} matters already for
+$L=1$, $V=1+x$, $a=-2\sqrt V$ and $c=a'/2$. Here $\Omega=(1,2)$ and
+\[
+ A(E)=\tfrac23\big((2+E)^{3/2}-(1+E)^{3/2}\big),\qquad
+ G(E)=A(0)+A(E)-\tfrac43(2-E)^{3/2}.
+\]
+On $(1,2)$ we have $G''=A''-1/\sqrt{2-E}<0$. Hence $EG'-G$ decreases
+from $4-\sqrt3-\sqrt2>0$ to $-(2+4\sqrt2)/3<0$.
+Its unique zero $E_0$ is the only contact, with
+$\Delta''(E_0)=-G''(E_0)>0$ and no atom at $v=2$.
+At $T_*$ the substitution $E=E_0+\sqrt h\,z$ and Gaussian domination
+near $E_0$ give
+\[
+ \beta_{h,T_*}([1,2])\sim\rho(E_0)\sqrt{2\pi h/\Delta''(E_0)} .
+\]
+Replacing $\chi_0$ by $\chi((E-E_0)/h)$ for a smooth compactly supported
+$0\le\chi\le1$ equal to one near zero would give mass asymptotic to
+$h\rho(E_0)\int_{\R}\chi$, since $\Delta/h=O(h)$ on that support.
+Both normalized measures converge to $\delta_{E_0}$. By continuity of
+$U_E$ in $\HS$, the operator per unit mass tends to the same nonzero
+$U_{E_0}$. Thus the shrinking cutoff would change even the order of
+the cost predicted by \eqref{eq:cl}. For $u=O(\log(1/h))$, weighting by
+$e^{uE}$ multiplies both equivalents by $e^{uE_0}$, since $u\sqrt h\to0$
+and the Gaussian bound persists after removing this factor. In
+\eqref{eq:budget} the shrinking cutoff would therefore replace the
+coefficient $1/(2E_0)$ of $h\log(1/h)$ in $T_*-\mathcal T_h(B)$
+by $1/E_0$.
+% End sections/endpoint.tex
+% Begin sections/short.tex
+\section{Finite-time interpolation before two transit times}\label{sec:short}
+
+Fix $0<T<\tau$. This includes every finite time when $a$ has a zero.
+For $m>0$ the norm of $K_T$ tends to one, by comparison of the flux tails
+in \eqref{eq:images} with the limits in \eqref{eq:airyops} as $b\to-\infty$.
+We estimate the expense of restriction to $(0,T)$ directly by solving
+the moment problem on this interval. An analytic function will serve
+twice, first in a necessary bound for all controls and then in constructing
+controls. Throughout Sections~\ref{sec:short} and \ref{sec:path} we may
+add a fixed constant to $c$ so that $W\ge1$, by \eqref{eq:shift}.
+In particular
+\begin{equation}\label{eq:Efloor}
+ E_j\ge h+h^2(j\pi/L)^2 .
+\end{equation}
+
+\subsection{The analytic function on a slit plane}
+For $g(t)=f(T-t)$ and $\mathcal F_g(z)=\int_0^T g(t)e^{-zt/h}\dd t$,
+the moment conditions in \eqref{eq:null} read
+\begin{equation}\label{eq:moment}
+ \mathcal F_g(E_j)=-c_j,\qquad c_j=e^{-TE_j/h}
+       \int_0^L y_0(x)e^{-F(x)/h}Y(x,E_j)\dd x.
+\end{equation}
+The zeros of $D$ specify where interpolation is required. We need to
+compensate for the growth of $D$ on the imaginary axis while leaving
+$\mathcal F_g$ the transform of a function supported in $[0,T]$.
+
+Take $\theta=T/2$, $\omega$ as in \eqref{eq:balance}, and set
+\begin{equation}\label{eq:slit}
+ \begin{gathered}
+ \mathcal D_\omega=\C\setminus\{iy:|y|\ge\omega\},\qquad
+ w(z)=\sqrt{\omega^2+z^2},\quad \re w>0,\\
+ \LL_T(z)=\theta w(z)-P-\int\log\frac{t_\omega+w(z)}{t}\dd\nu(t),
+ \qquad H_T(z)=-\theta z-\LL_T(z).
+ \end{gathered}
+\end{equation}
+The integral is analytic in $\mathcal D_\omega$ by \eqref{eq:phase};
+on $E\ge0$ we recover \eqref{eq:H}. Direct differentiation gives
+\begin{equation}\label{eq:Lder}
+ \LL_T'(z)=z\int\frac{\dd\nu(t)}{t_\omega(t_\omega+w(z))},
+ \qquad \LL_T(E)\ge\LL_T(0)\quad(E\ge0).
+\end{equation}
+On the imaginary axis
+\begin{equation}\label{eq:match}
+ \re A(iy)+\re\LL_T(iy)\le0,
+ \qquad\text{with equality on both banks of }|y|\ge\omega .
+\end{equation}
+On a cut, $|t_\omega+w(iy)|^2=t^2+y^2$. On the gap $|y|<\omega$,
+the negative of the left side is
+\[
+ \int\left(\operatorname{artanh}\frac{w(iy)}{t_\omega}
+                      -\frac{w(iy)}{t_\omega}\right)\dd\nu(t)\ge0,
+\]
+using $t_\omega^2-w(iy)^2=t^2+y^2$ and \eqref{eq:balance}.
+At $t=0$ the logarithmic singularity is integrable even for $m=0$
+by the bound in \eqref{eq:phase}. Globally we have
+\begin{equation}\label{eq:Lend}
+ \re\LL_T(z)\ge\theta|\re z|-C(1+\sqrt{|z|}).
+\end{equation}
+Indeed $\re w(z)\ge|\re z|$ by the square root formula, and the real
+part of the logarithmic integral is bounded by
+$\int\log(1+C(1+|z|)/t)\dd\nu(t)$, which equals
+$A(C(1+|z|))-P$. The estimates are uniform for durations in compact
+subsets of $(0,\tau)$.
+
+We give determinant estimates including the region near zero energy,
+where the strictly positive root hypothesis of \lemref{lem:wkb} may fail.
+For each fixed $y_{\min}>0$, that lemma gives
+\begin{equation}\label{eq:Docut}
+ |D(iy)|\asymp(1+|y|)^{-1/2} e^{\re A(iy)/h},\qquad |y|\ge y_{\min} .
+\end{equation}
+Here $\sqrt{Q-iy}$ has real part at least $c_{y_{\min}}\sqrt{1+|y|}$,
+the perturbation $hW$ changes the logarithm of the modulus by $O(1)$,
+and $\re A(-iy)=\re A(iy)$.
+For $|y|\le y_{\min}$ we have
+\begin{equation}\label{eq:Dzero}
+ h\log|D(iy)|\le\re A(iy)+o(1)\quad\text{uniformly},\qquad
+ h\log D(0)\longrightarrow P .
+\end{equation}
+For the first assertion, put $q=Q-iy$ and $l=|q|^{1/2}$. The system for
+$(lY,hY_x)$ after multiplying its derivative by $h$ has matrix with rows
+$(hl'/l,l)$ and $(q/l,0)$. Without its diagonal entry the largest
+eigenvalue of the Hermitian part is $|l+\overline q/l|/2=\re\sqrt q$.
+The diagonal term is $O(\sqrt h)$ since
+$|V'|\le C\sqrt V$ and $Q\ge V+h$. Also $l\ge\sqrt h$ and
+$|\sqrt q-\sqrt{V-iy}|\le C\sqrt h$. Integrating the norm bound proves
+the first assertion. For the lower bound at zero use a fixed partition
+and replace $Q$ on each interval by the minimum of $V$ there. The two
+components $(Y,hY_x)$ at zero energy remain nonnegative, and the integral
+equation gives componentwise comparison. For constant potential $q\ge0$
+and interval length $l$ the propagation matrix has diagonal entries
+$\cosh(\sqrt q\,l/h)$ and upper right entry $\sinh(\sqrt q\,l/h)/\sqrt q$,
+with the latter equal to $l/h$ for $q=0$. The upper right entry on the
+first interval and the diagonal entries thereafter give the lower sum
+for $\int p$ in the limit of $h\log D(0)$. Refining the partition proves
+\eqref{eq:Dzero}.
+
+\subsection{A necessary inequality retaining the residue signs}
+The moment conditions impose a bound on a linear combination of all
+residues. The following analytic factor ensures convergence on large arcs.
+\[
+ k_0(z)=(1+w(z))^{-4}\exp\big(-(1+w(z))^{3/4}\big).
+\]
+It is positive on the real axis. Define the spatial function
+\begin{equation}\label{eq:dualtest}
+ N_h(x)=e^{-F(x)/h}\sum_j k_0(E_j)e^{H_T(E_j)/h}
+                           \frac{Y(x,E_j)}{D'(E_j)} .
+\end{equation}
+Then
+\begin{equation}\label{eq:dualbound}
+ C_h(T)\ge c_T\|N_h\|_{L^2(0,L)}
+\end{equation}
+for small $h$. To prove this integrate the meromorphic function
+\[
+ k_0(z)\,\frac{e^{(\theta z-\LL_T(z))/h}\mathcal F_g(z)}{D(z)}
+\]
+over the truncated slit plane. On the two banks of each cut the modulus
+is at most $C_T\|g\|(1+|y|)^{-7/2}$ by \eqref{eq:match} and
+\eqref{eq:Docut}. Small arcs around the tips give zero in the limit.
+On large circles chosen as in \eqref{eq:circle},
+$|e^{\theta z/h}\mathcal F_g(z)|\le\sqrt T\|g\|e^{\theta|\re z|/h}$.
+By \eqref{eq:Lend}, the remaining growth for fixed $h$ is bounded by
+$\exp(C_h\sqrt{|z|}\log(2+|z|))$ before multiplication by $k_0$.
+Since $\re(1+w)^{3/4}\ge\cos(3\pi/8)|1+w|^{3/4}$ the circle integrals
+tend to zero. The sum of residues is $-\int_0^L y_0 N_h$ by
+\eqref{eq:moment}. It converges absolutely by \eqref{eq:res},
+\eqref{eq:rellich} and $H_T(E)\le-\theta E-\LL_T(0)$. Taking the infimum
+over controls and then the supremum over unit data proves \eqref{eq:dualbound}.
+
+\subsection{An entire multiplier with the prescribed duration}
+To construct controls at the same exponential scale as \eqref{eq:dualtest}
+we realize $\LL_T$ as a logarithmic potential. For $y\ge\omega$ put
+\begin{equation}\label{eq:sigma}
+ \sigma_T(y)=\frac{y\sqrt{y^2-\omega^2}}{\pi}
+          \int\frac{\dd\nu(t)}{t_\omega(t^2+y^2)} .
+\end{equation}
+Then $0\le\sigma_T\le\theta/\pi$, with strict positivity for $y>\omega$
+and limit $\theta/\pi$ at infinity by \eqref{eq:balance}. We have
+\begin{equation}\label{eq:logpot}
+ \LL_T(z)-\LL_T(0)
+ =\int_\omega^\infty\log(1+z^2/y^2)\sigma_T(y)\dd y,\qquad z\in\mathcal D_\omega .
+\end{equation}
+For $z>0$ differentiate the integral and set $u=\sqrt{y^2-\omega^2}$.
+Partial fractions give
+\[
+ \int_0^\infty\frac{2u^2\dd u}{\pi(u^2+c^2)(u^2+d^2)}=\frac1{c+d}
+ \quad(c,d>0).
+\]
+Taking $c=t_\omega$, $d=w(z)$ yields \eqref{eq:Lder}. Both sides
+of \eqref{eq:logpot} vanish at zero and are analytic. The real part
+extends continuously to the cuts by local integrability of the logarithm
+against the bounded density.
+
+Choose $y_n>\omega$ by $\int_\omega^{y_n}\sigma_T(y)\dd y=nh$ for $n\ge1$.
+Define
+\begin{equation}\label{eq:M}
+ \mathfrak m_{h,T}(z)=e^{\LL_T(0)/h}\prod_{n\ge1}(1+z^2/y_n^2).
+\end{equation}
+Since $y_n\ge n\pi h/\theta$, this is entire of exponential type at most
+$\theta/h$. Indeed for $r=|z|$ the logarithm of the product in modulus
+is bounded by
+$\int_0^\infty\log(1+(r\theta/(\pi h u))^2)\dd u=r\theta/h$,
+by monotonicity and integration by parts.
+
+\begin{lemma}\label{lem:mult}
+Write $\mathfrak m=\mathfrak m_{h,T}$. Uniformly for durations in a
+compact subset of $(0,\tau)$ there are constants $C,N$ such that
+\begin{align}
+ (1+E^2/\omega^2)^{-1} e^{\LL_T(E)/h}
+  &\le\mathfrak m(E)\le e^{\LL_T(E)/h},\qquad E\ge0,\label{eq:Mreal}\\
+ |\mathfrak m(iu)|&\le C h^{-N}(1+|u|)^N e^{\re\LL_T(iu)/h},\quad u\in\R.
+       \label{eq:Mimag}
+\end{align}
+On compact subsets away from the cuts and in sectors
+$\re z\ge c|z|$ for fixed $c>0$ one has
+\begin{equation}\label{eq:Minv}
+ |\mathfrak m(z)|^{-1}\le C(1+|z|)^C e^{-\re\LL_T(z)/h}
+\end{equation}
+with constants depending also on the compact set or sector.
+\end{lemma}
+\begin{proof}
+The cumulative count of the $y_n$ differs from
+$h^{-1}\int_\omega^y\sigma_T$ by a number in $(-1,0]$.
+Integration by parts against a function of bounded variation tending
+to zero therefore has error at most its total variation. For
+$\log(1+E^2/y^2)$ monotonicity gives the signed bounds \eqref{eq:Mreal}.
+For \eqref{eq:Mimag} take $u\ge0$ by symmetry. Replace
+$\log|1-u^2/y^2|$ by its maximum with
+$\log(h/(C_0(1+u)))$, for a large constant $C_0$. This only increases
+the discrete sum, and the variation is $O(\log(C(1+u)/h))$ since the
+function is monotone on either side of $u$. Where the function changes,
+$y\asymp u$ and $|y-u|\le C h$. The integral of the change against
+$\sigma_T/h$ is bounded by
+$Ch^{-1}\int_{-Ch}^{Ch}\log(Ch/|t|)\dd t=O(1)$.
+Equations \eqref{eq:logpot} and \eqref{eq:M} yield \eqref{eq:Mimag}.
+
+For \eqref{eq:Minv} the variation in $y$ of $\log|1+z^2/y^2|$ is
+bounded on the stated compact sets. In the sector we have
+$|y^2+z^2|\ge c'(y^2+|z|^2)$, and the absolute derivative is at most
+$C|z|^2/(y(y^2+|z|^2))$, of integral $O(\log(2+|z|))$.
+The same variation argument proves the result.
+\end{proof}
+
+\subsection{The interpolating control}
+We reserve a small part of the duration for polynomial decay on the
+imaginary axis. Take an integer $k>N+4$ with $N$ as in
+\lemref{lem:mult} on a fixed compact neighborhood of $T$ in $(0,\tau)$.
+For small $h$ let $S=T-2kh$ and use the multiplier at duration $S$.
+Define
+\begin{equation}\label{eq:inter}
+ \begin{split}
+ \mathcal M_h(z)&=\mathfrak m_{h,S}(z)(\sinh z/z)^k,\\
+ F_j(z)&=e^{-\theta(z-E_j)/h}
+    \frac{D(z)}{(z-E_j)D'(E_j)}
+    \frac{\mathcal M_h(z)}{\mathcal M_h(E_j)} .
+ \end{split}
+\end{equation}
+The function $F_j$ is entire with $F_j(E_i)=\mathbf1_{\{i=j\}}$.
+The centered function $e^{\theta z/h}F_j(z)$ has type at most
+$S/(2h)+k=\theta/h$ by \eqref{eq:Y} and \eqref{eq:M}.
+By \eqref{eq:match} at duration $S$, \eqref{eq:Docut},
+\eqref{eq:Dzero} and \eqref{eq:Mimag},
+\begin{equation}\label{eq:common}
+ \|D(iu)\mathcal M_h(iu)\|_{L^2(\R,du)}\le e^{o(1)/h}.
+\end{equation}
+The left side stays finite because $|\sin u/u|\le\min(1,|u|^{-1})$.
+Since $|iu-E_j|\ge h$ by \eqref{eq:Efloor}, $F_j(iu)$ is bounded and
+square integrable.
+
+Consequently $F_j=\mathcal F_{g_j}$ for some $g_j\in L^2(0,T)$.
+For completeness the support assertion follows by a contour shift.
+For fixed $h,j$ let $G_j=e^{\theta z/h}F_j(z)$. For every $\delta>0$,
+\[
+ |G_j(z)|\le C_\delta e^{(\theta/h+\delta)|\re z|}.
+\]
+On the right apply the maximum principle in each quadrant to
+$e^{-(\theta/h+\delta)z}G_j(z)$. It is bounded on the two rays by
+the type and the imaginary-axis bound. To justify passage to infinity
+first multiply by $\exp(-\epsilon(e^{-i\varphi}z)^{3/2})$, with $\varphi$
+the angle of the quadrant bisector. The real part of the power is bounded
+below by $c|z|^{3/2}$ in the quadrant. Then let $\epsilon\downarrow0$.
+The left quadrants follow by reflection. In the inverse Fourier transform
+of $G_j(ih\xi)$, pair against a smooth test supported in $(\theta,\infty)$
+and shift $\re z$ to $-\infty$. The factor $\int e^{zt/h}\psi(t)\dd t$
+decays faster than any inverse power of $|z|$ times
+$e^{(\inf\supp\psi)\re z/h}$ there, by integration by parts. A sufficiently
+small $\delta$ gives zero. The opposite shift treats $(-\infty,-\theta)$.
+Translation by $\theta$ now gives $g_j$ supported in $[0,T]$ and equality
+of the entire transforms. The functions $g_j$ are real by conjugation
+symmetry.
+
+Plancherel gives $\|g_j\|^2=(2\pi h)^{-1}\int_\R |F_j(iu)|^2\dd u$.
+Since $(\sinh E)/E\ge1$, the lower bound in \eqref{eq:Mreal} yields,
+uniformly in $j$,
+\begin{equation}\label{eq:gjbound}
+ \|g_j\|\le e^{o(1)/h}(1+E_j)^2
+    \frac{\exp((\theta E_j-\LL_S(E_j))/h)}{|D'(E_j)|}.
+\end{equation}
+Here and below the $o(1)$ in an exponential upper bound may absorb powers
+of $h^{-1}$. Since $\LL_S(E)\ge\LL_S(0)$, \eqref{eq:res},
+\eqref{eq:rellich}, Sobolev embedding and \eqref{eq:count} give absolute
+convergence of $-\sum_j c_j g_j$ in $L^2(0,T)$ for each small $h$.
+This is a time-reversed null control by \eqref{eq:moment}. Up to a minus
+sign its kernel as a map from initial data to controls is
+\begin{equation}\label{eq:source}
+ \mathcal C_h(x)=e^{-F(x)/h}\sum_j e^{-TE_j/h}Y(x,E_j)g_j
+       \ \in L^2(0,T),\qquad
+ C_h(T)\le\left(\int_0^L\|\mathcal C_h(x)\|^2\dd x\right)^{1/2}.
+\end{equation}
+The same bounds give convergence uniformly in $x$ at fixed $h$.
+For later use, the transform in time is
+\begin{equation}\label{eq:signed}
+ \begin{split}
+ \mathcal F_{\mathcal C_h(x)}(iu)
+  &=e^{-i\theta u/h}D(iu)\mathcal M_h(iu)\,\mathcal S_h(x,u),\\
+ \mathcal S_h(x,u)&=e^{-F(x)/h}\sum_j
+ \frac{e^{-\theta E_j/h}Y(x,E_j)}
+      {(iu-E_j)D'(E_j)\mathcal M_h(E_j)} .
+ \end{split}
+\end{equation}
+The common factor has subexponential norm by \eqref{eq:common}.
+Taking absolute values inside the series for $\mathcal S_h$ would in
+general lose the sharp bound for positive drift.
+
+\subsection{The last interval of negative drift}
+The estimates with absolute values are sharp where the weight grows all
+the way to $L$. For $a(L)\le0$ write
+\[
+ \Lambda_-(T)=-F(L)+\max_{m\le E\le v}\{H_T(E)-2d(E)\}.
+\]
+For the upper estimate suppose $a(L)<0$. Let $x_*$ be the last zero of
+$a$, or zero if $a<0$ everywhere. On $x_*\le x\le L$, \eqref{eq:res} and \eqref{eq:Z} give
+\begin{equation}\label{eq:sourceZ}
+ \frac{Y(x,E_j)}{D'(E_j)}
+       =-h w_j Z_h((L-x)/h,E_j).
+\end{equation}
+Here $-F(x)=-F(L)-\int_x^L p$. By \eqref{eq:prop},
+$\sqrt{(Q-E_j)_+}\le p+C\sqrt h$ since $E_j>0$. First choosing
+$\delta$ small and then taking $h\to0$ gives, uniformly in $j,x$ on the
+indicated range,
+\[
+ e^{-F(x)/h}\left|\frac{Y(x,E_j)}{D'(E_j)}\right|
+ \le h w_j \exp\big((-F(L)+o(1))/h\big).
+\]
+Use \eqref{eq:gjbound} in \eqref{eq:source}. On compact energies
+$-\theta E-\LL_S(E)\to H_T(E)$ uniformly. For larger energies the bound
+$-\theta E-\LL_S(0)$ controls the tail by \eqref{eq:count} and
+\eqref{eq:rellich}. Applying \eqref{eq:upw} to a maximal term on the
+compact part gives
+\begin{equation}\label{eq:negshort}
+ \limsup_{h\downarrow0}h\log\sup_{x_*\le x\le L}\|\mathcal C_h(x)\|
+ \le \Lambda_-(T).
+\end{equation}
+
+The matching lower estimate in fact holds whenever $a(L)\le0$.
+For $x=L-h\xi$ on a fixed small interval
+$\xi_0\le\xi\le2\xi_0$, we have
+$e^{-F(x)/h}\asymp e^{-F(L)/h}$.
+On any prescribed bounded energy interval $0\le E\le R$ the solution
+$Z_h(\xi,E)$ is bounded below by a positive constant for sufficiently
+small fixed $\xi_0$ by \eqref{eq:Z}. Thus by \eqref{eq:sourceZ} every
+term of \eqref{eq:dualtest} in this range has the same sign. Here
+\eqref{eq:sourceZ} is an identity independent of the sign of $a$. On the
+same spatial interval \eqref{eq:prop} bounds $|Z_h|$ uniformly for all
+$E\ge0$, so by the tail estimate just used the sum outside the range
+can be made exponentially small at any prescribed rate by taking $R$
+large first. Also $k_0$ is bounded below on $[0,R]$. For each
+$m<E<R$ as in \lemref{lem:weight}, the selected term there gives the
+exponent $-F(L)+H_T(E)-2d(E)$ as a lower bound on this spatial interval.
+Choose $R>v+1$ so the tail is negligible for $E\in[m,v+1]$.
+The interval length $h\xi_0$ costs only a power of $h$ in the norm.
+Right approximation and \eqref{eq:dualbound} give
+\begin{equation}\label{eq:neglo}
+ \liminf_{h\downarrow0}h\log C_h(T)\ge\Lambda_-(T),\qquad a(L)\le0.
+\end{equation}
+This settles the strict short-time case for $a<0$. For a negative last
+interval preceded by zeros, we still have to estimate the same control
+on the preceding part of the interval.
+% End sections/short.tex
+% Begin sections/contour.tex
+\section{Cancellation in the short-time control}\label{sec:path}
+
+We now handle the contribution of every initial point to the control
+in \eqref{eq:source}. A common contour for \eqref{eq:signed} gives an
+upper bound with the correct spatial weight. On a last interval of positive
+drift the same contour passes through a saddle of the dual sum
+\eqref{eq:dualtest}. We keep the assumptions of \secref{sec:short}.
+
+\subsection{A path inequality independent of the spatial point}
+On the two branches of the path
+\begin{equation}\label{eq:path}
+ z=r\pm iy,\qquad y=\sqrt{r^2+\omega r},\qquad r\ge0,
+\end{equation}
+we claim that for every $0\le x\le L$
+\begin{equation}\label{eq:phaseineq}
+ \re\big(H_T(z)-A_{[x,L]}(-z)\big)\le g(T)+P(x),
+\end{equation}
+strictly for $r>0$. It is enough to check the upper branch. For $t>0$
+put $a_t=t_\omega$, $w(z)=u+iv_1$, and
+\[
+ f_t(r)=\frac{r+u-\omega}{a_t}
+       -\log\left|\frac{a_t+w(z)}{a_t+\omega}\right|.
+\]
+We will show that
+\begin{equation}\label{eq:pointineq}
+ f_t(r)\ge0,\qquad f_t(r)+\log|1-z/t|\ge0
+\end{equation}
+with strict inequalities off zero. The two left sides vanish at zero.
+Since $ww'=zz'=-\omega/2+i(y+ry')$, where the derivatives are along
+the path, we have
+\[
+ f_t'(r)=\frac1{a_t}\left(1+\re\frac{zz'}{a_t+w}\right)
+ \ge\frac1{a_t}-\frac{\omega}{2a_t(a_t+u)}>0 .
+\]
+Here $v_1\ge0$. The derivative of the added logarithm is
+$(2r+\omega/2-t)/D_r$, where $D_r=t^2-2tr+2r^2+\omega r$.
+It remains to treat $t>2r+\omega/2$. Then $D_r\le t^2$, $r<t/2$
+and $u\ge\omega-r$ since $u^2-v_1^2=\omega^2-\omega r$. The three
+comparisons needed are
+\[
+\begin{aligned}
+ \frac1{a_t}-\frac{\omega}{2a_t(a_t+\omega)}-\frac{t-\omega/2}{t^2}
+    &=\frac{(a_t-t)^2}{2a_t t^2}>0,\\
+ \frac{t-\omega/2}{t^2}-\frac{t-2r-\omega/2}{D_r}
+    &=\frac{\omega tr+(t-\omega/2)(2r^2+\omega r)}{t^2D_r}
+       \ge \frac{\omega r}{t^3},\\
+ \frac{\omega}{2a_t(a_t+u)}-\frac{\omega}{2a_t(a_t+\omega)}
+    &\le\frac{\omega r}{2a_t(a_t+\omega-r)(a_t+\omega)}
+       \le\frac{\omega r}{t^3}.
+\end{aligned}
+\]
+Thus the derivative in the second inequality of \eqref{eq:pointineq}
+is positive as well. By \eqref{eq:balance} and \eqref{eq:slit},
+$\int f_t(r)\dd\nu(t)=\theta r+\re\LL_T(z)-\LL_T(0)$. Integrate
+the first inequality in \eqref{eq:pointineq} against $\nu_{[0,x]}$
+and the second against $\nu_{[x,L]}$. Adding and using \eqref{eq:phase}
+and $-\LL_T(0)=P+g(T)$ proves \eqref{eq:phaseineq}.
+
+\subsection{A uniform bound including stagnation points}
+We prove
+\begin{equation}\label{eq:globalshort}
+ \limsup_{h\downarrow0}\sup_{0\le x\le L}
+ \left(h\log\|\mathcal C_h(x)\|-P(x)+F(x)\right)\le g(T)
+\end{equation}
+with $\log0=-\infty$. Translate the path \eqref{eq:path} by $h^2$ to
+the right and traverse it from the upper to the lower half-plane. Call
+this path $\Gamma_h$. Closing it through the positive real axis gives
+positive orientation. By \eqref{eq:Efloor} its real crossing
+lies to the left of $E_1$, and $iu$ and all zeros of $\mathcal M_h$
+lie outside the enclosed region. The series in \eqref{eq:signed} is
+\begin{equation}\label{eq:pathres}
+ \mathcal S_h(x,u)=
+ \frac{e^{-F(x)/h}}{2\pi i}
+ \int_{\Gamma_h}\frac{e^{-\theta z/h}}{(iu-z)\mathcal M_h(z)}
+                  \frac{Y(x,z)}{D(z)}\dd z .
+\end{equation}
+Indeed one can close to the right on the circles of \eqref{eq:circle},
+where the closing arcs have $\re z\ge c|z|$. Use \eqref{eq:Minv} at
+duration $S$, $|\sinh z|\ge\sinh(\re z)$ for $\re z\ge0$, and
+\eqref{eq:Lend}. The decay in $\re z$ dominates the growth
+$e^{C_h\sqrt{|z|}\log(2+|z|)}$ at fixed $h$.
+
+Fix $0<\eta<\min(\omega/8,1/4)$. On the part $|z|\ge\eta$ of
+$\Gamma_h$ the root $\sqrt{Q-z}$ has real part at least
+$c_\eta\sqrt{1+|z|}$ for small $h$. Thus \eqref{eq:wkb} gives
+\[
+ \left|\frac{Y(x,z)}{D(z)}\right|
+ \le C_\eta\exp\left(-\frac{\re A_{[x,L]}(-z)}h\right).
+\]
+On compact parts of this path the inverse multiplier bound
+\eqref{eq:Minv} applies with $S\to T$, uniformly away from the cuts,
+and $|\sinh z/z|$ stays bounded below. Also $|iu-z|\ge h^2$.
+Hence \eqref{eq:phaseineq} bounds the real phase in \eqref{eq:pathres}
+by $g(T)+P(x)-F(x)+o_\eta(1)$, uniformly in $x,u$, on compact parts with
+$|z|\ge\eta$. The path shift by $h^2$ only contributes to the error
+by uniform continuity. By \eqref{eq:Lend} the tails have linear
+exponential decay in $|z|/h$, up to a fixed polynomial and the factor
+$e^{-F(x)/h}$. All compact parts have bounded length since
+$dy/dr=O(1+r^{-1/2})$.
+
+It remains to estimate the part inside $|z|\le\eta$ without a lower
+bound on $V$. We use
+\begin{equation}\label{eq:smallD}
+ \begin{aligned}
+ h\log|Y(x,z)|&\le P(x)+C\sqrt\eta+o_\eta(1),\\
+ h\log|D(z)|&\ge P-C\eta-o(1).
+ \end{aligned}
+\end{equation}
+For the first inequality take the vector
+$(lY,hY_x)$ with $l=\sqrt{V+\eta}$. In the system used for
+\eqref{eq:Dzero} the Hermitian bound is now
+$|hl'/l|+|l+\overline{(Q-z)}/l|/2\le p+C\sqrt\eta+C_\eta h$.
+For the second use the product for $D(z)/D(0)$. For $E_j\le\omega/2$,
+\[
+ |E_j-z|^2=(E_j-h^2-r)^2+r^2+\omega r\ge(E_j-h^2)^2 .
+\]
+By \eqref{eq:Efloor}, $\sum_j h^2/E_j=O(\sqrt h)$.
+For $E_j>\omega/2$, $\log|1-z/E_j|\ge-C\eta/E_j$, and
+$\sum_{E_j>\omega/2}E_j^{-1}=O(1/h)$ by \eqref{eq:count}. Now use
+\eqref{eq:Dzero}. This proves \eqref{eq:smallD}.
+In this disk $\sinh z/z$ is bounded away from zero and \eqref{eq:Minv}
+applies. Since $\LL_S(z)=\LL_T(0)+O(\eta)+o_\eta(1)$, the exponent in
+\eqref{eq:pathres}, multiplied by $h$, is at most
+$g(T)+P(x)-F(x)+C\sqrt\eta+o_\eta(1)$.
+Here $o_\eta(1)$ denotes a quantity tending to zero with $h$ at fixed
+$\eta$. By \eqref{eq:signed}, \eqref{eq:common} and Plancherel, we may
+first take $h\downarrow0$ and then $\eta\downarrow0$ to obtain
+\eqref{eq:globalshort}.
+
+When $a(L)\ge0$, monotonicity of $P(x)-F(x)$ gives the first upper
+bound in \eqref{eq:rate} for $T<\tau$. If $a(L)<0$ and $a$ has a zero,
+on $[0,x_*]$ we have $P(x)-F(x)\le P(x_*)-F(x_*)$. By \eqref{eq:lastzero}
+this suffices for the second upper bound there. On $[x_*,L]$ we use
+\eqref{eq:negshort}, for the same control. This completes the upper
+bounds for all drifts.
+
+\subsection{A saddle on the last interval of positive drift}
+Assume $a(L)>0$. Let $x_*$ be the last zero of $a$, or $0$ if $a>0$
+everywhere. The integral of $p^{-1}$ over $(x_*,L)$ is infinite in the
+first case and $\tau$ in the second. There is a unique
+$x_c\in(x_*,L)$ satisfying
+\begin{equation}\label{eq:xc}
+ \int_{x_c}^L p^{-1}\dd x=T .
+\end{equation}
+For $x$ close to $x_c$ set
+\[
+ S_x(z)=H_T(z)-F(x)-A_{[x,L]}(-z).
+\]
+This is analytic near zero, with
+\[
+ S_x(0)=g(T)+P-F(L),\qquad
+ S_x'(0)=-\theta+\tfrac12\int_x^L p^{-1},\qquad S_{x_c}'(0)=0 .
+\]
+The second derivative at the saddle is strictly positive. Indeed, writing
+$\nu_0=\nu_{[0,x_c]}$ and $\nu_1=\nu_{[x_c,L]}$, by
+\eqref{eq:balance} and \eqref{eq:xc},
+\[
+ \int(1/t-1/t_\omega)\dd\nu_1=\int t_\omega^{-1}\dd\nu_0 .
+\]
+By \eqref{eq:Hder} and $1/(t_\omega(t_\omega+\omega))
+=(1-\omega/t_\omega)/t^2$,
+\begin{equation}\label{eq:saddle}
+ S_{x_c}''(0)=\int\frac{\omega}{t_\omega t^2}\dd\nu_1
+   -\int\frac{\dd\nu_0}{t_\omega(t_\omega+\omega)}>0 .
+\end{equation}
+Indeed $\omega/(t_\omega t^2)$ divided by $1/t-1/t_\omega$ is
+$(t+t_\omega)/(\omega t)\ge2/\omega$, while $1/(t_\omega+\omega)$
+is at most $1/(2\omega)$. Both comparison measures have positive mass.
+
+On the unshifted path \eqref{eq:path}, oriented downwards, the residue
+theorem as in \eqref{eq:pathres} gives
+\begin{equation}\label{eq:dualcont}
+ N_h(x)=\frac1{2\pi i}\int k_0(z)e^{(H_T(z)-F(x))/h}
+                    \frac{Y(x,z)}{D(z)}\dd z .
+\end{equation}
+Now $z=0$ is regular by \eqref{eq:Efloor}, and the extra pole at $iu$
+in \eqref{eq:pathres} is absent. For $x=x_c+ht$, $0\le t\le1$, the bound
+in \eqref{eq:phaseineq} is strict away from zero. It gives a fixed
+positive loss in the real phase on any compact part separated from zero,
+uniformly in those $x$, while \eqref{eq:Lend} gives linear decay on the
+tails. Near zero replace the portion with $|\im z|\le\eta$ by the
+vertical segment from $i\eta$ to $-i\eta$ and two horizontal connectors.
+This deformation crosses no pole, since the region between the two paths
+meets the real axis only at zero. On the connectors $\re z=O(\eta^2)$
+by \eqref{eq:path}. By \eqref{eq:saddle} and Taylor expansion,
+$\re S_x(z)\le S_x(0)-c\eta^2$ for small fixed $\eta$ and then small $h$.
+The determinant ratio on these connectors is estimated by
+\eqref{eq:wkb} as they stay off the real axis.
+
+On the vertical segment the potential may vanish to the left of $x_c$.
+Choose $l\in(x_*,x_c)$ and set $q=\sqrt{Q-z}$ on $[l,L]$. For $z$
+purely imaginary the equation on $[0,l]$ gives
+\[
+ h^2\re\big(Y_x(l,z)\overline{Y(l,z)}\big)
+       =\int_0^l(h^2|Y_x|^2+Q|Y|^2)\dd x>0 .
+\]
+Consequently $Y(l,z)\ne0$ and $m_l=hY_x(l,z)/Y(l,z)$ has positive
+real part. On $[l,L]$ the roots have uniformly positive real part and
+bounded modulus. In the two-term expansion of \lemref{lem:wkb}, the
+coefficient of $q(x)^{-1/2}e^{\int_l^x q/h}$ has leading term
+\[
+ \tfrac12\big(q(l)^{1/2}Y(l,z)+q(l)^{-1/2}hY_x(l,z)\big).
+\]
+Its modulus is bounded below by $c(|Y(l,z)|+|hY_x(l,z)|)$, since
+$|q(l)+m_l|\ge c(1+|m_l|)$ by the real parts and the triangle inequality.
+The error from \lemref{lem:wkb} is therefore relative $O(h)$ at $x$
+and $L$, while the decaying solution is exponentially negligible there.
+We obtain uniformly on the segment
+\begin{equation}\label{eq:suffix}
+ \frac{Y(x,z)}{D(z)}=(1+O(h))\sqrt{\frac{q(L)}{q(x)}}
+        \exp\left(-\frac1h\int_x^L q\right).
+\end{equation}
+
+In \eqref{eq:dualcont} use
+$q=\sqrt{V-z}+hW/(2\sqrt{V-z})+O(h^2)$ on $[x,L]$. Since
+$S_x'(0)=O(h)$ and $\re S_x(iy)\le S_x(0)-c y^2$ on the short segment,
+putting $z=i\sqrt h\,y$ gives a Gaussian limit by dominated convergence.
+In absolute value, uniformly for $x_c\le x\le x_c+h$, this yields
+\begin{equation}\label{eq:spatiallow}
+ \begin{split}
+ |N_h(x)|={}&(1+o(1))\sqrt{\frac{h}{2\pi S_{x_c}''(0)}}\,k_0(0)
+    \sqrt{\frac{p(L)}{p(x_c)}}\\
+ &\quad{}\times\exp\left(-\frac12\int_{x_c}^L\frac{W}{p}\right)
+       \exp\left(\frac{g(T)+P-F(L)}h\right).
+ \end{split}
+\end{equation}
+The prefactor after removal of $\sqrt h$ is strictly positive. Integrating
+the square on this interval and using \eqref{eq:dualbound} proves the
+remaining lower bound.
+
+\begin{proof}[Completion of Theorems~\ref{thm:rate} and \ref{thm:time}]
+For $T<\tau$ combine \eqref{eq:globalshort}, \eqref{eq:negshort},
+\eqref{eq:neglo} and \eqref{eq:spatiallow}, undoing the fixed shift by
+\eqref{eq:shift}. For $T>\tau$ use \propref{prop:late} and
+\eqref{eq:reverse}. The continuity and monotonicity argument in
+\secref{sec:rates} gives \thmref{thm:rate} including local uniformity.
+
+When $m=0$, \eqref{eq:g} and \eqref{eq:lastzero} give the positive
+rate at every finite duration. For $a>0$ use \eqref{eq:g} and the strict
+convexity in \eqref{eq:Leg} on either side of $\tau$, respectively.
+For $a<0$ the signs follow from \eqref{eq:reverse} and monotonicity
+at times at most $\tau<T_*$. Theorems~\ref{thm:plus} and \ref{thm:minus}
+settle equality. Together with the inviscid characteristic argument
+and \propref{prop:gram} this proves \thmref{thm:time}.
+\end{proof}
+% End sections/contour.tex
+% Begin sections/profiles.tex
+\section{Optimal controls and the initial states of largest cost}\label{sec:profiles}
+
+The quadratic forms in \eqref{eq:airygram} and \eqref{eq:neggram}
+locate the initial states that are expensive to control. To recover when
+the control acts we return to the full reflection in \eqref{eq:optimal}.
+In this section time $t$ runs forward from the initial state, and all
+controls are extended by zero. We write $s_j$ for singular values in
+nonincreasing order, counted with multiplicity and completed by zeros.
+
+\subsection{The control at the positive-drift threshold}
+Suppose $a>0$ and $T_h=\tau+\ell b_h$, $b_h\to b\in\R$. For $g\in\HH$
+let
+\[
+ (\mathcal V_b g)(s)=\int_0^\infty\Ai(b-s+u)g(u)\dd u,\qquad s>0 .
+\]
+This takes the part of the full Airy transform complementary to
+$\Air_b$. In particular $\mathcal V_b^*\mathcal V_b=I-\Air_b^2$ by
+the proof of \propref{prop:airy}.
+
+\begin{proposition}\label{prop:pluscontrol}
+With the positive-drift scaling just specified,
+\begin{equation}\label{eq:pluscontrol}
+ D_\ell^{\,t} M_{h,T_h}(D_{a_0\ell}^{\,0})^*
+ \longrightarrow
+ \mathcal M_b^+=-\frac{1}{\sqrt{a_0}}\mathcal V_b(I-\Air_b^2)^{-1}\Air_b
+ \qquad\text{in }\HS .
+\end{equation}
+For each $j\ge1$,
+\[
+ s_j(M_{h,T_h})\longrightarrow
+ \frac{s_j(\Air_b)}{\sqrt{a_0(1-s_j(\Air_b)^2)}} .
+\]
+\end{proposition}
+\begin{proof}
+For $z\in\R$ consider $\sqrt\ell[J(D_\ell^{\,t})^*g](\tau+\ell z)$.
+Its Fourier transform in $z$ is
+\[
+ e^{i\tau\xi/\ell}B(i\xi/\ell)\widehat g(-\xi)
+ \longrightarrow e^{i\xi^3/3}\widehat g(-\xi)
+ \quad\text{in }L^2(\R).
+\]
+Indeed the expansion in Step~1 of the proof of \propref{prop:airy}
+also holds for fixed purely imaginary $w=i\xi$ by \eqref{eq:wkb}.
+The multipliers have modulus one. Substituting $z=b_h-s$ and restricting
+to $0<s<T_h/\ell$ gives strong operator convergence to $\mathcal V_b$,
+by continuity of translations and $T_h/\ell\to\infty$.
+A uniformly bounded strongly convergent family composed on the right
+with a fixed Hilbert--Schmidt operator converges in $\HS$, by finite-rank
+approximation. Apply this fact in \eqref{eq:optimal} together with
+\eqref{eq:airyops} and convergence of the inverse in operator norm.
+This gives \eqref{eq:pluscontrol}. The assertion on singular values follows
+by the min--max principle applied to \eqref{eq:airygram}.
+\end{proof}
+
+\subsection{The time distribution for negative drift}
+Take $a<0$ and any $T_h\to T_*$. Here the time variable in the kernel
+$\widetilde R_{T_h}$ has scale $h$, but it is the argument of the
+reflected flux. In physical time the energy can occupy an interval
+of fixed length.
+
+Fix a cutoff as in Definition~\ref{def:beta} and set
+$\beta=\beta_{h,T_h}$, $m_h^\beta=\beta([m,v])$
+and $\varpi_h=\beta/m_h^\beta$. Use the expression for $B_0$ in
+\eqref{eq:U} also at purely imaginary arguments, taking the fourth roots
+separately. Define an isometry $\mathcal V_h^-:\HH\to L^2(\R)$ by
+\begin{equation}\label{eq:phaseop}
+ \begin{split}
+ h^{-1/2}\widehat{\mathcal V_h^-g}(\xi/h)
+  &=\frac{B_0(i\xi)}{\overline{B_0(i\xi)}}
+        e^{-i\Psi_h(\xi)/h}\widehat g(\xi),\\
+ \Psi_h(\xi)&=T_h\xi-2\im A(i\xi),\qquad
+ t_*(\xi)=T_*-2\re A'(i\xi).
+ \end{split}
+\end{equation}
+The isometry follows from Plancherel. We use $\varpi_h$ because both
+the scale and the dominant energies may change as $T_h$ tends to $T_*$.
+
+\begin{theorem}\label{thm:negcontrol}
+In the negative-drift regime just specified one has
+\begin{equation}\label{eq:negcontrol}
+ \left\|\frac{M_{h,T_h}(D_h^{\,L})^*}{m_h^\beta}
+            +\mathcal V_h^-\mathcal R(\varpi_h)^*\right\|_{\HS}\to0 .
+\end{equation}
+Along any subsequence with $\varpi_h\rightharpoonup\varpi$ the limit
+is a probability on $Z$, and
+$s_j(M_{h,T_h})/m_h^\beta\to s_j(\mathcal R(\varpi))$ for each $j\ge1$.
+If $y_h\in L^2(0,L)$ satisfies $D_h^{\,L}y_h\rightharpoonup y$ weakly
+in $\HH$ along that subsequence, set $g=\mathcal R(\varpi)^*y$.
+For every bounded continuous function $w$ on $\R$,
+\begin{equation}\label{eq:energytime}
+ \frac{1}{(m_h^\beta)^2}\int_0^{T_h}w(t)|(M_{h,T_h}y_h)(t)|^2\dd t
+ \longrightarrow
+ \int_{\R}w(t_*(\xi))|\widehat g(\xi)|^2\,\frac{\dd\xi}{2\pi}.
+\end{equation}
+If $g\ne0$, the limiting measure has support $[T_*-\tau,T_*]$
+and is equivalent to Lebesgue measure there.
+\end{theorem}
+\begin{proof}
+The probabilities have subsequential limits by compactness. Each is
+supported on $Z$ by the exponential estimates in the proof of
+\thmref{thm:relative}. Along such a subsequence
+$\mathcal R(\varpi_h)\to\mathcal R(\varpi)$ in $\HS$, since
+$E\mapsto U_E$ is continuous there and admits uniform approximation
+by finite sums of scalar continuous functions times fixed operators.
+
+In \eqref{eq:optimal} the inverse differs from the identity by
+$O(\|K_{T_h}\|^2)$ in norm. For inputs in $\E$ the reflected function
+vanishes on negative times and the norm past $T_h$ is at most
+$\|K_{T_h}\|$ times the input norm by \eqref{eq:images}. As
+$\operatorname{ran} R_{T_h}^*\subset\E$ and
+$\|R_{T_h}\|_{\HS}=O(m_h^\beta)$ by \eqref{eq:cl}, we may omit both
+the inverse and the time cutoff with error $o(m_h^\beta)$ in $\HS$.
+For the full time reversal,
+\[
+ h^{-1/2}\int_\R e^{-it\xi/h}
+     [J(D_h^{\,t})^*g](T_h-t)\dd t
+ = e^{-i T_h\xi/h} B(-i\xi/h)\widehat g(\xi)
+\]
+in the $L^2$ Fourier sense. On $\xi\in\R$, \eqref{eq:wkb} gives
+$D(-i\xi)=B_0(i\xi)e^{A(i\xi)/h}(1+O(h))$ uniformly, since
+$\re\sqrt{Q+i\xi}\ge c\sqrt{1+|\xi|}$. The other determinant is its
+complex conjugate. This proves \eqref{eq:negcontrol} by \eqref{eq:cl}
+and \eqref{eq:phaseop}. The singular value assertion follows from the
+isometry and norm convergence of $\mathcal R(\varpi_h)$.
+
+For the indicated initial states, compactness of $\mathcal R(\varpi)^*$
+gives $\mathcal R(\varpi_h)^*D_h^{\,L}y_h\to g$ strongly. It remains to
+compute the energy of $\mathcal V_h^-g$. Multiplication by $e^{i\lambda t}$
+shifts the frequency in \eqref{eq:phaseop} from $\xi$ to $\xi-h\lambda$.
+The quotient of the two phase factors is
+\[
+ \exp\left(i\frac{\Psi_h(\xi)-\Psi_h(\xi-h\lambda)}{h}\right)
+ \longrightarrow e^{i\lambda t_*(\xi)} .
+\]
+The quotient of the amplitude factors tends to one. By strong continuity
+of translations of $\widehat g$ and dominated convergence against
+$|\widehat g|^2$, Plancherel proves \eqref{eq:energytime} for these tests.
+Both the actual energies on the left and the proposed limit have support
+in a common compact interval, and their masses stay bounded. Uniform
+approximation there by sums of exponentials proves the assertion for $w$.
+
+Finally $t_*$ is even and increases strictly from $T_*-\tau$ to $T_*$
+for $\xi\ge0$. Its derivative is positive on $\xi>0$, since
+$\im (V+i\xi)^{-3/2}<0$ there. By \eqref{eq:U}, $|g(u)|\le C_y e^{-mu}$,
+so $\widehat g$ extends analytically across the real line. When $g\ne0$
+its real zeros are isolated. Changing variable on each half of the real
+line proves the statement on the limiting measure.
+\end{proof}
+
+\subsection{Simplicity and concentration of the maximizing data}
+By the min--max principle, $s_{n+1}(M_{h,T})$ is the smallest worst-case
+cost on a closed subspace of initial states of codimension $n$.
+Simplicity of the leading singular value in the limit will also identify
+the spatial shape of near maximizers. For a probability $\varpi$ on $[m,v]$ write
+$\#\supp\varpi=\infty$ if the support is infinite.
+
+\begin{proposition}\label{prop:simple}
+For $b\in\R$ all nonzero singular values of $\mathcal M_b^+$ are simple.
+For $a<0$ and a probability $\varpi$ on $[m,v]$ the operator
+$\mathcal R(\varpi)$ has rank $\#\supp\varpi$ and all its nonzero
+singular values are simple.
+\end{proposition}
+\begin{proof}
+\noindent\textbf{Positive drift.}
+It suffices to show simplicity for the nonzero eigenvalues of $\Air_b^2$.
+This is a property of the Airy kernel \cite[pp.~166, 170--171, Lemma~1]{TW}.
+We give a short argument by differentiating the commutation relation.
+On smooth functions rapidly decreasing with their derivatives on the
+closed half-line set
+\[
+ L_b f=-(Xf')'+X(X+b)f,\qquad r_b(X)=\Ai(b+X).
+\]
+By the Airy equation $L_b$ applied in either kernel variable of $\Air_b$
+gives the same result. Integration by parts has no term at zero because
+of the factor $X$. Thus $L_b$ commutes with $\Air_b$ and $\Air_b^2$.
+The integral for $\Air_b^2$ in \secref{ss:critical} gives
+$\partial_b\Air_b^2=-r_b\otimes r_b$, where $(u\otimes v)f=u\ip{v}{f}$.
+Differentiation and decay with polynomial weights follow from
+\eqref{eq:airyint}.
+
+Each nonzero eigenspace of $\Air_b^2$ is finite dimensional, consists
+of such smooth functions and is invariant under $L_b$. The restriction
+of $L_b$ is symmetric with simple eigenvalues. Indeed $L_b f=\chi f$ gives
+\[
+ f'(X)=X^{-1}\int_0^X(t(t+b)-\chi)f(t)\dd t .
+\]
+If $f(0)=0$, integration bounds $\sup_{[0,d]}|f|$ by $Cd$ times itself
+for small $d$. Uniqueness away from zero then gives $f=0$. Thus each
+eigenvector in an orthogonal $L_b$-eigenbasis has nonzero value at zero
+and is also an eigenvector of $\Air_b$. If $f_1,f_2$ are two such vectors
+in the same eigenspace of $\Air_b^2$, differentiate
+$[L_b,\Air_b^2]=0$ between the fixed vectors. The term with
+$\partial_b L_b=X$ vanishes since the two eigenvalues of $\Air_b^2$
+coincide. As the eigenvalues of $L_b$ differ, we get
+$\ip{f_1}{r_b}\ip{r_b}{f_2}=0$. This is impossible because
+$\ip{r_b}{f_i}=(\Air_b f_i)(0)\ne0$ for real eigenvectors.
+
+\noindent\textbf{Negative drift.}
+Write $H(\xi,u)$ for the kernel of $\mathcal R(\varpi)$.
+For every $1\le n\le\#\supp\varpi$ we show that
+\begin{equation}\label{eq:minor}
+ \det[H(\xi_i,u_j)]_{i,j=1}^n>0,\qquad
+ 0<\xi_1<\cdots<\xi_n,\quad 0<u_1<\cdots<u_n .
+\end{equation}
+Remove the positive factors $e^{-p(L)\xi_i}$ and $e^{-v u_j}$.
+The remaining kernel is
+$\int S_q(\xi)e^{qu}\dd\gamma(q)$, where $\gamma$ is the image of
+$B_0(E)\dd\varpi(E)$ under $q=v-E$. For
+$0\le q_1<\cdots<q_n$, both determinants
+$\det[S_{q_j}(\xi_i)]$ and $\det[e^{q_j u_i}]$ are strictly positive.
+Indeed truncate the two series in $q$ at order $N\ge n-1$. By
+Cauchy--Binet the resulting determinants are sums of positive multiples
+of products of generalized Vandermonde determinants. For
+$0<x_1<\cdots<x_n$ and integers $0\le k_1<\cdots<k_n$ one has
+$\det[x_i^{k_j}]>0$. Factoring out $x_i^{k_1}$, subtracting consecutive
+rows and integrating the derivatives of the remaining monomials over
+$[x_i,x_{i+1}]$ proves this by induction. For $x_1=0$ the determinant
+is nonnegative by continuity. In both series the term with powers
+$0,\ldots,n-1$ of $q$ is strictly positive even for $q_1=0$.
+Pass to the limit and expand the determinant of the integral. By Fubini
+and symmetrization it is $1/n!$ times the integral of the product of
+the two determinants against $\gamma^{\otimes n}$. The product is
+nonnegative, and is positive on ordered disjoint neighborhoods of $n$
+support points. This proves \eqref{eq:minor}.
+
+On the simplex of ordered positive $n$-tuples the kernel in
+\eqref{eq:minor} represents the $n$-th exterior power of
+$\mathcal R(\varpi)$. Indeed extend functions antisymmetrically to the
+product, with factor $1/\sqrt{n!}$, and partition the input integral into
+the $n!$ orderings. Antisymmetrizing the singular vector expansion shows
+that its nonzero singular values are the products of $n$ distinct
+indexed singular values of $\mathcal R(\varpi)$. This follows first for
+finite sums, then by norm convergence of tensor powers. The exterior
+power is nonzero by \eqref{eq:minor}, giving the rank lower bound.
+For finite support the opposite bound follows from the rank-one integral.
+
+The product of this exterior power with its adjoint has a strictly
+positive integral kernel almost everywhere. Its largest eigenvalue is
+simple. A real maximizing vector changing sign would increase its
+Rayleigh quotient upon taking absolute values, and a nonnegative
+maximizer is strictly positive almost everywhere by the eigenvalue
+equation. Thus two orthogonal maximizers are impossible. Equality of the
+$n$-th and $(n+1)$-st positive singular values of $\mathcal R(\varpi)$
+would give two largest products at order $n$. This proves simplicity.
+\end{proof}
+
+We give the consequences in the original state space. In the setting of
+\propref{prop:pluscontrol} use $D_h=D_{a_0\ell}^{\,0}$ and
+$H=(\mathcal M_b^+)^*\mathcal M_b^+$. In the setting of
+\thmref{thm:negcontrol} work along a subsequence as there and use
+$D_h=D_h^{\,L}$ and $H=\mathcal R(\varpi)\mathcal R(\varpi)^*$.
+Then
+\begin{equation}\label{eq:normalized}
+ D_h\G_{h,T_h}D_h^*/C_h(T_h)^2\longrightarrow H/\|H\|
+ \qquad\text{in trace norm}.
+\end{equation}
+This follows from \eqref{eq:pluscontrol}, \eqref{eq:negcontrol} and the
+Hilbert--Schmidt product estimate. In particular every fixed $y_0$ satisfies
+$\|M_{h,T_h}y_0\|/C_h(T_h)\to0$. Indeed $D_hy_0\rightharpoonup0$
+by absolute continuity of the integral of $|y_0|^2$ near the endpoint
+and density of compactly supported tests. Now use compactness of $H$.
+For negative drift this conclusion holds along the entire sequence
+by subsequence extraction.
+
+Let $y_h$ be real unit states with
+$\|M_{h,T_h}y_h\|/C_h(T_h)\to1$. By \propref{prop:simple} and
+\eqref{eq:normalized}, $D_h y_h$ converges up to sign to the unit top
+eigenvector $y$ of $H$. Indeed the spectral gap bounds the squared
+orthogonal component by a constant times the deficit in the limiting
+Rayleigh quotient. For positive drift the normalized controls in the
+variable $t/\ell$ converge with the same sign choice in $L^2$ to
+$\mathcal M_b^+ y/\|\mathcal M_b^+\|$. For negative drift the normalized
+energy distribution is given by \eqref{eq:energytime} with
+$g=\mathcal R(\varpi)^*y/\|\mathcal R(\varpi)\|$.
+These conclusions hold also for null controls whose norm divided by the
+minimum for $y_h$ tends to one. Their difference from the minimum norm
+control is orthogonal to it, hence is $o(C_h(T_h))$ in norm.
+% End sections/profiles.tex
+% Begin sections/design.tex
+\section{Which drifts give a nonzero critical cost?}\label{sec:design}
+
+The contact criterion in \thmref{thm:time} asks about the length of a
+set of maximizing energies. We show that smooth monotone speeds already
+permit every nonempty compact set in a fixed energy interval. Real analytic
+drifts impose a different restriction. We then examine how the geometry
+of a well and the distribution of speeds enter the uniform time.
+
+\subsection{Prescribing the contact set by Abel inversion}
+We prescribe the inverse of a monotone potential by solving a linear
+integral equation. The construction will also specify $\Delta$ near the
+contact set, hence the rate at which a zero critical limit is approached.
+
+\begin{theorem}\label{thm:prescribe}
+Fix $m=9/10$ and $s_0=47/50$. For every nonempty compact
+$K\subset[s_0,1]$ there are $L>0$ and a smooth potential on $[0,L]$ with
+\begin{equation}\label{eq:design}
+ V(0)=m,\quad V(L)=1,\quad V'>0\text{ on }[0,L),\quad
+ V'(L)=0,\quad V''(L)<0
+\end{equation}
+such that $a=-2\sqrt V$ satisfies $T_*=1$ and $Z=K$ for every smooth real
+$c$. More precisely one may prescribe $\Delta=g$ on $[s_0,1]$ for any
+smooth nonnegative $g$ on $[m,1]$ with $\{g=0\}\cap[s_0,1]=K$ and
+$\max_{0\le j\le2}\|g^{(j)}\|_\infty\le1/20$. A linear spatial dilation
+to any given length preserves $Z$ and scales $T_*$ by the dilation factor.
+\end{theorem}
+\begin{proof}
+To obtain one such $g$, cover $\R\setminus K$ by countably many bounded
+open intervals with closure disjoint from $K$. On each choose a smooth
+bump positive throughout the interval, zero outside its closure.
+Scale the $n$-th bump to have norms of all derivatives up to order $n+2$
+bounded by $2^{-n}/20$, $n\ge1$, and sum. Choose also a smooth nonnegative
+$f$ of integral one, positive on $(m,s_0)$ and zero outside $[m,s_0]$,
+flat at both ends.
+
+Let $q(u)=dx/du$ denote the desired inverse density for $u=V(x)$.
+Introduce the operators
+\begin{equation}\label{eq:abel}
+ \begin{aligned}
+ (\mathcal B q)(E)&=\int_m^1\frac{q(u)}{2\sqrt{u+E}}\dd u,&
+ (\mathcal I q)(E)&=\int_E^1\frac{q(u)}{\sqrt{u-E}}\dd u,\\
+ (\mathcal D k)(u)&=\frac{k(1)}{\pi\sqrt{1-u}}
+   -\frac1\pi\int_u^1\frac{k'(E)}{\sqrt{E-u}}\dd E .
+ \end{aligned}
+\end{equation}
+For $k\in C^1[m,1]$ the identity $\mathcal I\mathcal D k=k$ holds for
+$m\le E<1$, by Fubini and
+$\int_E^s[(s-u)(u-E)]^{-1/2}\dd u=\pi$.
+For $0\le\alpha\le3/4$ solve in $L^1[m,1]$
+\begin{equation}\label{eq:fixed}
+ q=\alpha f+\mathcal D(1-\mathcal B q-g').
+\end{equation}
+Here are explicit bounds ensuring that this signed linear equation gives
+a positive density. With $\delta=1-m=1/10$,
+\[
+ \begin{aligned}
+ \|\mathcal Bq\|_\infty&\le 0.373\|q\|_1,\qquad
+ \|(\mathcal Bq)'\|_\infty\le0.104\|q\|_1,\\
+ \|\mathcal D k\|_1&\le \frac{2\sqrt\delta}{\pi}|k(1)|
+         +\frac{4\delta^{3/2}}{3\pi}\|k'\|_\infty
+ \le0.202|k(1)|+0.014\|k'\|_\infty .
+ \end{aligned}
+\]
+The first two bounds use $u+E\ge1.8$ and the last follows by integrating
+the absolute values. Thus $\|\mathcal D\mathcal B\|_{1\to1}<0.078$,
+and the unique solution is affine in $\alpha$ with
+\[
+ \|q\|_1\le
+ \frac{\alpha+0.202(1.05)+0.014(0.05)}{1-0.078}<1.05 .
+\]
+Consequently $k=1-\mathcal B q-g'$ satisfies
+$k(1)>1/2$ and $\|k'\|_\infty<0.16$.
+For $m\le u<1$,
+$\pi\sqrt{1-u}\,\mathcal D k(u)\ge k(1)-2(1-u)\|k'\|_\infty>0$.
+This gives $q>0$ there.
+
+Choose $\alpha$ by
+\begin{equation}\label{eq:alpha}
+ \int_m^1(\sqrt u+\sqrt{u+1})q(u)\dd u=1-g(1).
+\end{equation}
+At $\alpha=0$ we have $\|q\|_1<0.24$ by the same estimate, so the
+left side is less than $0.6$. At $\alpha=3/4$, $q\ge(3/4) f$ gives
+a value above one. Affine dependence gives a unique $\alpha$ strictly
+between these endpoints.
+
+Define $x(u)=\int_m^u q$, $L=x(1)$ and invert to obtain $V$.
+The function $k$ is smooth since $\mathcal B$ has smooth kernel here.
+In \eqref{eq:abel} substitute $E=u+(1-u)t$ to see that near $u=1$
+\[
+ q(u)=\frac{k(1)}{\pi\sqrt{1-u}}+\sqrt{1-u}\,r(u)
+\]
+for smooth $r$. Thus $x(1-z^2)=L-2k(1)z/\pi+O(z^3)$ is smooth up to
+$z=0$ from the right, with nonzero derivative. The inverse function
+theorem gives \eqref{eq:design}.
+
+For the resulting $V$, $d(E)=\int_E^1\sqrt{u-E}\,q(u)\dd u$. Hence
+\[
+ G'(E)=\mathcal B q(E)+\mathcal I q(E)
+      =1-g'(E)+\alpha\mathcal I f(E),\qquad m\le E<1 .
+\]
+Using \eqref{eq:alpha} at $E=1$ and integrating gives
+\begin{equation}\label{eq:prescribed}
+ E-G(E)=g(E)+2\alpha\int_E^1\sqrt{u-E}\, f(u)\dd u .
+\end{equation}
+This is nonnegative, and its zero set is exactly $K$. Equations
+\eqref{eq:Tstar} and \eqref{eq:prescribed} prove the claim.
+All spatial integrals in $G$ scale linearly under dilation, proving
+the assertion on length.
+\end{proof}
+
+The choice $g=0$ gives $Z=[s_0,1]$. A compact set of positive measure
+and empty interior gives a positive limiting cost by \thmref{thm:minus}
+even though $\Delta$ vanishes on no interval. For example one can remove
+open intervals about a dense countable subset of $[s_0,1]$ with total
+length smaller than $1-s_0$ and take the remaining compact set.
+
+\subsection{Real analytic drift}
+Analytic continuation imposes a restriction even if the potential has
+several wells. Here real analyticity on the closed interval means
+analyticity on an open neighborhood.
+\begin{proposition}\label{prop:analytic}
+If $a<0$ is real analytic, $Z$ is finite and $C_h(T_*)\to0$.
+\end{proposition}
+\begin{proof}
+For $m=v$ this follows directly from $Z=\{v\}$. In $\Omega$ the
+function $d$ is real analytic. Indeed a simple root depends analytically
+on $E$ and substitution of $x=b(E)+(L-b(E))t$ separates the factor
+$\sqrt t$ from a positive analytic amplitude on a compact interval.
+
+Suppose $\Delta=0$ on an open energy interval. From a point in that
+interval continue the rightmost root down in energy along the branch
+$V'>0$. Moving left in space it can be continued until the first zero of
+$V'$ or the left endpoint. The root stays rightmost because along the
+traversed branch $V$ is strictly increasing, and farther right all values
+already exceed the starting energy. Analyticity continues the equality
+to the entire branch below the starting point. If its left limit is $x_0$
+with $V'(x_0)=0$, Fatou's lemma on the traversed interval and
+$V(x)-V(x_0)\le C(x-x_0)^2$ contradict the uniform bound
+\eqref{eq:contact}. If the branch reaches $0$ with $V'(0)>0$,
+its limiting energy is $m$ and closedness gives $m\in Z$, contrary
+to \eqref{eq:exclude}.
+
+Thus no contact can be an accumulation point in $\Omega$. By compactness
+and \lemref{lem:contact} the only possible accumulation is at $v$.
+The endpoint analysis in \secref{ss:relative} leaves only the case
+$\kappa<0$, $V'(L)=0$, $\sigma=\sigma_c$. In \eqref{eq:criticaledge}
+the function $\psi$ is then analytic near zero. Hence
+$\Delta(v-z^2)$ for $z\ge0$ extends analytically through $z=0$. Accumulating
+zeros would again give an interval of contacts. This proves finiteness,
+and \eqref{eq:minus} gives the limit.
+\end{proof}
+
+\subsection{Orders of decay and the selection of energies by a budget}
+For a finite set of contacts, the terms which contribute most to
+$C_h(T_*)$ can differ from those which determine $\mathcal T_h(B)$.
+We give the comparison for finite-order contacts and then an example
+of a smooth flat contact.
+
+Suppose $Z$ is finite. At each $E_i\in Z\cap\Omega$ assume
+$\Delta(E)\sim d_i|E-E_i|^{k_i}$ with $d_i>0$ and $k_i$ a positive
+even integer. When $v\in Z$ and $\sigma=\sigma_c$ with $V'(L)=0$,
+assume $\Delta(v-\delta)\sim d_i\delta^{k_i}$ for $E_i=v$, where
+$d_i>0$, $k_i\ge3/2$. These conditions hold in the analytic case by
+the proof of \propref{prop:analytic} and \eqref{eq:criticaledge}.
+We use the following pairs $(\alpha_i,D_i)$, including the second line
+of \eqref{eq:atom} when present.
+\begin{equation}\label{eq:orders}
+\begin{array}{c|c|c}
+ E_i & \alpha_i & D_i\\ \hline
+ E_i\in\Omega & 1/k_i &
+   2\Gamma(1+1/k_i)d_i^{-1/k_i}\rho(E_i)\\
+ v,\ V'(L)=0,\ \sigma=\sigma_c & 3/(2k_i)&
+   e^{-\sigma_c W(L)}\Gamma(3/(2k_i))/(\pi k_i d_i^{3/(2k_i)})\\
+ v,\ V'(L)=0,\ \sigma<\sigma_c & 3/2&
+   e^{-\sigma W(L)}D_\kappa(\sigma)
+\end{array}
+\end{equation}
+When there is at least one row represented, set
+$\lambda=\min_i\alpha_i/E_i$ and $\mathcal I=\{i:\alpha_i/E_i=\lambda\}$.
+Then
+\begin{align}
+ C_h(T_*)&\sim\left\|\sum_i h^{\alpha_i}D_i U_{E_i}\right\|,
+       \label{eq:finitecost}\\
+ \mathcal T_h(B)&=T_*-h\big(\lambda\log(1/h)+u_0\big)+o(h),\qquad
+ \left\|\sum_{i\in\mathcal I} D_i e^{u_0E_i}U_{E_i}\right\|=B .
+       \label{eq:finbudget}
+\end{align}
+With the cutoff of Definition~\ref{def:beta} fixed, multiply the measure
+in \eqref{eq:beta} at $T=T_*$ by $e^{uE}$ with
+$u=O(1+|\log h|)$. Near each interior contact set
+$E=E_i+(h/d_i)^{1/k_i}z$. In the second row use
+$\delta=(h/d_i)^{1/k_i}z$ and \eqref{eq:criticaledge}.
+In both cases $e^{u(E-E_i)}\to1$ on bounded $z$ intervals and, after
+factoring out the stated powers of $h$, the integrand is bounded by
+$C(1+|z|^{1/2})e^{-c|z|^{k_i}}$ by reducing the neighborhood if needed.
+Integration gives mass asymptotic to $h^{\alpha_i} D_i e^{uE_i}$
+concentrated at $E_i$ in relative terms. The third row is immediate from
+\eqref{eq:atom}. An atom with $V'(L)<0$ is smaller than every power of $h$
+on this range of $u$. Summing before taking the norm yields
+\eqref{eq:finitecost}, by positivity and \eqref{eq:cl}. At
+$u=\lambda\log(1/h)+u_0$ exactly the indices in $\mathcal I$ give
+nonvanishing terms. Equation \eqref{eq:ratio} and \corref{cor:budget}
+give \eqref{eq:finbudget} and uniqueness of $u_0$.
+
+If the only contact is $v$ with $V'(L)=-\gamma<0$, \eqref{eq:budget}
+instead gives
+\[
+ u_h=\frac{\sigma\gamma^{2/3}\zeta_1 h^{-1/3}+
+        \log(1/h)+\log(B/(\gamma e^{-\sigma W(L)}\|U_v\|))}{v}
+\]
+for the zero cutoff. Thus the first time shift is of order $h^{2/3}$.
+For constant $a=-2p<0$ and $c=0$, the third row of \eqref{eq:orders}
+applies. Since $\|U_v\|=1/(8p^{7/2})$, we obtain
+\begin{equation}\label{eq:constminus}
+ C_h(T_*)\sim\frac{h^{3/2}}{16\sqrt\pi\,p^{7/2}
+                          (T_*-L/(2\sqrt2 p))^{3/2}} .
+\end{equation}
+This refines the $O(\sqrt h)$ estimate in \cite[Theorem~7.2]{KL}.
+
+The finite-order assumption matters. In \thmref{thm:prescribe} let
+$K=\{E_0\}$ with $s_0<E_0<1$ and take $g$ to be a small positive multiple
+of $\exp(-1/|E-E_0|^q)$ off $E_0$, with $q>0$ and $g(E_0)=0$.
+Then
+\begin{equation}\label{eq:flat}
+ C_h(T_*)\sim
+  2(\log(1/h))^{-1/q}\rho(E_0)\|U_{E_0}\|.
+\end{equation}
+In fact, writing $r_h=(\log(1/h))^{-1/q}$, $e^{-g/h}$ tends uniformly
+to one for $|E-E_0|\le(1-\epsilon)r_h$ and is smaller than any power
+of $h$ for $|E-E_0|\ge(1+\epsilon)r_h$. In \eqref{eq:beta} the intervening
+region has length at most $4\epsilon r_h$. Letting $\epsilon\downarrow0$
+in \eqref{eq:cl} gives \eqref{eq:flat}.
+
+\subsection{Spatial order and the spectral interaction in a single well}
+For positive drift \eqref{eq:rate} determines $\Lambda(T)$ at all $T>0$
+from the distribution of $V$. For negative drift even
+the complete collection of Dirichlet eigenvalues of $P_h$ for all $h$
+can fail to determine the uniform time. Indeed, take a strictly increasing
+smooth positive $V$ and its reflection $V(L-x)$. For both drifts set
+$a=-2\sqrt V$ with the respective potential and $c=a'/2$. Then $W=0$
+and the two Dirichlet operators are unitarily equivalent by reflection.
+For the reflected potential $v=m$, so $T_*=(P+A(m))/m$. For the increasing
+potential $d(m)>0$, and $(P+A(E))/E$ is strictly decreasing. Its actual
+maximum after subtracting $2d(E)/E$ is attained and strictly smaller.
+The transit times agree.
+
+We can compare the formula more explicitly with the proposed separation
+of spatial localization and spectral interaction in
+\cite[Lemma~1.12 and the end of \S1.3.5]{LL}. Suppose the allowed set is
+an interval for every $E\ge m$. Write $d_0,d_L$ for the actions from
+$0,L$ to that set, integrating $\sqrt{(V-E)_+}$, so $d_L=d(E)$ and
+$d_0+d_L=\int_0^L\sqrt{(V-E)_+}$. For $a<0$,
+\begin{equation}\label{eq:LL}
+ G(E)=P+d_0-d_L+
+ \frac1\pi\int_m^\infty\log\frac{t+E}{|t-E|}\dd\Phi(t).
+\end{equation}
+The spectral term is $A(E)-d_0-d_L$. Indeed by the definition of
+$\nu=\pi^{-1}d\Phi$ and nonnegativity one integrates first in $\xi$.
+For every $v_0\ge0$,
+\[
+ \frac1\pi\int_0^\infty
+ \log\frac{\xi^2+v_0+E}{|\xi^2+v_0-E|}\dd\xi
+ =\sqrt{v_0+E}-\sqrt{(v_0-E)_+}.
+\]
+This follows from
+$\int_0^\infty\log(1+a^2/\xi^2)\dd\xi=\pi a$ and
+$\int_0^\infty\log|1-a^2/\xi^2|\dd\xi=0$ for $a\ge0$. Integration
+by parts gives both identities, using
+$\operatorname{pv}\int_0^\infty(\xi^2-a^2)^{-1}\dd\xi=0$ for $a>0$
+in the second one. Taking $v_0=V(x)$ proves \eqref{eq:LL}.
+
+Under items 1 and 2 of \cite[Assumption~1.2]{LL} their primitive
+is $2F$ up to a constant. For $a<0$ their Lemma~1.12 gives
+$G_{1.5,E}=P+d_0-d_L$ and $G_{1.6,E}=2d_0$.
+For comparison with their Theorem~1.6 assume all four items,
+$c=a'/2$ and $E\in V([0,L])$. The integral in \eqref{eq:LL}, including
+the factor $1/\pi$, is precisely $\mathcal T_{E,0}$ of \cite[(1.8)]{LL}.
+Indeed $\dd\Phi(t)=\Phi'(t)\dd t$ by \eqref{eq:phase} and the change
+of variables $t=V(x)+\xi^2$. Their lower bound at $B=0$ and our exact
+identity use respectively
+\[
+ G_{1.6,E}+\mathcal T_{E,0}=2d_0+\mathcal T_{E,0},\qquad
+ G(E)=G_{1.5,E}+\mathcal T_{E,0}=P+d_0-d_L+\mathcal T_{E,0}.
+\]
+The difference of the spatial terms is $P-d_0-d_L>0$ since $E\ge m>0$.
+
+For $a>0$, \cite[Lemma~1.12]{LL} gives $G_{1.5,E}=0$. The proposal at the end of
+\cite[\S1.3.5]{LL} leaves the kernel unspecified.
+One can ask for a single correction $S_E$ depending only on $V,E$ such
+that $T_{\rm u}=\sup_{E\ge m}(G_{1.5,E}+S_E)/E$ holds for both signs.
+This stronger, sign-independent requirement fails. Indeed validity for positive drift would give
+$S_E/E\le\tau$ for every $E\ge m$. Take
+$V(x)=p_0^2+\delta(x-x_0)^2$ with $p_0>0$, $0<x_0<L$, $x_0\ne L/2$
+and $\delta\downarrow0$. These are single wells with different endpoint
+heights. Since $d_0-d_L\le\int_0^L\sqrt{V-m}$, the putative negative time
+has limsup at most $2L/p_0$. But \eqref{eq:Tstar} evaluated at $m$
+gives liminf at least $(1+\sqrt2)L/p_0$. This rules out a common
+sign-independent correction. Formula \eqref{eq:LL} specifies the kernel
+for the negative direction under the stated normalization.
+% End sections/design.tex
+% Begin sections/discussion.tex
+\section{Discussion}\label{sec:disc}
+
+The drift enters the cost in several different ways. The inviscid transit
+time detects stagnation, yet for a drift separated from zero it understates
+the time needed for bounded control. In the positive direction the delay
+is exactly one further transit time. In the negative direction the last
+allowed interval can change the uniform time even for isospectral
+Dirichlet operators. For either sign the fixed potential $W$ drops out
+of \eqref{eq:rate}. At negative-drift equality it enters the amplitudes
+\eqref{eq:rho} and \eqref{eq:U}. The positive-drift limit \eqref{eq:plus}
+retains the speed at the controlled end.
+
+At short times the rate connects to the heat problem. In fact, with $h$
+sent to zero first,
+\begin{equation}\label{eq:heat}
+ \Lambda(T)=\frac{\Gamma(1/4)^4}{8\pi^3}\frac{L^2}{T}
+                 -F(L)+O(T)\qquad(T\downarrow0).
+\end{equation}
+For $V=0$ the measure is $L\dd t/(2\pi\sqrt t)$. Put
+\[
+ B_*=\int_0^\infty\frac{\dd u}{\sqrt u\sqrt{1+u^2}}
+       =\frac{\Gamma(1/4)^2}{2\sqrt\pi}.
+\]
+Then \eqref{eq:balance} gives $\sqrt\omega=L B_*/(\pi T)$.
+Integrating by parts yields
+$\int_0^\infty\arsinh(1/u)\dd u/\sqrt u=2B_*$.
+Thus \eqref{eq:g} gives precisely the first term in \eqref{eq:heat}.
+This is the same exponential constant as in
+\cite[Theorem~1.1]{Lissy}, where the initial norm is $H^{-1}$.
+Here the space is $L^2$ and rescaling to the unit heat diffusivity uses
+heat time $hT$ and multiplies the control norm by $\sqrt h$.
+
+To see the size of the drift correction replace $V$ in \eqref{eq:H}
+by $\alpha V$, $0\le\alpha\le1$, for small $T$, and write the result as
+$H_{\alpha,T}$. For $\alpha>0$ use $t=\alpha V(x)+\xi^2$ and the
+corresponding $\omega$ in \eqref{eq:balance}. In differentiation the
+coefficient of $\partial_\alpha\omega$ vanishes by \eqref{eq:balance}.
+The derivative of $\sqrt\alpha\,P$ cancels the integral from $-\log t$
+since $\int_0^\infty V/(\alpha V+\xi^2)\dd\xi=\pi\sqrt V/(2\sqrt\alpha)$
+where $V>0$. Hence
+\[
+ 0\le\partial_\alpha H_{\alpha,T}(E)
+ =\frac1\pi\int_0^L\int_0^\infty
+ \frac{V(x)t}{t_\omega(t_\omega+\sqrt{\omega^2+E^2})}\dd\xi\dd x
+ \le\|V\|_\infty T/2 .
+\]
+The parameter $\omega$ depends smoothly on $\alpha$ by the strictly
+negative derivative in \eqref{eq:balance}. The differentiations at
+$\alpha>0$ are dominated locally by the integrable functions in the
+displayed bounds and by $V/(\alpha V+\xi^2)$. Continuity at zero follows
+from \eqref{eq:H} with $dx\dd\xi/\pi$, using the integrable logarithm
+near $\xi=0$. Also $|\partial_E H_{\alpha,T}|\le T$ by \eqref{eq:Hder}.
+Thus for $0\le E\le\max V$ the variation from $H_{0,T}(0)$ is $O(T)$.
+For $a(L)\ge0$ use the minimizing energy zero, and for $a(L)<0$ use
+$d\ge0$ and $d(v)=0$ in \eqref{eq:rate}. This proves \eqref{eq:heat}.
+
+The fixed-time result specifies $\lim h\log C_h(T)$. It does not provide
+a relative equivalent at every time or a joint limit for unrestricted
+$h,T\downarrow0$. The relative formula \eqref{eq:cl} concerns the
+negative-drift threshold. The kernel arguments use a stationary
+one-dimensional spatial operator and the one-sided observation in
+\eqref{eq:obs}. A time-dependent drift or a different choice of observed
+boundary would require an analysis of the corresponding observation map.
+% End sections/discussion.tex
+\appendix
+% Begin sections/edge.tex
+\section{Boundary contributions at a maximizing endpoint energy}\label{app:edge}
+
+The purpose of this appendix is to prove the local comparison used in
+\thmref{thm:relative}. Assume $a<0$, $v\in Z$, $T_h\to T_*$ and use
+$\sigma,\sigma_h,\kappa,\sigma_c$ from \secref{ss:relative}. To remove the
+constant exponential at $v$ set
+\begin{equation}\label{eq:cutweight}
+ J_h(E)=A(E)-A(v)-T_h(E-v),\qquad
+ \lambda_h=h\sum_j w_j e^{J_h(E_j)/h}\delta_{E_j}.
+\end{equation}
+Then $\lambda_h=e^{(T_h-T_*)v/h}\mu_{h,T_h}$ since $G(v)=T_*v$.
+The concavity of $A$ gives
+\begin{equation}\label{eq:conc}
+ J_h(E)\le-\sigma_h(E-v),\quad
+ J_h(E)=-\sigma_h(E-v)+O((E-v)^2)\quad\text{near }v .
+\end{equation}
+
+\begin{proposition}\label{prop:edgemass}
+On a sufficiently small fixed neighborhood of $v$, for any continuous
+scalar or Hilbert--Schmidt valued test $f$ supported there, one has
+\begin{equation}\label{eq:edgeatom}
+ \int f\dd\lambda_h=b_h^{\,v}(f(v)+o(1))
+ \qquad\text{if } b_h^{\,v}>0 .
+\end{equation}
+If $b_h^{\,v}=0$, necessarily $V'(L)=0$ and $\sigma=\sigma_c<\infty$.
+For sufficiently small fixed $r>0$ and $f$ supported in $(v-r,v+r)$,
+\begin{equation}\label{eq:edgecont}
+ \begin{split}
+ \int f\dd\lambda_h
+ &=\int_{v-r}^v f(E)e^{[J_h(E)-2d(E)]/h}\rho(E)\dd E+o(M_{h,r}),\\
+ M_{h,r}&=\int_{v-r}^v e^{[J_h(E)-2d(E)]/h}\rho(E)\dd E .
+ \end{split}
+\end{equation}
+\end{proposition}
+
+We first give estimates for a stationary endpoint. The equality
+$\sigma=\sigma_c$ then requires a rescaling of the integral in
+\eqref{eq:weighted}. When $\sigma<\sigma_c$ we calculate the contribution
+by a quadratic model. Finally we treat $V'(L)<0$ by separating a short
+interval at the boundary. These alternatives exhaust the possibilities
+by \secref{ss:relative}.
+
+\subsection{Two estimates for the sum of boundary derivatives}
+Suppose $V'(L)=0$. The upper tail in \eqref{eq:cutweight} is controlled by
+\begin{equation}\label{eq:bessel}
+ \sum_{E_j\le v+d}w_j\le C d^{3/2}/h,\qquad d\ge h .
+\end{equation}
+To prove it let $H_j(t)=\phi_j(L-t)/(-h\phi_j'(L))$, so $H_j(0)=0$ and
+$hH_j'(0)=1$. On $[0,l]$, $l=c_0h/\sqrt d$, the potential
+$Q(L-t)-E_j$ is at least $-C'd$ for all these energies. This follows
+from $V(L-t)\ge v-Ct^2$. With $c_0$ small, comparison with
+$\sin(\sqrt{C'd}\,t/h)/\sqrt{C'd}$ gives $H_j(t)\ge c\,t/h$.
+Indeed in the integral equation using the constant potential $-C'd$
+the kernel is nonnegative up to $l$, which precludes a first zero.
+Applying Bessel's inequality to the normalized indicator of
+$[l/2,l]$ in the $t$ coordinate gives
+$\sum_{E_j\le v+d} w_j l^3/h^2\le C$, proving \eqref{eq:bessel}.
+
+Suppose also that $\sigma<\sigma_c$. For some $\lambda>\sigma$,
+$K>0$ and $d_0>0$,
+\begin{equation}\label{eq:bessellow}
+ \sum_{E_j\le v-d}w_j\le C\sqrt d\,e^{-\lambda d/h},
+ \qquad Kh\le d\le d_0.
+\end{equation}
+Choose $\alpha>0$ with $\alpha^2>\max(0,-\kappa)$ and
+$\sigma<\pi/(2\alpha)$. Then $V(L-t)\ge v-\alpha^2 t^2$ on a fixed short
+interval. In $y=t/\sqrt d$, $\epsilon=h/d$, the functions
+$\sqrt d\,H_j(\sqrt d\,y)$ have initial derivative $1/\epsilon$, zero
+initial value and scaled potential bounded below by
+$1-\alpha^2 y^2-C/K$ for $E_j\le v-d$. Since
+$2\int_0^{1/\alpha}\sqrt{1-\alpha^2 y^2}\dd y=\pi/(2\alpha)$, choose
+$0<y_0<y_1<1/\alpha$ and $K$ large so this lower potential is positive
+on $[0,y_1]$ and
+\[
+ 2\int_0^{y_0}\sqrt{1-\alpha^2 y^2-C/K}\dd y>\lambda>\sigma.
+\]
+Taking $d_0$ small, comparison with that potential and
+\eqref{eq:wkb} for the comparison equation give
+$\sqrt d\, H_j(\sqrt d\,y)\ge c\,e^{\lambda/(2\epsilon)}$ on
+$[y_0,y_1]$. The normalized indicator of the corresponding interval of
+length $(y_1-y_0)\sqrt d$ in $t$ now gives \eqref{eq:bessellow} by
+Bessel's inequality.
+
+\subsection{Integration up to a quadratic maximum at equality}
+Here $V'(L)=0$, $\kappa<0$, $\sigma=\sigma_c$. We prove
+\eqref{eq:edgecont}. For $E=v-\delta_0 u$ with $1/2\le u\le3$ and $\delta_0>0$
+small, set
+\[
+ y=(L-x)/\sqrt{\delta_0},\quad
+ \epsilon=h/\delta_0,\quad \psi_j(y)=\delta_0^{1/4}\phi_j(L-\sqrt{\delta_0}\,y),\quad
+ V_{\delta_0}(y)=\frac{V(L-\sqrt{\delta_0}\,y)-v}{\delta_0}.
+\]
+The new eigenvalues are $-u_j=(E_j-v)/\delta_0$ and the potential is
+$V_{\delta_0}+\epsilon W(L-\sqrt{\delta_0}\,y)$. By Taylor's formula
+\[
+ V_{\delta_0}(y)=y^2\int_0^1(1-t)V''(L-t\sqrt{\delta_0}\,y)\dd t .
+\]
+On any fixed bounded $y$ interval this family extends smoothly in
+$\sqrt{\delta_0}$ to $\kappa y^2$. At $\delta_0=0$ the roots
+$\sqrt{u/(-\kappa)}$ for $1/2\le u\le3$ are simple and separated
+uniformly from $0$. Choose a common compact allowed interval $I$ strictly
+to their right. On the fixed interval from $0$ through $I$, the single
+simple root stays a positive distance from both $0$ and $I$ for all
+small $\sqrt{\delta_0}$, also after the $\epsilon W$ perturbation for
+small $\epsilon$. Choose $0\le\chi\in C_c^\infty(I)$ nonzero and write
+$I_{\delta_0}(u)=\int_I\chi/\sqrt{-u-V_{\delta_0}}$.
+
+The scaled squared derivative is $\epsilon^2|\psi_j'(0)|^2=w_j/\sqrt{\delta_0}$.
+The unperturbed action is $d(E_j)/\delta_0$, and the first correction involving
+$W/\sqrt{V-E_j}$ is invariant under this spatial change of variables.
+Consequently \eqref{eq:wfrom}, applied locally after reversal, gives
+\[
+ \frac{w_j}{\sqrt{\delta_0}}e^{2d(E_j)/h}
+  =\frac{2\sqrt{u_j}}{I_{\delta_0}(u_j)}
+   \exp\left(-\int_{b(E_j)}^L\frac{W}{\sqrt{V-E_j}}\right)
+   (1+O(\epsilon))\int\chi|\psi_j|^2 .
+\]
+It is after this dilation that the hypotheses of \lemref{lem:turn} and
+\corref{cor:local} hold uniformly on the compact parameter set
+$0\le\sqrt{\delta_0}\le s_1$, $1/2\le u\le3$, for $s_1$ small.
+Applying \corref{cor:local} and $h\sqrt{\delta_0}=\delta_0^{3/2}\epsilon$
+shows that in the $u$ coordinate the measures in \eqref{eq:phaseh}
+satisfy the assumptions of \lemref{lem:cells} with $D=\delta_0^{3/2}$.
+Indeed the continuous density is $\delta_0\rho(v-\delta_0 u)$, comparable to $\delta_0^{3/2}$
+with uniformly bounded derivatives after division by $\delta_0^{3/2}$, by
+\eqref{eq:criticaledge}.
+
+Use $I_0=[1,2]$, $I_1=[1/2,3]$ and
+$F_\epsilon(u)=(2d(v-\delta_0 u)-J_h(v-\delta_0 u))/\delta_0$.
+Its second derivative is uniformly bounded by \eqref{eq:criticaledge},
+since the smooth remainder there is $\delta^{3/2}$ times a smooth function
+of $\sqrt\delta$ and $u\ge1/2$. The weight in \eqref{eq:weighted} is
+exactly $e^{(J_h-2d)/h}$. Choose $r/4<r'<r$ so that
+$\supp f\subset\{|E-v|\le r'\}$. On $r/4\le v-E\le r'$ apply
+\lemref{lem:cells} on finitely many fixed intervals with enlargements
+inside $0<v-E<r$. Below $r/4$ use half-open dyadic intervals
+$\delta_0\le v-E<2\delta_0$, starting with $\delta_0=r/8$. Retain those
+with $\delta_0\ge Mh$ for large fixed $M$. The tests $f(v-\delta_0 u)$
+are uniformly bounded and equicontinuous. The enlarged intervals
+$[\delta_0/2,3\delta_0]$ have bounded overlap and lie inside $(0,r)$.
+Write $\eta(\epsilon)$ for a uniform error factor in
+\eqref{eq:weighted} after dilation, with $\eta(\epsilon)\to0$ as
+$\epsilon=h/\delta_0\to0$. By bounded overlap the total error on the
+retained intervals, including the fixed ones, is bounded by
+\[
+ \left(o_{h\to0}(1)+C\sup_{0<\epsilon\le1/M}\eta(\epsilon)\right) M_{h,r}.
+\]
+
+The omitted strip $v-2Mh\le E_j\le v$ contributes $O_M(h^{3/2})$ by
+\eqref{eq:bessel} and \eqref{eq:conc}. The whole upper tail $E_j\ge v$
+contributes $O(h^{3/2})$ by summing \eqref{eq:bessel} on intervals of
+length $h$ with exponential weight. The continuous strip also has mass
+$O_M(h^{3/2})$. For each fixed $N>0$, uniformly on $0\le z\le N$,
+\[
+ (J_h(v-hz)-2d(v-hz))/h\longrightarrow0,\qquad
+ h^{-1/2}\rho(v-hz)\longrightarrow e^{-\sigma_c W(L)}\sqrt z/\pi
+\]
+with $\rho$ taken by continuity at $v$. It follows by integration and
+then $N\to\infty$ that $M_{h,r}/h^{3/2}\to\infty$. Taking first
+$h\to0$ and then $M\to\infty$ proves \eqref{eq:edgecont}.
+
+\subsection{The quadratic model below the critical slope}
+We next suppose $V'(L)=0$ and $\sigma<\sigma_c$. When $\kappa<0$,
+there need be no lower bound independent of $h$ on the rescaled potential.
+We therefore compare spectral measures on compact energy intervals before
+introducing the exponential.
+
+In the variable $y=(L-x)/\sqrt h$ let
+\[
+ Q_h^0=-\partial_y^2+\frac{V(L-\sqrt h\,y)-v}{h}+W(L-\sqrt h\,y),\qquad
+ \mathfrak m_h=\sum_j|\psi_j'(0)|^2\delta_{(E_j-v)/h},
+\]
+where $\psi_j=h^{1/4}\phi_j(L-\sqrt h\,y)$. Then
+$w_j=\sqrt h\,|\psi_j'(0)|^2$. Let $Q^0=-\partial_y^2+\kappa y^2+W(L)$
+on the Dirichlet half-line and $Q_R^0$ its Dirichlet restriction to
+$[0,R]$. For a continuous compactly supported $g$ we have
+\begin{equation}\label{eq:reslimit}
+ \lim_{h\to0}\int g\dd\mathfrak m_h
+ =\lim_{R\to\infty}\partial_y\partial_z g(Q_R^0)(0,0),
+\end{equation}
+the right side being defined by the finite spectral sum for each $R$.
+
+To prove this, start $Q^0$ on smooth compactly supported functions up to
+zero which vanish there. Each $L^2$ deficiency vector satisfies
+$Q^0 u=\pm i u$, is locally $H^2$ up to zero and has $u(0)=0$
+by integration by parts. Taking a cutoff supported in $[R/2,3R]$ equal to
+one on $[R,2R]$, the real energy identity gives
+$\|u'\|_{L^2(R,2R)}\le CR\|u\|_{L^2(R/2,3R)}$ for $R\ge1$.
+With a second cutoff equal to one up to $R$, vanishing past $2R$ and
+with derivative $O(1/R)$, the imaginary part gives
+$\|u\|_{L^2(0,R)}^2\le C\|u\|_{L^2(R/2,3R)}^2\to0$.
+Thus the closure is self-adjoint. The resolvents of $Q_h^0,Q_R^0$ at
+$\pm i$, with restriction of the input and zero extension of the output,
+converge strongly to those of $Q^0$. Indeed on the initial core both
+differential expressions converge in $L^2$ to $Q^0$ applied to the same
+function. The images of the core under $Q^0\pm i$ are dense, and the
+resolvents have norms at most one. By Stone--Weierstrass, polynomials
+without constant term in $(x\pm i)^{-1}$ are dense in $C_0(\R)$, so the
+same strong convergence holds for $g$ of these operators.
+
+For the energies in $\supp g$, either normalized eigenfunction has the
+form $\psi(y)=\psi'(0)(y+O(y^3))$ near zero, uniformly by the local
+equation. Taking a nonnegative $g_\delta$ supported in $[0,\delta]$ with
+$\int y g_\delta(y)\dd y=1$ and $g_\delta\in L^2$, the quadratic form
+$\ip{g_\delta}{g(Q_h^0)g_\delta}$ differs from
+$\int g\dd\mathfrak m_h$ by $O_g(\delta^2)$. Here \eqref{eq:bessel} gives
+a uniform bound on the total derivative weight in the compact range.
+The same argument applies to $Q_R^0$, using the Bessel test on a fixed
+short interval at zero. Strong convergence for fixed $\delta$, followed
+by $\delta\downarrow0$, proves existence and equality in
+\eqref{eq:reslimit}.
+
+By \eqref{eq:conc}, \eqref{eq:bessel} and \eqref{eq:bessellow}, in a
+fixed sufficiently small neighborhood of $v$ the two tails
+$|(E_j-v)/h|\ge M$ contribute to $h^{-3/2}\lambda_h$ at most
+\[
+ C\sum_{k\ge M-1}(k+2)^{3/2}e^{-c k}.
+\]
+Indeed the negative tail has exponent bounded by
+$-(\lambda-\sigma_h)k+O(1)$ on the $k$-th interval of length $h$.
+The derivatives for $Q_R^0$ with weight $e^{-\sigma e}$ have the same
+uniform tails in their own energy $e$. For positive energies repeat
+\eqref{eq:bessel} with $h=1$, $v=0$ and absorb $W(L)$ into the constant.
+For $\kappa\ge0$ the negative energies are bounded below. For
+$\kappa<0$ the quadratic lower comparison for \eqref{eq:bessellow}
+holds for every $d\ge K$ with $h=1$. If $R<y_1\sqrt d$ the potential is
+everywhere greater than $-d$ and there are no such eigenvalues. Otherwise
+the test interval fits inside $[0,R]$.
+
+On compact scaled energies $e=(E-v)/h$ we have $J_h(E)/h\to-\sigma e$
+uniformly. Applying \eqref{eq:reslimit} with continuous cutoffs and using
+these tails gives
+\begin{equation}\label{eq:heatdiag}
+ \lim_{h\to0} h^{-3/2}\int f\dd\lambda_h
+ = f(v)\lim_{R\to\infty}\partial_y\partial_z e^{-\sigma Q_R^0}(0,0).
+\end{equation}
+For vector tests the same conclusion follows by uniform continuity near
+$v$. At fixed $R$ the heat kernel and its boundary derivatives are given
+by absolutely convergent eigenfunction series at positive time.
+
+We calculate the last limit on bounded intervals, without assuming that
+the inverted oscillator generates a bounded heat semigroup on the
+half-line. Remove $W(L)$ temporarily and write $S(t)=S_{4\kappa}(t)$,
+$C(t)=S'(t)$. For $0\le t\le\sigma/2$ we have $C(t)>0$ and
+$C^2-4\kappa S^2=1$. The substitution
+\begin{equation}\label{eq:lens}
+ u(t,y)=C(t)^{-1/2} e^{-C'(t)y^2/(4C(t))}
+       w\big(S(t)/C(t),y/C(t)\big)
+\end{equation}
+reduces $u_t=u_{yy}-\kappa y^2u$ to the free heat equation for $w$.
+Indeed $(S/C)'=1/C^2$ and $C''=4\kappa C$.
+The moving Dirichlet interval for $w$ contains $[0,c_\sigma R]$ for a
+constant $c_\sigma>0$. For nonnegative compactly supported initial data
+there, the heat solution lies between the free Dirichlet solution on this
+fixed interval (extended by zero) and that on the half-line, by comparison.
+The same inequalities hold for the kernels with source near zero by
+approximation of a point mass, and for their source derivatives at zero
+by dividing by the source coordinate and taking its limit.
+
+The free half-line kernel is
+$(4\pi t)^{-1/2}(e^{-(y-z)^2/(4t)}-e^{-(y+z)^2/(4t)})$.
+The fixed-interval kernel is the sum of these image pairs translated by
+$2n c_\sigma R$, $n\in\mathbb Z$, so its source derivative converges
+pointwise to the half-line derivative. In \eqref{eq:lens}, with
+$t=\sigma/2$, the derivative of the original kernel at source zero
+therefore converges pointwise to
+\[
+ D_\kappa(t)y \exp\left(-\frac{C(t)}{4S(t)}y^2\right)
+\]
+and is bounded above by that positive function on the entire half-line
+after zero extension. By symmetry and the semigroup property the double
+derivative at time $\sigma$ is the integral of the squared single derivative
+at time $t$. Dominated convergence, $S(2t)=2S(t)C(t)$ and
+$\int_0^\infty y^2e^{-a y^2}\dd y=\sqrt\pi/(4a^{3/2})$ give
+$D_\kappa(\sigma)$. Restoring $W(L)$ gives
+$e^{-\sigma W(L)}D_\kappa(\sigma)$ in \eqref{eq:heatdiag}. Since
+$\sigma_h\to\sigma$, this proves \eqref{eq:edgeatom} in the stationary case.
+
+\subsection{An endpoint minimum with nonzero slope}
+It remains to treat $V'(L)=-\gamma<0$. A well to the left may have levels
+arbitrarily close to the boundary levels. We first compare sums of
+derivatives, so there will be no need to match individual eigenvalues
+between the two problems.
+
+Choose $l>0$ small enough that $V(L-t)\ge v+c t$ for $0\le t\le l$.
+Let $P_h^r$ be the Dirichlet restriction to $[L-l,L]$ with eigenpairs
+$(E_k^r,\phi_k^r)$ and weights $w_k^r=h^2|(\phi_k^r)'(L)|^2$. There are
+$r_0,c_0>0$ and $N$ such that for every Lipschitz function $g$ supported in
+$[v-r_0,v+r_0]$,
+\begin{equation}\label{eq:splitwell}
+ \left|\sum_j w_j g(E_j)-\sum_k w_k^r g(E_k^r)\right|
+ \le C h^{-N} e^{-c_0/h}\operatorname{Lip}(g).
+\end{equation}
+Choose a smooth cutoff $\chi$ equal to one near $L$ and zero near and
+to the left of $L-l$, varying inside a fixed interval where $V\ge v+3r_0$.
+For either problem each normalized eigenfunction with energy in the window
+is exponentially small near $\supp\chi'$ together with any fixed number
+of derivatives, allowing polynomial losses in $h^{-1}$. Indeed the values
+at the ends of a slightly larger interval in $Q-E\ge r_0$ are polynomially
+bounded by energy and Sobolev estimates. The sum of exponentials decaying
+from these ends with exponent $\sqrt{r_0/2}/h$ times the distance gives an
+upper barrier for both signs of the eigenfunction by the maximum principle.
+Interior difference quotients on intervals of length $h$ and the equation
+then give the derivative bounds.
+
+Write $l_0(u)=hu'(L)$ and $M_{kj}=\ip{\phi_k^r}{\chi\phi_j}$.
+The difference inside \eqref{eq:splitwell} equals
+\[
+ \sum_{j,k}l_0(\phi_j)l_0(\phi_k^r)(g(E_j)-g(E_k^r))M_{kj}.
+\]
+Indeed $\chi\phi_j$ and the zero extension of $\chi\phi_k^r$ are in the
+domains of every positive integral power of the other operator. Near each
+end they vanish or agree with an eigenfunction, so the two expansions
+can be differentiated at the boundary. Moreover
+\[
+ (E_k^r-E_j)M_{kj}
+   =\ip{\phi_k^r}{[-h^2\partial_x^2,\chi]\phi_j}.
+\]
+When $E_j$ is in the window, the commutator applied to $\phi_j$ is
+exponentially small even after applying $(P_h^r+1)^2$. Thus the absolute
+value of the right side is bounded by
+$C h^{-N}e^{-c_0/h}(1+E_k^r)^{-2}$. If $E_k^r$ is in the window, interchange
+the two operators. Every nonzero difference has at least one energy in
+the window. By \eqref{eq:rellich} and \eqref{eq:count}, summation after
+multiplication by the two derivatives costs at most a power of $h^{-1}$.
+The Lipschitz bound on the difference gives \eqref{eq:splitwell}, including
+the case of equal energies.
+
+On the short interval the boundary well is the only minimum. We claim
+\begin{equation}\label{eq:edgeairy}
+ E_1^r=v+h^{2/3}\gamma^{2/3}\zeta_1+hW(L)+O(h^{4/3}),\qquad
+ w_1^r\to\gamma,\qquad E_2^r-E_1^r\ge c h^{2/3}.
+\end{equation}
+In $y=(L-x)/h^{2/3}$ the normalized eigenfunctions are
+$h^{1/3}\phi_k^r(L-h^{2/3}y)$. After subtraction of $v$ and division
+by $h^{2/3}$ the operator tends locally to
+$-\partial_y^2+\gamma y$ with Dirichlet condition at zero. The scaled
+potential is bounded below by $c y-Ch^{1/3}$. For bounded scaled energy
+this controls the first moment of the squared norm and the derivative
+norm. Compactness on bounded intervals and the moment bound yield strong
+$L^2$ subsequential convergence after extension by zero, with local
+$C^1$ convergence up to the boundary by the equation. The limit problem
+has simple eigenvalues $\gamma^{2/3}\zeta_k$, where $\zeta_k$ are the
+increasing positive zeros of $\Ai(-z)$. Indeed the decaying solution is
+$\Ai(\gamma^{1/3}y-\zeta_k)$ and the second independent solution grows
+exponentially. Existence of these zeros follows also from the negative-axis
+asymptotics in \lemref{lem:turn}. Cutting off the first two limiting
+eigenfunctions gives the min--max upper bounds for these two levels.
+The compactness just proved gives the lower bounds, since the two limits
+must be orthogonal normalized eigenfunctions. This proves the gap in
+\eqref{eq:edgeairy}.
+
+For the finer first eigenvalue estimate, insert the normalized first Airy
+function cut off at a fixed positive distance from $L$ in the original
+variable. At the proposed energy its residual in the original $L^2$ norm
+is $O(h^{4/3})$. Indeed the error in the linear potential is at most
+$C h^{4/3}y^2$, that in the reaction is at most $C h^{5/3}y$, and cutoff
+errors are exponentially small by Airy decay. The spectral theorem and
+the separation just proved identify the nearby eigenvalue as $E_1^r$.
+For the derivative, the identity
+$(\Ai'(x)^2-x\Ai(x)^2)'=-\Ai(x)^2$ gives
+\[
+ \int_0^\infty \Ai(\gamma^{1/3}y-\zeta_1)^2\dd y
+   =\gamma^{-1/3}\Ai'(-\zeta_1)^2 .
+\]
+The normalized squared derivative at zero is therefore $\gamma$. Local
+$C^1$ convergence gives $w_1^r\to\gamma$.
+
+Take a fixed smooth cutoff $\chi_1$ equal to one near $v$ and supported
+in $|E-v|<d<r_0$. For $g=\chi_1 e^{J_h/h}$ its Lipschitz constant is at
+most $C_d h^{-1}e^{Cd/h}$. Take $d$ sufficiently small in
+\eqref{eq:splitwell} to keep an exponentially small error. In the short
+interval sum the first eigenvalue gives, by \eqref{eq:edgeairy} and
+\eqref{eq:conc},
+\[
+ h w_1^r e^{J_h(E_1^r)/h}
+ =(1+o(1))h\gamma
+ e^{-\sigma_h(\gamma^{2/3}\zeta_1 h^{-1/3}+W(L))}.
+\]
+The Taylor remainder in the exponent is $O(h^{1/3})$.
+All other terms are negligible in comparison by the gap, the uniform
+negative slope of $J_h$ near $v$, and the polynomial count and derivative
+bounds. This proves the mass estimate. The same argument for every smaller
+fixed cutoff gives concentration at $v$ relative to this mass, hence
+\eqref{eq:edgeatom} for continuous tests and the conclusion of
+\propref{prop:edgemass}.
+% End sections/edge.tex
+% Begin sections/enclosure.tex
+\section{Numerical enclosures}\label{app:airy}
+
+We give the bounds used to evaluate the constant in \eqref{eq:plus} and
+to check the finite-time identity on the two constant-speed problems.
+Numerical intervals in this appendix use real ball arithmetic in Arb
+through \texttt{python-flint} 0.9.0. They depend on the correctness of
+these arithmetic operations. None of the asymptotic proofs uses a
+computed inequality.
+
+\subsection{The positive critical constant}
+For $A=\Air_0$, $f=\Ai$, the squared Hilbert--Schmidt norm is
+\[
+ I=\int_0^\infty t f(t)^2\dd t=-f(0)f'(0)/3 .
+\]
+Indeed integration of $f f''=t f^2$ gives
+$I=-f(0)f'(0)-\int(f')^2$. Multiplying $((f')^2-tf^2)'=-f^2$ by $t$
+and integrating gives $\int(f')^2=2I$.
+On the line $\re w=-\sqrt t$ in \eqref{eq:airyint} the Gaussian integral
+gives $|f(t)|\le e^{-2t^{3/2}/3}/(2\sqrt\pi\,t^{1/4})$ for $t>0$.
+Thus the squared norm lost outside $[0,R]^2$ is bounded by
+$\int_R^\infty t f(t)^2\dd t\le e^{-4R^{3/2}/3}/(8\pi)$.
+
+After unitary dilation to $[0,1]$ the kernel is $R f(R(x+y))$.
+For $f(Rt)=\sum c_j t^j$, the differential equation gives $c_0=f(0)$,
+$c_1=R f'(0)$, $c_2=0$ and $c_j=R^3 c_{j-3}/(j(j-1))$ for $j\ge3$.
+Let $D$ be the operator with polynomial kernel
+$R\sum_{j<n}c_j(x+y)^j$ extended by zero, $n=3N$. With
+$\eta=(2R)^3/(n(n-1))<1$, geometric majorization of the two nonzero
+Taylor progressions on $0\le t\le2$ gives
+\begin{equation}\label{eq:epsilon}
+ \|A-D\|_{\HS}\le\epsilon=
+ \frac{e^{-2R^{3/2}/3}}{\sqrt{8\pi}}+
+ R\frac{2^n|c_n|+2^{n+1}|c_{n+1}|}{1-\eta},
+\end{equation}
+where $A$ denotes the dilated operator on the half-line.
+
+Choose a trial polynomial $v$, and compute
+\[
+ q=\frac{\ip{Dv}{v}}{\|v\|^2},\quad r^2=\frac{\|Dv\|^2}{\|v\|^2}-q^2,
+ \quad b=\sqrt{(\sqrt I+\epsilon)^2-q^2}.
+\]
+All integrals here use $\int_0^1 t^j\dd t=1/(j+1)$.
+For $q>b\ge0$ the largest eigenvalue $\lambda$ of $D$ satisfies
+$\lambda\ge q$ and all other eigenvalues have modulus at most $b$ by
+the Hilbert--Schmidt bound. Evaluating
+$(\lambda-D)(D-b)\le0$ on $v$ gives
+\[
+ q-\epsilon\le\alpha(0)\le q+\frac{r^2}{q-b}+\epsilon .
+\]
+Starting at $1$, each iteration replaces $v$ by the coefficient midpoints
+of $Dv/(Dv)(0)$, solely to choose the trial vector. The final integrals
+are recomputed with balls. For $(R,N)=(18,226)$, eleven iterations and
+2200 bits give $\epsilon<1.6\cdot10^{-23}$, $r^2<2.4\cdot10^{-31}$,
+$b<0.009$, and
+\[
+ 0.17480564247<\alpha(0)<0.17480564249,\qquad
+ 0.17753922<\frac{\alpha(0)}{\sqrt{1-\alpha(0)^2}}<0.17753923 .
+\]
+A second calculation at $(16,196)$, nine iterations and 1900 bits gives
+overlapping intervals.
+
+\subsection{Checks at fixed nonzero viscosity}
+For $L=1$, $a=M=\pm1$ and $c=0$ the kernels in \eqref{eq:kr} have
+explicit rank-one expansions. Set $p=1/2$, $k_j=j\pi$,
+$\lambda_j=p^2/h+hk_j^2$, $r_j=\sqrt{2p^2+h^2 k_j^2}$ and
+\[
+ a_j(t)=e^{-\lambda_j t},\quad
+ x_j(x)=e^{-Mx/(2h)}\frac{\sin(k_j x)}{h k_j},\quad
+ c_j=(-1)^{j-1}\frac{2h^2 k_j^2}{r_j}\sinh(r_j/h)e^{-T\lambda_j}.
+\]
+From \eqref{eq:res} and \eqref{eq:blaschke} we obtain
+$K_T=\sum c_j a_j\otimes a_j$ and $R_T=\sum c_j x_j\otimes a_j$,
+where $(u\otimes v)g=u\ip{v}{g}$ for real functions. Truncate both at
+$n$ and denote the results by $K_n,R_n$. Let
+\[
+ F_j=(\sqrt2p-Tp^2)/h+k_j-Thk_j^2,\qquad
+ S=\frac{e^{F_{n+1}}}{1-\exp(\pi-Th\pi^2(2n+3))}.
+\]
+When the denominator is positive, $S\ge\sum_{j>n}e^{F_j}$. Since
+$h k_j\le r_j\le\sqrt2p+h k_j$, we have $|c_j|\le h k_j e^{F_j}$.
+Using $\|a_j\|^2=1/(2\lambda_j)$ and
+$\|x_j\|\le e^{(-M)_+/(2h)}/(\sqrt2 h k_j)$ gives
+\[
+ \|K_T-K_n\|\le e_K=\frac{S}{2k_{n+1}},\qquad
+ \|R_T-R_n\|\le e_R=\frac{S e^{(-M)_+/(2h)}}{2\sqrt h\,k_{n+1}} .
+\]
+
+Write $G_t,G_x$ for the Gram matrices of $a_j,x_j$ up to $n$.
+Their entries follow from $(G_t)_{ij}=1/(\lambda_i+\lambda_j)$ and
+$\int_0^1e^{-\alpha x}\cos(k_j x)\dd x=
+\alpha(1-(-1)^j e^{-\alpha})/(\alpha^2+k_j^2)$, $\alpha=M/h$, also
+for $j=0$ with $k_0=0$. Put $C=\diag(c_j)$, $A=C G_t$,
+$B=(I-A^2)^{-1}$ and $M_n=1+\sqrt{\operatorname{tr}(B^2)}$.
+On the span of the $a_j$, $A$ represents $K_n$ in this nonorthogonal
+basis. By self-adjointness, if the inverse exists then
+$\|(I-K_n^2)^{-1}\|\le M_n$, including the orthogonal complement.
+Put $\delta=M_n e_K(2+e_K)$. Since $\|K_T\|<1$, we have
+$\|K_n^2-K_T^2\|\le\delta/M_n$. When $\delta<1$, $I-K_n^2$ cannot
+have a negative eigenvalue, since its modulus would be at least $1/M_n$.
+Consequently
+\[
+ (1-\delta)(I-K_n^2)\le I-K_T^2\le(1+\delta)(I-K_n^2).
+\]
+The matrix $P_n=A B C G_x$ represents $R_n(I-K_n^2)^{-1}R_n^*$ on the
+span of the $x_j$, so it has nonnegative real eigenvalues. For $j=2^r$,
+$r\ge1$, put
+\[
+ l=\left(\frac{\operatorname{tr}P_n^j}{\operatorname{tr}P_n^{j/2}}\right)^{1/j},
+ \qquad u=(\operatorname{tr}P_n^j)^{1/(2j)} .
+\]
+Comparison with the largest eigenvalue gives
+$l\le\|R_n(I-K_n^2)^{-1/2}\|\le u$. By the quadratic form bounds and
+the triangle inequality in \eqref{eq:gram},
+\begin{equation}\label{eq:fincheck}
+ \frac{l-e_R\sqrt{M_n}}{\sqrt{1+\delta}}\le C_h(T)
+    \le\frac{u+e_R\sqrt{M_n}}{\sqrt{1-\delta}} .
+\end{equation}
+
+For $d=1/h$ in the table we used $n=d/2+7$ for $M=1$ and $n=d/4+7$
+for $M=-1$, $350+10n$ bits and $j=8$. All inverses were enclosed and
+$\delta<1/20$. Entries enclose the costs to absolute errors below
+$10^{-8}$ in the positive column and $10^{-12}$ in the negative column.
+\[
+\begin{array}{r|cc}
+ d & M=1,\ T=2 & M=-1,\ T=2+2\sqrt2\\ \hline
+ 20  & 0.06373581 & 0.000406421939\\
+ 80  & 0.10283887 & 0.000065104158\\
+ 320 & 0.12928212 & 0.000008280700
+\end{array}
+\]
+These finite-viscosity estimates illustrate the different scales in
+\eqref{eq:plus} and \eqref{eq:constminus}. In particular the positive
+cost at $h=1/320$ is still well below its limiting value.
+% End sections/enclosure.tex
+% Begin references.tex
+\section*{Use of artificial intelligence}
+OpenAI Codex (GPT-6.3 Astra) was used extensively to assist in developing and checking mathematical arguments, searching the literature, preparing and revising the manuscript, and preparing and running reproducible computational materials. The mathematical conclusions are based on the arguments presented in the paper. The author takes responsibility for the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Coron}
+J.-M. Coron,
+\href{https://www.ljll.fr/~coron/Documents/2005-CM.pdf}{Some open problems on the control of nonlinear partial differential equations},
+\emph{Contemp. Math.} \textbf{446} (2007), 215--243.
+
+\bibitem{CG}
+J.-M. Coron and S. Guerrero,
+\href{https://doi.org/10.3233/ASY-2005-707}{Singular optimal control: a linear 1-D parabolic--hyperbolic example},
+\emph{Asymptot. Anal.} \textbf{44} (2005), 237--257.
+
+\bibitem{FR}
+H. O. Fattorini and D. L. Russell,
+\href{https://doi.org/10.1007/BF00250466}{Exact controllability theorems for linear parabolic equations in one space dimension},
+\emph{Arch. Rational Mech. Anal.} \textbf{43} (1971), 272--292.
+
+\bibitem{Glass}
+O. Glass,
+\href{https://www.ceremade.dauphine.fr/~glass/assets/pdf/TVV.pdf}{A complex-analytic approach to the problem of uniform controllability of a transport equation in the vanishing viscosity limit},
+\emph{J. Funct. Anal.} \textbf{258} (2010), 852--868.
+
+\bibitem{GL}
+S. Guerrero and G. Lebeau,
+\href{https://doi.org/10.1080/03605300701743756}{Singular optimal control for a transport-diffusion equation},
+\emph{Comm. Partial Differential Equations} \textbf{32} (2007), 1813--1836.
+
+\bibitem{KL}
+K. Koike and V. Laheurte,
+Uniform null-controllability times for the Coron--Guerrero problems are
+$2$ and $2+2\sqrt2$,
+\href{https://arxiv.org/abs/2609.35355v1}{arXiv:2609.35355v1} (2026).
+
+\bibitem{LLgrad}
+C. Laurent and M. L\'eautaud,
+\href{https://doi.org/10.5802/jep.151}{On uniform observability of gradient flows in the vanishing viscosity limit},
+\emph{J. \'Ec. polytech. Math.} \textbf{8} (2021), 439--506.
+Numbering in \href{https://arxiv.org/abs/2003.02147v2}{arXiv:2003.02147v2}.
+
+\bibitem{LL}
+C. Laurent and M. L\'eautaud,
+\href{https://doi.org/10.5802/crmath.405}{On uniform controllability of 1D transport equations in the vanishing viscosity limit},
+\emph{C. R. Math.} \textbf{361} (2023), 265--312.
+Numbering in \href{https://arxiv.org/abs/2203.03266v2}{arXiv:2203.03266v2}.
+
+\bibitem{Lissy}
+P. Lissy, Optimal cost of fast boundary controls for the one-dimensional
+heat equation, \href{https://arxiv.org/abs/2608.08041v1}{arXiv:2608.08041v1} (2026).
+
+\bibitem{DLMF}
+F. W. J. Olver, Airy and related functions,
+in \emph{NIST Digital Library of Mathematical Functions},
+\href{https://dlmf.nist.gov/9}{Chapter~9},
+\href{https://dlmf.nist.gov/9.2}{\S9.2},
+\href{https://dlmf.nist.gov/9.5}{\S9.5} and
+\href{https://dlmf.nist.gov/9.7}{\S9.7}.
+
+\bibitem{TW}
+C. A. Tracy and H. Widom,
+\href{https://www.math.ucdavis.edu/~tracy/selectedPapers/1990s/CV47.pdf}{Level-spacing distributions and the Airy kernel},
+\emph{Comm. Math. Phys.} \textbf{159} (1994), 151--174.
+\end{thebibliography}
+% End references.tex
+\end{document}

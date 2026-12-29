@@ -1,0 +1,178 @@
+\section{The uncontrolled boundary and the negative-drift rate}\label{sec:minus}
+
+For negative drift the weight $e^{-F/h}$ in \eqref{eq:kr} is largest near
+$L$. At this endpoint the eigenfunction and its boundary derivative occur
+together. We first prove exponential estimates on the squared derivatives
+$w_j$ that are valid for any drift, including drifts with zeros. We then
+obtain an operator approximation for $a<0$ by a positive spectral measure.
+
+\subsection{How much spectral mass reaches the last allowed point?}
+For $0\le\xi\le L/h$ let
+\begin{equation}\label{eq:Z}
+ Z_h''(\xi,E)=(Q(L-h\xi)-E) Z_h(\xi,E),\qquad
+ Z_h(0,E)=0,\quad Z_h'(0,E)=1 .
+\end{equation}
+Then $\phi_j(L-h\xi)=-h\phi_j'(L)Z_h(\xi,E_j)$. To bound propagation
+through any number of turning points take $q=Q(L-h\xi)-E$ for real $E$
+and $\lambda=(q^2+\delta^2)^{1/4}$, $\delta>0$. The vector
+$(\lambda Z_h,Z_h')$ has system matrix with rows
+$(\lambda'/\lambda,\lambda)$ and $(q/\lambda,0)$. The largest eigenvalue
+of its symmetric part is bounded by
+\[
+ |\lambda'/\lambda|+\tfrac12|\lambda+q/\lambda|
+ \le C_\delta h+\sqrt{q_+}+C\sqrt\delta .
+\]
+Here $|\partial_\xi q|\le Ch$, and the last bound follows from
+$|q|\le\lambda^2\le |q|+\delta$ separately for $q\ge0$ and $q<0$.
+Consequently
+\begin{equation}\label{eq:prop}
+ |Z_h(\xi,E)|\le C_\delta
+ \exp\left[\int_0^\xi\big(\sqrt{(Q(L-hu)-E)_+}
+                +C\sqrt\delta+C_\delta h\big)\dd u\right].
+\end{equation}
+For later use we state the upper bound along arbitrary sequences and
+the lower bound along selected eigenvalues separately.
+\begin{lemma}\label{lem:weight}
+If $E_{j(h)}\to E<\infty$ then $E\ge m$ and
+\begin{equation}\label{eq:upw}
+ \limsup_{h\downarrow0}h\log w_{j(h)}\le-2d(E).
+\end{equation}
+For each regular value $E>m$ of $V$ distinct from $V(0),V(L)$ there
+are indices $j(h)$ with $E_{j(h)}\to E$ and
+$h\log w_{j(h)}\to-2d(E)$. Such energies approximate every $E\ge m$
+from above with convergence of $d$.
+\end{lemma}
+\begin{proof}
+By min--max $E\ge m$. If $b(E)=L$, \eqref{eq:upw} follows from
+\eqref{eq:rellich}. Otherwise take $b(E)<x_1<L$. On $[x_1,L]$,
+$Q-E_j$ is uniformly positive for the indicated sequence. Apply
+\lemref{lem:wkb} starting at $L$ in the reversed coordinate to obtain
+\[
+ |\phi_j(x_1)|\ge c\sqrt{w_j}
+     \exp\left(\frac1h\int_{x_1}^L\sqrt{Q-E_j}\dd x\right).
+\]
+The left side grows at most polynomially in $1/h$ by the energy bound
+and Sobolev embedding. Let $x_1\downarrow b(E)$ after taking the limsup.
+
+For the lower bound fix a regular $E$ as in the statement. There is an
+interval $I$ immediately to the left of $b(E)$ with $V<E$ on $I$ and
+$\int_{\inf I}^L\sqrt{(V-E)_+}=d(E)$. This includes $E>v$. Choose
+$\chi\in C_c^\infty(I)$ with $\|\chi\|=1$ and a real phase $s$ with
+$s'=\sqrt{E-V}$ on $I$. Direct differentiation gives
+$\|(P_h-E)(\chi e^{is/h})\|\le Ch$.
+Thus the spectral projection onto $|E_j-E|\le\sqrt h$ captures squared
+norm at least $1-Ch$. By \eqref{eq:count} and Cauchy--Schwarz there is an
+index there with $\|\phi_j\|_{L^2(I)}\ge c\sqrt h$. Applying \eqref{eq:prop}
+to that eigenfunction yields
+\[
+ c\sqrt h\le C_\delta\sqrt{w_j}\exp\left(
+ \frac{\int_{\inf I}^L\sqrt{(Q-E_j)_+}\dd x+CL\sqrt\delta+C_\delta Lh}{h}
+ \right).
+\]
+First let $h\to0$, then $\delta\downarrow0$. This gives the reverse
+inequality to \eqref{eq:upw} along the chosen indices. Finally the
+critical values of a smooth real function on an interval have measure
+zero. Indeed the critical set lies in $\{|V'|<\epsilon\}$, whose interval
+components have images of total length at most $L\epsilon$. Now use right
+continuity of $d$.
+\end{proof}
+
+In particular the lower bound requires only some eigenfunction of
+appreciable mass in $I$. No common lower estimate on the mass of all
+eigenfunctions in a well is used.
+
+\subsection{A measure of boundary derivatives}
+Assume $a<0$. Define
+\begin{equation}\label{eq:mu}
+ \mu_{h,T}=h\sum_{j\ge1} w_j
+       \exp\left(\frac{P+A(E_j)-T E_j}{h}\right)\delta_{E_j},
+ \qquad m_{h,T}=\mu_{h,T}(\R).
+\end{equation}
+We use $h$ small enough that $E_1\ge m/2$. Denote by
+$D_h^{\,L}$ the isometry from $L^2(0,L)$ to $\HH$ given by
+$y\mapsto\sqrt h\, y(L-h\xi)$ and zero extension. Set
+$\widetilde R_T=D_h^{\,L}R_T(D_h^{\,t})^*$. Formula \eqref{eq:kr}
+and the terminal data in \eqref{eq:Z} give the exact kernel identity
+\begin{equation}\label{eq:Uh}
+ \begin{split}
+ \widetilde R_T&=\int U_{h,E}\dd\mu_{h,T}(E),\\
+ U_{h,E}(\xi,u)&=D(-E)e^{-A(E)/h}
+ e^{-\int_0^\xi p(L-hs)\dd s}Z_h(\xi,E)e^{-Eu}\mathbf1_{\{\xi\le L/h\}} .
+ \end{split}
+\end{equation}
+In fact the rescaled kernel is $h r(T+hu,L-h\xi)$, and the two boundary
+derivatives give exactly $w_j$. In particular the very small spacings of
+the $E_j$ do not occur in the weights.
+
+\begin{proposition}\label{prop:relative}
+For $a<0$, uniformly for $T$ in a compact subset of $(0,\infty)$,
+\begin{equation}\label{eq:relative}
+ \left\|\widetilde R_T-\int U_E\dd\mu_{h,T}(E)\right\|_{\HS}
+      =o(m_{h,T}),\qquad
+ c\,m_{h,T}\le\|R_T\|\le\|R_T\|_{\HS}\le C\,m_{h,T}.
+\end{equation}
+For $T$ in a compact subset of $(\tau,\infty)$,
+\begin{equation}\label{eq:costrel}
+ C_h(T)=(1+o(1))\left\|\int U_E\dd\mu_{h,T}(E)\right\|.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Expanding the root in \eqref{eq:wkb} gives, uniformly on $E\ge m/2$,
+\[
+ D(-E)e^{-A(E)/h}=B_0(E)(1+O(h)).
+\]
+In \eqref{eq:prop},
+$\sqrt{(Q-E)_+}\le p-2c_0$ for a fixed $c_0>0$ when $h$ is sufficiently
+small. With $\delta$ small and then $h$ small we obtain
+\[
+ |U_{h,E}(\xi,u)|+|U_E(\xi,u)|\le C e^{-c_0\xi-Eu}.
+\]
+By continuous dependence in \eqref{eq:Z}, $U_{h,E}\to U_E$ uniformly on
+compact sets in $(\xi,u,E)$ with $E\ge m/2$. The convergence in
+$\HS$ is therefore uniform on compact energy intervals.
+
+By \eqref{eq:rellich}, \eqref{eq:count} and $A(E)\le C(1+\sqrt E)$,
+summing on unit intervals gives for any $N>0$ a fixed $R$ such that
+$\mu_{h,T}([R,\infty))\le e^{-N/h}$ for small $h$. The total mass is
+at least $e^{-C/h}$ by \lemref{lem:weight} at any one fixed regular energy.
+Thus the tail can be made exponentially small relative to $m_{h,T}$.
+This proves the approximation and upper bound in \eqref{eq:relative}.
+For $m/2\le E\le R$ the kernels $U_E$ are uniformly positive on
+\begin{equation}\label{eq:box}
+  \xi_0\le\xi\le2\xi_0,\qquad 0\le u\le1
+\end{equation}
+for a fixed sufficiently small $\xi_0>0$, since
+$S_{v-E}(\xi)=\xi+O_R(\xi^3)$. Testing against the two normalized interval
+indicators gives the lower bound. For $T>\tau$ use \eqref{eq:gram} and
+the exponential bound for $K_T$ following \eqref{eq:global}.
+\end{proof}
+
+\subsection{Optimization over the last forbidden interval}
+On the exponential scale a single well-chosen eigenvalue suffices in
+\eqref{eq:mu}. For fixed $T>\tau$ we obtain
+\begin{equation}\label{eq:reverse}
+ \lim_{h\downarrow0}h\log C_h(T)
+ =\lim_{h\downarrow0}h\log m_{h,T}
+ =\max_{m\le E\le v}\{G(E)-TE\}.
+\end{equation}
+Indeed, for the upper bound remove the tail as in \propref{prop:relative}.
+The remaining count is $O(1/h)$. Take a maximizing summand and extract
+a convergent energy subsequence, then apply \eqref{eq:upw}. The lower
+bound follows from \lemref{lem:weight} at regular energies and approximation
+from above. For $E\ge v$, $d(E)=0$ and $A'(E)\le\tau/2<T$, which explains
+the upper limit $v$ in \eqref{eq:reverse}. This proves \eqref{eq:rate} for
+$a<0$, $T>\tau$ since $F(L)=-P$.
+
+To locate the zero in \eqref{eq:reverse}, evaluate $G$ at $m$ and use
+$d(m)\le\int_0^L\sqrt{V-m}$. The pointwise bounds
+\[
+ 2p-2\sqrt{p^2-m}\ge m/p,\qquad
+ \sqrt{p^2+m}-p\ge \frac{m}{(1+\sqrt2)p}
+\]
+give $T_*\ge G(m)/m\ge\sqrt2\,\tau$. Moreover $(P+A(E))/E$ is strictly
+decreasing on $E>0$, by concavity and $P+A(0)>0$. Thus
+$G(E)\le T_* E$ also for $E>v$, strictly there. The right side of
+\eqref{eq:reverse} is strictly decreasing and vanishes precisely at $T_*$.
+Consequently $T_{\rm u}=T_*$ for $a<0$, by monotonicity for earlier times.
+To determine whether the infimum is attained we need the actual mass
+distribution in \eqref{eq:mu}.

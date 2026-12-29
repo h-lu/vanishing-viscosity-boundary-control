@@ -1,0 +1,33 @@
+LinearPotential(v0=0.25, v1=0.85, W=0.2) tau 1.4065148191 b 0.0
+IVP vs complex Airy max relative difference 1.21e-13
+limit 0.1775392211
+h  cost  absolute grid difference  relative difference from limit
+0.002 0.12929862773 1.58e-15 -0.271718
+3e-05 0.16521278839 7.61e-15 -0.0694293
+4e-07 0.17459139249 2.51e-11 -0.0166038
+5e-09 0.17685367964 1.04e-09 -0.00386135
+LinearPotential(v0=0.85, v1=0.25, W=-0.25) tau 1.4065148191 b 0.0
+IVP vs complex Airy max relative difference 1.36e-13
+limit 0.13074484693
+h  cost  absolute grid difference  relative difference from limit
+0.002 0.1018736177 3.11e-15 -0.220821
+3e-05 0.12362226019 9.38e-14 -0.054477
+4e-07 0.12905949848 1.82e-11 -0.0128904
+5e-09 0.13035394718 7.61e-11 -0.00298979
+LinearPotential(v0=0.25, v1=0.85, W=0.2) tau 1.4065148191 b -0.7
+IVP vs complex Airy max relative difference 1.21e-13
+limit 0.367574816949
+h  cost  absolute grid difference  relative difference from limit
+0.002 0.28542330431 3.89e-15 -0.223496
+3e-05 0.34623150648 1.17e-13 -0.0580652
+4e-07 0.36244758822 8.64e-11 -0.0139488
+5e-09 0.36638114422 7.01e-10 -0.00324743
+LinearPotential(v0=0.85, v1=0.25, W=-0.25) tau 1.4065148191 b -0.7
+IVP vs complex Airy max relative difference 1.36e-13
+limit 0.270692373661
+h  cost  absolute grid difference  relative difference from limit
+0.002 0.22173038048 7.33e-15 -0.180877
+3e-05 0.25828405063 1.41e-13 -0.0458392
+4e-07 0.26773652812 4.19e-11 -0.0109196
+5e-09 0.2700056998 2.07e-09 -0.00253673
+PASS

@@ -1,0 +1,63 @@
+\section{Discussion}\label{sec:disc}
+
+The drift enters the cost in several different ways. The inviscid transit
+time detects stagnation, yet for a drift separated from zero it understates
+the time needed for bounded control. In the positive direction the delay
+is exactly one further transit time. In the negative direction the last
+allowed interval can change the uniform time even for isospectral
+Dirichlet operators. For either sign the fixed potential $W$ drops out
+of \eqref{eq:rate}. At negative-drift equality it enters the amplitudes
+\eqref{eq:rho} and \eqref{eq:U}. The positive-drift limit \eqref{eq:plus}
+retains the speed at the controlled end.
+
+At short times the rate connects to the heat problem. In fact, with $h$
+sent to zero first,
+\begin{equation}\label{eq:heat}
+ \Lambda(T)=\frac{\Gamma(1/4)^4}{8\pi^3}\frac{L^2}{T}
+                 -F(L)+O(T)\qquad(T\downarrow0).
+\end{equation}
+For $V=0$ the measure is $L\dd t/(2\pi\sqrt t)$. Put
+\[
+ B_*=\int_0^\infty\frac{\dd u}{\sqrt u\sqrt{1+u^2}}
+       =\frac{\Gamma(1/4)^2}{2\sqrt\pi}.
+\]
+Then \eqref{eq:balance} gives $\sqrt\omega=L B_*/(\pi T)$.
+Integrating by parts yields
+$\int_0^\infty\arsinh(1/u)\dd u/\sqrt u=2B_*$.
+Thus \eqref{eq:g} gives precisely the first term in \eqref{eq:heat}.
+This is the same exponential constant as in
+\cite[Theorem~1.1]{Lissy}, where the initial norm is $H^{-1}$.
+Here the space is $L^2$ and rescaling to the unit heat diffusivity uses
+heat time $hT$ and multiplies the control norm by $\sqrt h$.
+
+To see the size of the drift correction replace $V$ in \eqref{eq:H}
+by $\alpha V$, $0\le\alpha\le1$, for small $T$, and write the result as
+$H_{\alpha,T}$. For $\alpha>0$ use $t=\alpha V(x)+\xi^2$ and the
+corresponding $\omega$ in \eqref{eq:balance}. In differentiation the
+coefficient of $\partial_\alpha\omega$ vanishes by \eqref{eq:balance}.
+The derivative of $\sqrt\alpha\,P$ cancels the integral from $-\log t$
+since $\int_0^\infty V/(\alpha V+\xi^2)\dd\xi=\pi\sqrt V/(2\sqrt\alpha)$
+where $V>0$. Hence
+\[
+ 0\le\partial_\alpha H_{\alpha,T}(E)
+ =\frac1\pi\int_0^L\int_0^\infty
+ \frac{V(x)t}{t_\omega(t_\omega+\sqrt{\omega^2+E^2})}\dd\xi\dd x
+ \le\|V\|_\infty T/2 .
+\]
+The parameter $\omega$ depends smoothly on $\alpha$ by the strictly
+negative derivative in \eqref{eq:balance}. The differentiations at
+$\alpha>0$ are dominated locally by the integrable functions in the
+displayed bounds and by $V/(\alpha V+\xi^2)$. Continuity at zero follows
+from \eqref{eq:H} with $dx\dd\xi/\pi$, using the integrable logarithm
+near $\xi=0$. Also $|\partial_E H_{\alpha,T}|\le T$ by \eqref{eq:Hder}.
+Thus for $0\le E\le\max V$ the variation from $H_{0,T}(0)$ is $O(T)$.
+For $a(L)\ge0$ use the minimizing energy zero, and for $a(L)<0$ use
+$d\ge0$ and $d(v)=0$ in \eqref{eq:rate}. This proves \eqref{eq:heat}.
+
+The fixed-time result specifies $\lim h\log C_h(T)$. It does not provide
+a relative equivalent at every time or a joint limit for unrestricted
+$h,T\downarrow0$. The relative formula \eqref{eq:cl} concerns the
+negative-drift threshold. The kernel arguments use a stationary
+one-dimensional spatial operator and the one-sided observation in
+\eqref{eq:obs}. A time-dependent drift or a different choice of observed
+boundary would require an analysis of the corresponding observation map.

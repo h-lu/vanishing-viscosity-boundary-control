@@ -1,0 +1,299 @@
+\section{Which drifts give a nonzero critical cost?}\label{sec:design}
+
+The contact criterion in \thmref{thm:time} asks about the length of a
+set of maximizing energies. We show that smooth monotone speeds already
+permit every nonempty compact set in a fixed energy interval. Real analytic
+drifts impose a different restriction. We then examine how the geometry
+of a well and the distribution of speeds enter the uniform time.
+
+\subsection{Prescribing the contact set by Abel inversion}
+We prescribe the inverse of a monotone potential by solving a linear
+integral equation. The construction will also specify $\Delta$ near the
+contact set, hence the rate at which a zero critical limit is approached.
+
+\begin{theorem}\label{thm:prescribe}
+Fix $m=9/10$ and $s_0=47/50$. For every nonempty compact
+$K\subset[s_0,1]$ there are $L>0$ and a smooth potential on $[0,L]$ with
+\begin{equation}\label{eq:design}
+ V(0)=m,\quad V(L)=1,\quad V'>0\text{ on }[0,L),\quad
+ V'(L)=0,\quad V''(L)<0
+\end{equation}
+such that $a=-2\sqrt V$ satisfies $T_*=1$ and $Z=K$ for every smooth real
+$c$. More precisely one may prescribe $\Delta=g$ on $[s_0,1]$ for any
+smooth nonnegative $g$ on $[m,1]$ with $\{g=0\}\cap[s_0,1]=K$ and
+$\max_{0\le j\le2}\|g^{(j)}\|_\infty\le1/20$. A linear spatial dilation
+to any given length preserves $Z$ and scales $T_*$ by the dilation factor.
+\end{theorem}
+\begin{proof}
+To obtain one such $g$, cover $\R\setminus K$ by countably many bounded
+open intervals with closure disjoint from $K$. On each choose a smooth
+bump positive throughout the interval, zero outside its closure.
+Scale the $n$-th bump to have norms of all derivatives up to order $n+2$
+bounded by $2^{-n}/20$, $n\ge1$, and sum. Choose also a smooth nonnegative
+$f$ of integral one, positive on $(m,s_0)$ and zero outside $[m,s_0]$,
+flat at both ends.
+
+Let $q(u)=dx/du$ denote the desired inverse density for $u=V(x)$.
+Introduce the operators
+\begin{equation}\label{eq:abel}
+ \begin{aligned}
+ (\mathcal B q)(E)&=\int_m^1\frac{q(u)}{2\sqrt{u+E}}\dd u,&
+ (\mathcal I q)(E)&=\int_E^1\frac{q(u)}{\sqrt{u-E}}\dd u,\\
+ (\mathcal D k)(u)&=\frac{k(1)}{\pi\sqrt{1-u}}
+   -\frac1\pi\int_u^1\frac{k'(E)}{\sqrt{E-u}}\dd E .
+ \end{aligned}
+\end{equation}
+For $k\in C^1[m,1]$ the identity $\mathcal I\mathcal D k=k$ holds for
+$m\le E<1$, by Fubini and
+$\int_E^s[(s-u)(u-E)]^{-1/2}\dd u=\pi$.
+For $0\le\alpha\le3/4$ solve in $L^1[m,1]$
+\begin{equation}\label{eq:fixed}
+ q=\alpha f+\mathcal D(1-\mathcal B q-g').
+\end{equation}
+Here are explicit bounds ensuring that this signed linear equation gives
+a positive density. With $\delta=1-m=1/10$,
+\[
+ \begin{aligned}
+ \|\mathcal Bq\|_\infty&\le 0.373\|q\|_1,\qquad
+ \|(\mathcal Bq)'\|_\infty\le0.104\|q\|_1,\\
+ \|\mathcal D k\|_1&\le \frac{2\sqrt\delta}{\pi}|k(1)|
+         +\frac{4\delta^{3/2}}{3\pi}\|k'\|_\infty
+ \le0.202|k(1)|+0.014\|k'\|_\infty .
+ \end{aligned}
+\]
+The first two bounds use $u+E\ge1.8$ and the last follows by integrating
+the absolute values. Thus $\|\mathcal D\mathcal B\|_{1\to1}<0.078$,
+and the unique solution is affine in $\alpha$ with
+\[
+ \|q\|_1\le
+ \frac{\alpha+0.202(1.05)+0.014(0.05)}{1-0.078}<1.05 .
+\]
+Consequently $k=1-\mathcal B q-g'$ satisfies
+$k(1)>1/2$ and $\|k'\|_\infty<0.16$.
+For $m\le u<1$,
+$\pi\sqrt{1-u}\,\mathcal D k(u)\ge k(1)-2(1-u)\|k'\|_\infty>0$.
+This gives $q>0$ there.
+
+Choose $\alpha$ by
+\begin{equation}\label{eq:alpha}
+ \int_m^1(\sqrt u+\sqrt{u+1})q(u)\dd u=1-g(1).
+\end{equation}
+At $\alpha=0$ we have $\|q\|_1<0.24$ by the same estimate, so the
+left side is less than $0.6$. At $\alpha=3/4$, $q\ge(3/4) f$ gives
+a value above one. Affine dependence gives a unique $\alpha$ strictly
+between these endpoints.
+
+Define $x(u)=\int_m^u q$, $L=x(1)$ and invert to obtain $V$.
+The function $k$ is smooth since $\mathcal B$ has smooth kernel here.
+In \eqref{eq:abel} substitute $E=u+(1-u)t$ to see that near $u=1$
+\[
+ q(u)=\frac{k(1)}{\pi\sqrt{1-u}}+\sqrt{1-u}\,r(u)
+\]
+for smooth $r$. Thus $x(1-z^2)=L-2k(1)z/\pi+O(z^3)$ is smooth up to
+$z=0$ from the right, with nonzero derivative. The inverse function
+theorem gives \eqref{eq:design}.
+
+For the resulting $V$, $d(E)=\int_E^1\sqrt{u-E}\,q(u)\dd u$. Hence
+\[
+ G'(E)=\mathcal B q(E)+\mathcal I q(E)
+      =1-g'(E)+\alpha\mathcal I f(E),\qquad m\le E<1 .
+\]
+Using \eqref{eq:alpha} at $E=1$ and integrating gives
+\begin{equation}\label{eq:prescribed}
+ E-G(E)=g(E)+2\alpha\int_E^1\sqrt{u-E}\, f(u)\dd u .
+\end{equation}
+This is nonnegative, and its zero set is exactly $K$. Equations
+\eqref{eq:Tstar} and \eqref{eq:prescribed} prove the claim.
+All spatial integrals in $G$ scale linearly under dilation, proving
+the assertion on length.
+\end{proof}
+
+The choice $g=0$ gives $Z=[s_0,1]$. A compact set of positive measure
+and empty interior gives a positive limiting cost by \thmref{thm:minus}
+even though $\Delta$ vanishes on no interval. For example one can remove
+open intervals about a dense countable subset of $[s_0,1]$ with total
+length smaller than $1-s_0$ and take the remaining compact set.
+
+\subsection{Real analytic drift}
+Analytic continuation imposes a restriction even if the potential has
+several wells. Here real analyticity on the closed interval means
+analyticity on an open neighborhood.
+\begin{proposition}\label{prop:analytic}
+If $a<0$ is real analytic, $Z$ is finite and $C_h(T_*)\to0$.
+\end{proposition}
+\begin{proof}
+For $m=v$ this follows directly from $Z=\{v\}$. In $\Omega$ the
+function $d$ is real analytic. Indeed a simple root depends analytically
+on $E$ and substitution of $x=b(E)+(L-b(E))t$ separates the factor
+$\sqrt t$ from a positive analytic amplitude on a compact interval.
+
+Suppose $\Delta=0$ on an open energy interval. From a point in that
+interval continue the rightmost root down in energy along the branch
+$V'>0$. Moving left in space it can be continued until the first zero of
+$V'$ or the left endpoint. The root stays rightmost because along the
+traversed branch $V$ is strictly increasing, and farther right all values
+already exceed the starting energy. Analyticity continues the equality
+to the entire branch below the starting point. If its left limit is $x_0$
+with $V'(x_0)=0$, Fatou's lemma on the traversed interval and
+$V(x)-V(x_0)\le C(x-x_0)^2$ contradict the uniform bound
+\eqref{eq:contact}. If the branch reaches $0$ with $V'(0)>0$,
+its limiting energy is $m$ and closedness gives $m\in Z$, contrary
+to \eqref{eq:exclude}.
+
+Thus no contact can be an accumulation point in $\Omega$. By compactness
+and \lemref{lem:contact} the only possible accumulation is at $v$.
+The endpoint analysis in \secref{ss:relative} leaves only the case
+$\kappa<0$, $V'(L)=0$, $\sigma=\sigma_c$. In \eqref{eq:criticaledge}
+the function $\psi$ is then analytic near zero. Hence
+$\Delta(v-z^2)$ for $z\ge0$ extends analytically through $z=0$. Accumulating
+zeros would again give an interval of contacts. This proves finiteness,
+and \eqref{eq:minus} gives the limit.
+\end{proof}
+
+\subsection{Orders of decay and the selection of energies by a budget}
+For a finite set of contacts, the terms which contribute most to
+$C_h(T_*)$ can differ from those which determine $\mathcal T_h(B)$.
+We give the comparison for finite-order contacts and then an example
+of a smooth flat contact.
+
+Suppose $Z$ is finite. At each $E_i\in Z\cap\Omega$ assume
+$\Delta(E)\sim d_i|E-E_i|^{k_i}$ with $d_i>0$ and $k_i$ a positive
+even integer. When $v\in Z$ and $\sigma=\sigma_c$ with $V'(L)=0$,
+assume $\Delta(v-\delta)\sim d_i\delta^{k_i}$ for $E_i=v$, where
+$d_i>0$, $k_i\ge3/2$. These conditions hold in the analytic case by
+the proof of \propref{prop:analytic} and \eqref{eq:criticaledge}.
+We use the following pairs $(\alpha_i,D_i)$, including the second line
+of \eqref{eq:atom} when present.
+\begin{equation}\label{eq:orders}
+\begin{array}{c|c|c}
+ E_i & \alpha_i & D_i\\ \hline
+ E_i\in\Omega & 1/k_i &
+   2\Gamma(1+1/k_i)d_i^{-1/k_i}\rho(E_i)\\
+ v,\ V'(L)=0,\ \sigma=\sigma_c & 3/(2k_i)&
+   e^{-\sigma_c W(L)}\Gamma(3/(2k_i))/(\pi k_i d_i^{3/(2k_i)})\\
+ v,\ V'(L)=0,\ \sigma<\sigma_c & 3/2&
+   e^{-\sigma W(L)}D_\kappa(\sigma)
+\end{array}
+\end{equation}
+When there is at least one row represented, set
+$\lambda=\min_i\alpha_i/E_i$ and $\mathcal I=\{i:\alpha_i/E_i=\lambda\}$.
+Then
+\begin{align}
+ C_h(T_*)&\sim\left\|\sum_i h^{\alpha_i}D_i U_{E_i}\right\|,
+       \label{eq:finitecost}\\
+ \mathcal T_h(B)&=T_*-h\big(\lambda\log(1/h)+u_0\big)+o(h),\qquad
+ \left\|\sum_{i\in\mathcal I} D_i e^{u_0E_i}U_{E_i}\right\|=B .
+       \label{eq:finbudget}
+\end{align}
+With the cutoff of Definition~\ref{def:beta} fixed, multiply the measure
+in \eqref{eq:beta} at $T=T_*$ by $e^{uE}$ with
+$u=O(1+|\log h|)$. Near each interior contact set
+$E=E_i+(h/d_i)^{1/k_i}z$. In the second row use
+$\delta=(h/d_i)^{1/k_i}z$ and \eqref{eq:criticaledge}.
+In both cases $e^{u(E-E_i)}\to1$ on bounded $z$ intervals and, after
+factoring out the stated powers of $h$, the integrand is bounded by
+$C(1+|z|^{1/2})e^{-c|z|^{k_i}}$ by reducing the neighborhood if needed.
+Integration gives mass asymptotic to $h^{\alpha_i} D_i e^{uE_i}$
+concentrated at $E_i$ in relative terms. The third row is immediate from
+\eqref{eq:atom}. An atom with $V'(L)<0$ is smaller than every power of $h$
+on this range of $u$. Summing before taking the norm yields
+\eqref{eq:finitecost}, by positivity and \eqref{eq:cl}. At
+$u=\lambda\log(1/h)+u_0$ exactly the indices in $\mathcal I$ give
+nonvanishing terms. Equation \eqref{eq:ratio} and \corref{cor:budget}
+give \eqref{eq:finbudget} and uniqueness of $u_0$.
+
+If the only contact is $v$ with $V'(L)=-\gamma<0$, \eqref{eq:budget}
+instead gives
+\[
+ u_h=\frac{\sigma\gamma^{2/3}\zeta_1 h^{-1/3}+
+        \log(1/h)+\log(B/(\gamma e^{-\sigma W(L)}\|U_v\|))}{v}
+\]
+for the zero cutoff. Thus the first time shift is of order $h^{2/3}$.
+For constant $a=-2p<0$ and $c=0$, the third row of \eqref{eq:orders}
+applies. Since $\|U_v\|=1/(8p^{7/2})$, we obtain
+\begin{equation}\label{eq:constminus}
+ C_h(T_*)\sim\frac{h^{3/2}}{16\sqrt\pi\,p^{7/2}
+                          (T_*-L/(2\sqrt2 p))^{3/2}} .
+\end{equation}
+This refines the $O(\sqrt h)$ estimate in \cite[Theorem~7.2]{KL}.
+
+The finite-order assumption matters. In \thmref{thm:prescribe} let
+$K=\{E_0\}$ with $s_0<E_0<1$ and take $g$ to be a small positive multiple
+of $\exp(-1/|E-E_0|^q)$ off $E_0$, with $q>0$ and $g(E_0)=0$.
+Then
+\begin{equation}\label{eq:flat}
+ C_h(T_*)\sim
+  2(\log(1/h))^{-1/q}\rho(E_0)\|U_{E_0}\|.
+\end{equation}
+In fact, writing $r_h=(\log(1/h))^{-1/q}$, $e^{-g/h}$ tends uniformly
+to one for $|E-E_0|\le(1-\epsilon)r_h$ and is smaller than any power
+of $h$ for $|E-E_0|\ge(1+\epsilon)r_h$. In \eqref{eq:beta} the intervening
+region has length at most $4\epsilon r_h$. Letting $\epsilon\downarrow0$
+in \eqref{eq:cl} gives \eqref{eq:flat}.
+
+\subsection{Spatial order and the spectral interaction in a single well}
+For positive drift \eqref{eq:rate} determines $\Lambda(T)$ at all $T>0$
+from the distribution of $V$. For negative drift even
+the complete collection of Dirichlet eigenvalues of $P_h$ for all $h$
+can fail to determine the uniform time. Indeed, take a strictly increasing
+smooth positive $V$ and its reflection $V(L-x)$. For both drifts set
+$a=-2\sqrt V$ with the respective potential and $c=a'/2$. Then $W=0$
+and the two Dirichlet operators are unitarily equivalent by reflection.
+For the reflected potential $v=m$, so $T_*=(P+A(m))/m$. For the increasing
+potential $d(m)>0$, and $(P+A(E))/E$ is strictly decreasing. Its actual
+maximum after subtracting $2d(E)/E$ is attained and strictly smaller.
+The transit times agree.
+
+We can compare the formula more explicitly with the proposed separation
+of spatial localization and spectral interaction in
+\cite[Lemma~1.12 and the end of \S1.3.5]{LL}. Suppose the allowed set is
+an interval for every $E\ge m$. Write $d_0,d_L$ for the actions from
+$0,L$ to that set, integrating $\sqrt{(V-E)_+}$, so $d_L=d(E)$ and
+$d_0+d_L=\int_0^L\sqrt{(V-E)_+}$. For $a<0$,
+\begin{equation}\label{eq:LL}
+ G(E)=P+d_0-d_L+
+ \frac1\pi\int_m^\infty\log\frac{t+E}{|t-E|}\dd\Phi(t).
+\end{equation}
+The spectral term is $A(E)-d_0-d_L$. Indeed by the definition of
+$\nu=\pi^{-1}d\Phi$ and nonnegativity one integrates first in $\xi$.
+For every $v_0\ge0$,
+\[
+ \frac1\pi\int_0^\infty
+ \log\frac{\xi^2+v_0+E}{|\xi^2+v_0-E|}\dd\xi
+ =\sqrt{v_0+E}-\sqrt{(v_0-E)_+}.
+\]
+This follows from
+$\int_0^\infty\log(1+a^2/\xi^2)\dd\xi=\pi a$ and
+$\int_0^\infty\log|1-a^2/\xi^2|\dd\xi=0$ for $a\ge0$. Integration
+by parts gives both identities, using
+$\operatorname{pv}\int_0^\infty(\xi^2-a^2)^{-1}\dd\xi=0$ for $a>0$
+in the second one. Taking $v_0=V(x)$ proves \eqref{eq:LL}.
+
+Under items 1 and 2 of \cite[Assumption~1.2]{LL} their primitive
+is $2F$ up to a constant. For $a<0$ their Lemma~1.12 gives
+$G_{1.5,E}=P+d_0-d_L$ and $G_{1.6,E}=2d_0$.
+For comparison with their Theorem~1.6 assume all four items,
+$c=a'/2$ and $E\in V([0,L])$. The integral in \eqref{eq:LL}, including
+the factor $1/\pi$, is precisely $\mathcal T_{E,0}$ of \cite[(1.8)]{LL}.
+Indeed $\dd\Phi(t)=\Phi'(t)\dd t$ by \eqref{eq:phase} and the change
+of variables $t=V(x)+\xi^2$. Their lower bound at $B=0$ and our exact
+identity use respectively
+\[
+ G_{1.6,E}+\mathcal T_{E,0}=2d_0+\mathcal T_{E,0},\qquad
+ G(E)=G_{1.5,E}+\mathcal T_{E,0}=P+d_0-d_L+\mathcal T_{E,0}.
+\]
+The difference of the spatial terms is $P-d_0-d_L>0$ since $E\ge m>0$.
+
+For $a>0$, \cite[Lemma~1.12]{LL} gives $G_{1.5,E}=0$. The proposal at the end of
+\cite[\S1.3.5]{LL} leaves the kernel unspecified.
+One can ask for a single correction $S_E$ depending only on $V,E$ such
+that $T_{\rm u}=\sup_{E\ge m}(G_{1.5,E}+S_E)/E$ holds for both signs.
+This stronger, sign-independent requirement fails. Indeed validity for positive drift would give
+$S_E/E\le\tau$ for every $E\ge m$. Take
+$V(x)=p_0^2+\delta(x-x_0)^2$ with $p_0>0$, $0<x_0<L$, $x_0\ne L/2$
+and $\delta\downarrow0$. These are single wells with different endpoint
+heights. Since $d_0-d_L\le\int_0^L\sqrt{V-m}$, the putative negative time
+has limsup at most $2L/p_0$. But \eqref{eq:Tstar} evaluated at $m$
+gives liminf at least $(1+\sqrt2)L/p_0$. This rules out a common
+sign-independent correction. Formula \eqref{eq:LL} specifies the kernel
+for the negative direction under the stated normalization.

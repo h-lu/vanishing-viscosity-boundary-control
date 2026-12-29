@@ -1,0 +1,245 @@
+\section{Cancellation in the short-time control}\label{sec:path}
+
+We now handle the contribution of every initial point to the control
+in \eqref{eq:source}. A common contour for \eqref{eq:signed} gives an
+upper bound with the correct spatial weight. On a last interval of positive
+drift the same contour passes through a saddle of the dual sum
+\eqref{eq:dualtest}. We keep the assumptions of \secref{sec:short}.
+
+\subsection{A path inequality independent of the spatial point}
+On the two branches of the path
+\begin{equation}\label{eq:path}
+ z=r\pm iy,\qquad y=\sqrt{r^2+\omega r},\qquad r\ge0,
+\end{equation}
+we claim that for every $0\le x\le L$
+\begin{equation}\label{eq:phaseineq}
+ \re\big(H_T(z)-A_{[x,L]}(-z)\big)\le g(T)+P(x),
+\end{equation}
+strictly for $r>0$. It is enough to check the upper branch. For $t>0$
+put $a_t=t_\omega$, $w(z)=u+iv_1$, and
+\[
+ f_t(r)=\frac{r+u-\omega}{a_t}
+       -\log\left|\frac{a_t+w(z)}{a_t+\omega}\right|.
+\]
+We will show that
+\begin{equation}\label{eq:pointineq}
+ f_t(r)\ge0,\qquad f_t(r)+\log|1-z/t|\ge0
+\end{equation}
+with strict inequalities off zero. The two left sides vanish at zero.
+Since $ww'=zz'=-\omega/2+i(y+ry')$, where the derivatives are along
+the path, we have
+\[
+ f_t'(r)=\frac1{a_t}\left(1+\re\frac{zz'}{a_t+w}\right)
+ \ge\frac1{a_t}-\frac{\omega}{2a_t(a_t+u)}>0 .
+\]
+Here $v_1\ge0$. The derivative of the added logarithm is
+$(2r+\omega/2-t)/D_r$, where $D_r=t^2-2tr+2r^2+\omega r$.
+It remains to treat $t>2r+\omega/2$. Then $D_r\le t^2$, $r<t/2$
+and $u\ge\omega-r$ since $u^2-v_1^2=\omega^2-\omega r$. The three
+comparisons needed are
+\[
+\begin{aligned}
+ \frac1{a_t}-\frac{\omega}{2a_t(a_t+\omega)}-\frac{t-\omega/2}{t^2}
+    &=\frac{(a_t-t)^2}{2a_t t^2}>0,\\
+ \frac{t-\omega/2}{t^2}-\frac{t-2r-\omega/2}{D_r}
+    &=\frac{\omega tr+(t-\omega/2)(2r^2+\omega r)}{t^2D_r}
+       \ge \frac{\omega r}{t^3},\\
+ \frac{\omega}{2a_t(a_t+u)}-\frac{\omega}{2a_t(a_t+\omega)}
+    &\le\frac{\omega r}{2a_t(a_t+\omega-r)(a_t+\omega)}
+       \le\frac{\omega r}{t^3}.
+\end{aligned}
+\]
+Thus the derivative in the second inequality of \eqref{eq:pointineq}
+is positive as well. By \eqref{eq:balance} and \eqref{eq:slit},
+$\int f_t(r)\dd\nu(t)=\theta r+\re\LL_T(z)-\LL_T(0)$. Integrate
+the first inequality in \eqref{eq:pointineq} against $\nu_{[0,x]}$
+and the second against $\nu_{[x,L]}$. Adding and using \eqref{eq:phase}
+and $-\LL_T(0)=P+g(T)$ proves \eqref{eq:phaseineq}.
+
+\subsection{A uniform bound including stagnation points}
+We prove
+\begin{equation}\label{eq:globalshort}
+ \limsup_{h\downarrow0}\sup_{0\le x\le L}
+ \left(h\log\|\mathcal C_h(x)\|-P(x)+F(x)\right)\le g(T)
+\end{equation}
+with $\log0=-\infty$. Translate the path \eqref{eq:path} by $h^2$ to
+the right and traverse it from the upper to the lower half-plane. Call
+this path $\Gamma_h$. Closing it through the positive real axis gives
+positive orientation. By \eqref{eq:Efloor} its real crossing
+lies to the left of $E_1$, and $iu$ and all zeros of $\mathcal M_h$
+lie outside the enclosed region. The series in \eqref{eq:signed} is
+\begin{equation}\label{eq:pathres}
+ \mathcal S_h(x,u)=
+ \frac{e^{-F(x)/h}}{2\pi i}
+ \int_{\Gamma_h}\frac{e^{-\theta z/h}}{(iu-z)\mathcal M_h(z)}
+                  \frac{Y(x,z)}{D(z)}\dd z .
+\end{equation}
+Indeed one can close to the right on the circles of \eqref{eq:circle},
+where the closing arcs have $\re z\ge c|z|$. Use \eqref{eq:Minv} at
+duration $S$, $|\sinh z|\ge\sinh(\re z)$ for $\re z\ge0$, and
+\eqref{eq:Lend}. The decay in $\re z$ dominates the growth
+$e^{C_h\sqrt{|z|}\log(2+|z|)}$ at fixed $h$.
+
+Fix $0<\eta<\min(\omega/8,1/4)$. On the part $|z|\ge\eta$ of
+$\Gamma_h$ the root $\sqrt{Q-z}$ has real part at least
+$c_\eta\sqrt{1+|z|}$ for small $h$. Thus \eqref{eq:wkb} gives
+\[
+ \left|\frac{Y(x,z)}{D(z)}\right|
+ \le C_\eta\exp\left(-\frac{\re A_{[x,L]}(-z)}h\right).
+\]
+On compact parts of this path the inverse multiplier bound
+\eqref{eq:Minv} applies with $S\to T$, uniformly away from the cuts,
+and $|\sinh z/z|$ stays bounded below. Also $|iu-z|\ge h^2$.
+Hence \eqref{eq:phaseineq} bounds the real phase in \eqref{eq:pathres}
+by $g(T)+P(x)-F(x)+o_\eta(1)$, uniformly in $x,u$, on compact parts with
+$|z|\ge\eta$. The path shift by $h^2$ only contributes to the error
+by uniform continuity. By \eqref{eq:Lend} the tails have linear
+exponential decay in $|z|/h$, up to a fixed polynomial and the factor
+$e^{-F(x)/h}$. All compact parts have bounded length since
+$dy/dr=O(1+r^{-1/2})$.
+
+It remains to estimate the part inside $|z|\le\eta$ without a lower
+bound on $V$. We use
+\begin{equation}\label{eq:smallD}
+ \begin{aligned}
+ h\log|Y(x,z)|&\le P(x)+C\sqrt\eta+o_\eta(1),\\
+ h\log|D(z)|&\ge P-C\eta-o(1).
+ \end{aligned}
+\end{equation}
+For the first inequality take the vector
+$(lY,hY_x)$ with $l=\sqrt{V+\eta}$. In the system used for
+\eqref{eq:Dzero} the Hermitian bound is now
+$|hl'/l|+|l+\overline{(Q-z)}/l|/2\le p+C\sqrt\eta+C_\eta h$.
+For the second use the product for $D(z)/D(0)$. For $E_j\le\omega/2$,
+\[
+ |E_j-z|^2=(E_j-h^2-r)^2+r^2+\omega r\ge(E_j-h^2)^2 .
+\]
+By \eqref{eq:Efloor}, $\sum_j h^2/E_j=O(\sqrt h)$.
+For $E_j>\omega/2$, $\log|1-z/E_j|\ge-C\eta/E_j$, and
+$\sum_{E_j>\omega/2}E_j^{-1}=O(1/h)$ by \eqref{eq:count}. Now use
+\eqref{eq:Dzero}. This proves \eqref{eq:smallD}.
+In this disk $\sinh z/z$ is bounded away from zero and \eqref{eq:Minv}
+applies. Since $\LL_S(z)=\LL_T(0)+O(\eta)+o_\eta(1)$, the exponent in
+\eqref{eq:pathres}, multiplied by $h$, is at most
+$g(T)+P(x)-F(x)+C\sqrt\eta+o_\eta(1)$.
+Here $o_\eta(1)$ denotes a quantity tending to zero with $h$ at fixed
+$\eta$. By \eqref{eq:signed}, \eqref{eq:common} and Plancherel, we may
+first take $h\downarrow0$ and then $\eta\downarrow0$ to obtain
+\eqref{eq:globalshort}.
+
+When $a(L)\ge0$, monotonicity of $P(x)-F(x)$ gives the first upper
+bound in \eqref{eq:rate} for $T<\tau$. If $a(L)<0$ and $a$ has a zero,
+on $[0,x_*]$ we have $P(x)-F(x)\le P(x_*)-F(x_*)$. By \eqref{eq:lastzero}
+this suffices for the second upper bound there. On $[x_*,L]$ we use
+\eqref{eq:negshort}, for the same control. This completes the upper
+bounds for all drifts.
+
+\subsection{A saddle on the last interval of positive drift}
+Assume $a(L)>0$. Let $x_*$ be the last zero of $a$, or $0$ if $a>0$
+everywhere. The integral of $p^{-1}$ over $(x_*,L)$ is infinite in the
+first case and $\tau$ in the second. There is a unique
+$x_c\in(x_*,L)$ satisfying
+\begin{equation}\label{eq:xc}
+ \int_{x_c}^L p^{-1}\dd x=T .
+\end{equation}
+For $x$ close to $x_c$ set
+\[
+ S_x(z)=H_T(z)-F(x)-A_{[x,L]}(-z).
+\]
+This is analytic near zero, with
+\[
+ S_x(0)=g(T)+P-F(L),\qquad
+ S_x'(0)=-\theta+\tfrac12\int_x^L p^{-1},\qquad S_{x_c}'(0)=0 .
+\]
+The second derivative at the saddle is strictly positive. Indeed, writing
+$\nu_0=\nu_{[0,x_c]}$ and $\nu_1=\nu_{[x_c,L]}$, by
+\eqref{eq:balance} and \eqref{eq:xc},
+\[
+ \int(1/t-1/t_\omega)\dd\nu_1=\int t_\omega^{-1}\dd\nu_0 .
+\]
+By \eqref{eq:Hder} and $1/(t_\omega(t_\omega+\omega))
+=(1-\omega/t_\omega)/t^2$,
+\begin{equation}\label{eq:saddle}
+ S_{x_c}''(0)=\int\frac{\omega}{t_\omega t^2}\dd\nu_1
+   -\int\frac{\dd\nu_0}{t_\omega(t_\omega+\omega)}>0 .
+\end{equation}
+Indeed $\omega/(t_\omega t^2)$ divided by $1/t-1/t_\omega$ is
+$(t+t_\omega)/(\omega t)\ge2/\omega$, while $1/(t_\omega+\omega)$
+is at most $1/(2\omega)$. Both comparison measures have positive mass.
+
+On the unshifted path \eqref{eq:path}, oriented downwards, the residue
+theorem as in \eqref{eq:pathres} gives
+\begin{equation}\label{eq:dualcont}
+ N_h(x)=\frac1{2\pi i}\int k_0(z)e^{(H_T(z)-F(x))/h}
+                    \frac{Y(x,z)}{D(z)}\dd z .
+\end{equation}
+Now $z=0$ is regular by \eqref{eq:Efloor}, and the extra pole at $iu$
+in \eqref{eq:pathres} is absent. For $x=x_c+ht$, $0\le t\le1$, the bound
+in \eqref{eq:phaseineq} is strict away from zero. It gives a fixed
+positive loss in the real phase on any compact part separated from zero,
+uniformly in those $x$, while \eqref{eq:Lend} gives linear decay on the
+tails. Near zero replace the portion with $|\im z|\le\eta$ by the
+vertical segment from $i\eta$ to $-i\eta$ and two horizontal connectors.
+This deformation crosses no pole, since the region between the two paths
+meets the real axis only at zero. On the connectors $\re z=O(\eta^2)$
+by \eqref{eq:path}. By \eqref{eq:saddle} and Taylor expansion,
+$\re S_x(z)\le S_x(0)-c\eta^2$ for small fixed $\eta$ and then small $h$.
+The determinant ratio on these connectors is estimated by
+\eqref{eq:wkb} as they stay off the real axis.
+
+On the vertical segment the potential may vanish to the left of $x_c$.
+Choose $l\in(x_*,x_c)$ and set $q=\sqrt{Q-z}$ on $[l,L]$. For $z$
+purely imaginary the equation on $[0,l]$ gives
+\[
+ h^2\re\big(Y_x(l,z)\overline{Y(l,z)}\big)
+       =\int_0^l(h^2|Y_x|^2+Q|Y|^2)\dd x>0 .
+\]
+Consequently $Y(l,z)\ne0$ and $m_l=hY_x(l,z)/Y(l,z)$ has positive
+real part. On $[l,L]$ the roots have uniformly positive real part and
+bounded modulus. In the two-term expansion of \lemref{lem:wkb}, the
+coefficient of $q(x)^{-1/2}e^{\int_l^x q/h}$ has leading term
+\[
+ \tfrac12\big(q(l)^{1/2}Y(l,z)+q(l)^{-1/2}hY_x(l,z)\big).
+\]
+Its modulus is bounded below by $c(|Y(l,z)|+|hY_x(l,z)|)$, since
+$|q(l)+m_l|\ge c(1+|m_l|)$ by the real parts and the triangle inequality.
+The error from \lemref{lem:wkb} is therefore relative $O(h)$ at $x$
+and $L$, while the decaying solution is exponentially negligible there.
+We obtain uniformly on the segment
+\begin{equation}\label{eq:suffix}
+ \frac{Y(x,z)}{D(z)}=(1+O(h))\sqrt{\frac{q(L)}{q(x)}}
+        \exp\left(-\frac1h\int_x^L q\right).
+\end{equation}
+
+In \eqref{eq:dualcont} use
+$q=\sqrt{V-z}+hW/(2\sqrt{V-z})+O(h^2)$ on $[x,L]$. Since
+$S_x'(0)=O(h)$ and $\re S_x(iy)\le S_x(0)-c y^2$ on the short segment,
+putting $z=i\sqrt h\,y$ gives a Gaussian limit by dominated convergence.
+In absolute value, uniformly for $x_c\le x\le x_c+h$, this yields
+\begin{equation}\label{eq:spatiallow}
+ \begin{split}
+ |N_h(x)|={}&(1+o(1))\sqrt{\frac{h}{2\pi S_{x_c}''(0)}}\,k_0(0)
+    \sqrt{\frac{p(L)}{p(x_c)}}\\
+ &\quad{}\times\exp\left(-\frac12\int_{x_c}^L\frac{W}{p}\right)
+       \exp\left(\frac{g(T)+P-F(L)}h\right).
+ \end{split}
+\end{equation}
+The prefactor after removal of $\sqrt h$ is strictly positive. Integrating
+the square on this interval and using \eqref{eq:dualbound} proves the
+remaining lower bound.
+
+\begin{proof}[Completion of Theorems~\ref{thm:rate} and \ref{thm:time}]
+For $T<\tau$ combine \eqref{eq:globalshort}, \eqref{eq:negshort},
+\eqref{eq:neglo} and \eqref{eq:spatiallow}, undoing the fixed shift by
+\eqref{eq:shift}. For $T>\tau$ use \propref{prop:late} and
+\eqref{eq:reverse}. The continuity and monotonicity argument in
+\secref{sec:rates} gives \thmref{thm:rate} including local uniformity.
+
+When $m=0$, \eqref{eq:g} and \eqref{eq:lastzero} give the positive
+rate at every finite duration. For $a>0$ use \eqref{eq:g} and the strict
+convexity in \eqref{eq:Leg} on either side of $\tau$, respectively.
+For $a<0$ the signs follow from \eqref{eq:reverse} and monotonicity
+at times at most $\tau<T_*$. Theorems~\ref{thm:plus} and \ref{thm:minus}
+settle equality. Together with the inviscid characteristic argument
+and \propref{prop:gram} this proves \thmref{thm:time}.
+\end{proof}

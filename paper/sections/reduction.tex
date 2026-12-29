@@ -1,0 +1,223 @@
+\section{An exact formula for the cost at finite time}\label{sec:red}
+
+The ratio of the terminal adjoint norm to the observed flux involves a
+restriction to $(0,T)$. We express the part of the flux lost under restriction
+and the terminal adjoint state in the same coordinates. This gives an identity
+for the full quadratic form of the least control norm.
+
+\subsection{The adjoint flux and transposition}\label{ss:dual}
+We first specify the terminal condition for the $L^2$ boundary data in
+\eqref{eq:pde}. In forward elapsed time the adjoint is
+$z_t=h z_{xx}+(az)_x-cz$ with zero Dirichlet values. Setting $z=e^{-F/h}u$
+gives
+\begin{equation}\label{eq:sch}
+ h u_t=-P_hu,\qquad P_h=-h^2\partial_x^2+V+hW,\qquad
+ W=c-a'/2,\qquad q(t)=h z_x(t,0)=h u_x(t,0).
+\end{equation}
+Write $Q=V+hW$. The Dirichlet realization of $P_h$ has compact resolvent.
+Let $E_j$ be its eigenvalues in increasing order, $j\ge1$, and $\phi_j$
+corresponding real orthonormal eigenfunctions. Uniqueness for the initial
+value problem gives simple eigenvalues and nonzero derivatives at each end.
+Put $\lambda_j=E_j/h$. The min--max principle gives
+$|E_j-h^2(j\pi/L)^2|\le\|Q\|_\infty$. Multiplication by $2x\phi_j'$ and
+integration by parts give
+\begin{equation}\label{eq:rellich}
+ L w_j=2h^2\int_0^L|\phi_j'|^2\dd x-\int_0^L x Q'|\phi_j|^2\dd x,
+ \qquad w_j=h^2|\phi_j'(L)|^2.
+\end{equation}
+Thus $w_j+h^2|\phi_j'(0)|^2\le C(1+|E_j|)$ for $0<h\le1$, by reflection
+at $L/2$ for the left derivative.
+
+Integration by parts for smooth data leads to the null condition
+\begin{equation}\label{eq:null}
+ \ip{y_0}{z(T)}+\int_0^T f(T-t)q(t)\dd t=0
+\end{equation}
+for all finite linear combinations of the $\phi_j$ as $u(0)$. We use real
+pairings for this identity. For fixed $h,T>0$, the flux of
+$u(0)=\sum u_j\phi_j$ satisfies
+$\|q\|_{L^2(0,T)}\le C_{h,T}\sum|u_j|\le C'_{h,T}\|u(0)\|_{H^1_0}$.
+Indeed, the time norm of $e^{-\lambda_j t}$ is $O_h(j^{-1})$ for large $j$,
+and the form norm after adding a constant is equivalent to the $H^1_0$ norm.
+Finite sums are dense in this space and multiplication by $e^{-F/h}$ is an
+isomorphism on it. The left side of \eqref{eq:null} therefore defines the
+terminal state in $H^{-1}$ by transposition. Its vanishing is equivalent to
+\eqref{eq:null}. No strong terminal trace for arbitrary inputs is required.
+
+Every flux in \eqref{eq:null} is a finite sum $q=\sum a_j e^{-\lambda_j t}$
+and determines its coefficients uniquely. Conversely, every such sum occurs.
+If the functional $q\mapsto-\ip{y_0}{z(T)}$ is bounded in $L^2(0,T)$,
+its Riesz representative in the closed span of the restricted fluxes,
+reversed in time, is the unique least norm control. For an unbounded
+functional no control exists. Thus
+\begin{equation}\label{eq:obs}
+ C_h(T)=\sup_{q\ne0}\frac{\|z(T)\|_{L^2(0,L)}}{\|q\|_{L^2(0,T)}}.
+\end{equation}
+
+\subsection{Reflection of the exponential family}
+Assume first $E_1>0$. The entire functions used to reflect the flux can
+be computed from a single initial value problem, even when eigenvalues are
+very close. Let
+\begin{equation}\label{eq:Y}
+ (P_h-z)Y(\cdot,z)=0,\quad Y(0,z)=0,\quad hY_x(0,z)=1,\qquad
+ D(z)=Y(L,z).
+\end{equation}
+Here and below a complex spectral parameter $z$ replaces the adjoint variable
+when it appears as an argument of $Y$ or $D$. At a zero $E_j$ of $D$,
+Green's formula applied to $Y,\partial_z Y$ gives
+\begin{equation}\label{eq:res}
+ h^2 Y_x(L,E_j)D'(E_j)=\int_0^L Y(x,E_j)^2\dd x,\qquad
+ \frac{Y(x,E_j)}{D'(E_j)}=h^2\phi_j'(L)\phi_j(x).
+\end{equation}
+In particular $1/D'(E_j)=h^3\phi_j'(0)\phi_j'(L)$. Applying Gronwall's
+inequality to $(Y,hY_x/\sqrt{1+|z|})$ bounds the solution by
+$C_h\exp(C_h\sqrt{|z|})$. We next verify the product for $D$ and
+the estimate needed to move contours.
+
+The product $D_0(z)=\prod_j(1-z/E_j)$ converges locally uniformly by the
+eigenvalue estimate after \eqref{eq:sch}. Take $R$ midway between
+consecutive high eigenvalues. On $|z|=R$ the $O_h(\sqrt R)$ factors with
+$E_j\le2R$ have modulus at least $c_h/(1+R)$ since the gaps tend to
+infinity at fixed $h$. For the others the logarithmic loss is at most
+$2R\sum_{E_j>2R}E_j^{-1}=O_h(\sqrt R)$. Thus
+\begin{equation}\label{eq:circle}
+ |D_0(z)|^{-1}\le C_h\exp(C_h\sqrt R\log(2+R))\qquad (|z|=R).
+\end{equation}
+The entire function $D/(D(0)D_0)$ has no zeros, so it equals $e^g$ with
+$g$ entire and $g(0)=0$. On these circles $\re g$ has mean zero and
+upper bound $O_h(\sqrt R\log R)$. Its mean absolute value is at most twice
+that bound. For every $n\ge1$,
+\[
+ \frac{g^{(n)}(0)}{n!}
+  =\frac{1}{\pi R^n}\int_0^{2\pi}\re g(Re^{it})e^{-int}\dd t
+  \longrightarrow0.
+\]
+Hence $D=D(0)D_0$. In particular
+\begin{equation}\label{eq:blaschke}
+ B(s)=\frac{D(hs)}{D(-hs)}=\prod_j\frac{\lambda_j-s}{\lambda_j+s},
+ \quad d_j=\mathop{\rm Res}_{s=-\lambda_j} B(s)
+ =-\frac1{B'(\lambda_j)}=-\frac{D(-E_j)}{hD'(E_j)}.
+\end{equation}
+
+We use the reflection underlying \cite[\S6.2]{KL}, with the product for
+\eqref{eq:sch}. In $L^2(\R)$ identify functions on $\Rp$ with their zero
+extensions. Set $\HH=L^2(\Rp)$ and
+$\E=\overline{\operatorname{span}}\{e^{-\lambda_j t}:j\ge1\}\subset\HH$.
+Define $J$ by $\widehat{Jq}(\xi)=B(i\xi)\widehat q(-\xi)$. This is a unitary
+involution since $B(i\xi)B(-i\xi)=|B(i\xi)|^2=1$. It maps $\E$ onto itself.
+Indeed, for a finite flux and a product truncated after all its indices,
+the Laplace transform of the reflected function is
+$B_N(s)\sum_j a_j/(\lambda_j-s)$. Its partial fractions have poles only
+at $-\lambda_1,\dots,-\lambda_N$ and no polynomial part. We pass to the
+limit by Plancherel and dominated convergence on $i\R$. Evaluation at
+$\lambda_j$ is continuous on Laplace transforms of $\HH$, so for $g=Jq$
+\begin{equation}\label{eq:reflect}
+ \int_0^\infty e^{-\lambda_j u}g(u)\dd u=-B'(\lambda_j)a_j.
+\end{equation}
+
+For $T>0$ let $K_T:\HH\to\HH$ and $R_T:\HH\to L^2(0,L)$ have kernels
+$k(T+v+u)$ and $r(T+u,x)$, with input variable $u$, where
+\begin{equation}\label{eq:kr}
+\begin{split}
+ k(t)&=\sum_j d_j e^{-\lambda_j t},\\
+ r(t,x)&=e^{-F(x)/h}\sum_j d_jY(x,E_j)e^{-\lambda_j t}\\
+       &=-e^{-F(x)/h}\sum_j D(-E_j)h\phi'_j(L)\phi_j(x)e^{-\lambda_j t}.
+\end{split}
+\end{equation}
+Both operators vanish on $\E^\perp$. They are Hilbert--Schmidt and
+continuous in that norm for $T>0$. The series are analytic for $\re t>0$,
+since \eqref{eq:rellich}, \eqref{eq:res}, the bound for $D$ and the
+one-dimensional Sobolev inequality bound the coefficients by $C_h e^{C_hj}$.
+By \eqref{eq:reflect},
+\begin{equation}\label{eq:images}
+ K_Tg=q(T+\cdot),\qquad R_Tg=z(T),\qquad g=Jq.
+\end{equation}
+The factor $Y$ in \eqref{eq:kr} occurs because the initial derivative in
+\eqref{eq:Y} gives unit flux. In particular $K_T$ is self-adjoint and
+contractive. Its norm is strictly below one. Otherwise compactness gives
+a unit vector $g\in\E$ for which $Jg$ vanishes on $(0,T)$. By density the
+first identity in \eqref{eq:images} holds for every $g\in\E$ and every
+positive time. The series for $K_\delta g$, $\delta>0$, thus give an analytic
+representative of $Jg$ on $(0,\infty)$, a contradiction.
+
+\subsection{The least control norm as a quadratic form}
+We can now keep the loss under restriction exactly. This is important when
+the norm of $K_T$ has a nonzero limit.
+\begin{proposition}\label{prop:gram}
+For every $h,T>0$ the linear map $M_{h,T}$ from $y_0$ to the least norm
+null control exists and is bounded. Write $\G_{h,T}=M_{h,T}^*M_{h,T}$.
+If $E_1>0$, then
+\begin{equation}\label{eq:gram}
+ \G_{h,T}=R_T(I-K_T^2)^{-1}R_T^*,\qquad
+ C_h(T)=\|R_T(I-K_T^2)^{-1/2}\|.
+\end{equation}
+The cost is continuous and nonincreasing in $T$. The same cost is obtained
+by taking the infimum over $C_c^\infty(0,T)$ null controls.
+\end{proposition}
+\begin{proof}
+If $E_1>0$, the squared norm of the functional for $y_0$ in
+\eqref{eq:null} equals
+\[
+ \sup_{0\ne g\in\E}\frac{|\ip{R_T^*y_0}{g}|^2}{\|g\|^2-\|K_Tg\|^2}.
+\]
+Indeed the images of finite sums under $J$ are dense in $\E$, and the
+denominator is equivalent to $\|g\|^2$. This proves boundedness, linearity
+by the minimum norm representation, and \eqref{eq:gram} by polarization.
+
+For later use the control itself, extended by zero to $\R$, is
+\begin{equation}\label{eq:optimal}
+ (M_{h,T}y_0)(t)=-\mathbf1_{(0,T)}(t)
+ \left[J(I-K_T^2)^{-1}R_T^*y_0\right](T-t).
+\end{equation}
+Indeed $z_0=(I-K_T^2)^{-1}R_T^*y_0\in\E$. By \eqref{eq:images},
+$\ip{Jz_0}{Jg}_{L^2(0,T)}=\ip{(I-K_T^2)z_0}{g}$ for $g\in\E$.
+This verifies \eqref{eq:null}, and $Jz_0$ is in the closed flux span
+after restriction.
+
+In general, choose $\kappa\ge0$ so $c+\kappa$ gives positive spectrum.
+This multiplies the adjoint and flux by $e^{-\kappa t}$. Using the shifted
+$J,K_T,R_T$ in the last quotient, replace $R_T$ by $e^{\kappa T}R_T$
+and the denominator by $\int_0^T e^{2\kappa t}|Jg(t)|^2\dd t$.
+The latter remains coercive locally in $T$ and is continuous in operator
+norm on $\E$. On any interval $[T_0,T_1]\subset(0,\infty)$ the restricted
+map $g\mapsto Jg|_{(T_0,T_1)}$ is compact by \eqref{eq:images}, and
+multiplication by the time cutoffs is strongly continuous. This proves the
+general assertion on boundedness and continuity. Zero extension past the
+null time gives monotonicity. We will also use
+\begin{equation}\label{eq:shift}
+ e^{-\kappa T} C_h(T;c)\le C_h(T;c+\kappa)\le C_h(T;c),
+\end{equation}
+which follows by multiplying the state and input by $e^{-\kappa t}$.
+
+For the assertion on smooth inputs let $S(t)$ be the free Dirichlet
+semigroup on states. It is analytic by conjugation and satisfies
+$\|S(t)\|\le e^{Ct}$ by the energy inequality. For $0<\delta<T$ take
+$\eta\in C_c^\infty(0,\delta)$ nonnegative of integral one. With controls
+extended by zero, use
+\[
+ f(t)=\int_0^\delta\eta(s)[M_{h,T-\delta}S(s)y_0](t-s)\dd s.
+\]
+Each delay gives a null control at $T$, so \eqref{eq:null} holds for the
+average. Differentiation in $t$ transfers by integration by parts to the
+smooth compactly supported $L^2$-valued map
+$s\mapsto\eta(s)M_{h,T-\delta}S(s)y_0$. Such derivatives of every order belong to $L^2$ by integration in $s$,
+and the support stays a positive distance from both ends. Hence
+$f\in C_c^\infty(0,T)$. Its norm is at most
+$e^{C\delta} C_h(T-\delta)\|y_0\|$. Letting $\delta\downarrow0$ proves
+the assertion.
+\end{proof}
+
+Later we move the contours of both kernels. For a path $\Gamma$ running
+upwards through $(-E_1,0)$, off the real line elsewhere, with straight ends
+in $\re\zeta\le-c_0|\zeta|$, $c_0>0$, we have
+\begin{equation}\label{eq:cont}
+ \binom{k(t)}{r(t,x)}=
+ \frac1{2\pi i h}\int_\Gamma e^{t\zeta/h}\frac{D(\zeta)}{D(-\zeta)}
+ \binom{1}{e^{-F(x)/h}Y(x,-\zeta)}\dd\zeta,\quad t>0.
+\end{equation}
+Here the negative poles lie to the left of the oriented path. Close to
+the left on the circles of \eqref{eq:circle}. The decay of $e^{t\zeta/h}$
+there dominates the bounds for $Y$, $D$ and $1/D$. The proof of
+\eqref{eq:circle} also gives the estimate at all large radii on rays
+separated from the real axis, hence absolute convergence on the straight
+ends. Taking residues gives \eqref{eq:kr}. This argument uses large
+gaps only at infinity for each fixed $h$.

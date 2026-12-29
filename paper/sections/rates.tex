@@ -1,0 +1,167 @@
+\section{The cost on the exponential scale}\label{sec:rates}
+
+When finite, the uniform time in \thmref{thm:time} is the unique zero
+of the logarithmic rate of the cost.
+To state it for every positive duration, we use one integral transform of
+the distribution of $V$ and one spatial quantity, $d(E)$ from
+\eqref{eq:action}. We first describe how these enter the formula.
+
+\subsection{A time parameter determined by the spectrum}
+Let $\nu$ be the image of $dx\dd\xi/\pi$ on $[0,L]\times[0,\infty)$ under
+$(x,\xi)\mapsto V(x)+\xi^2$. Thus
+\begin{equation}\label{eq:phase}
+ \nu([0,t])=\frac{\Phi(t)}{\pi},\qquad
+ \Phi(t)=\int_0^L\sqrt{(t-V(x))_+}\dd x,\qquad
+ A(z)=P+\int\log(1+z/t)\dd\nu(t).
+\end{equation}
+Here $A(z)=\int_0^L\sqrt{V+z}\dd x$ off $(-\infty,-m]$ and the continuous
+value is used at $-m$. Indeed, for $z>0$ the derivative of the integral in
+\eqref{eq:phase} is
+$\pi^{-1}\int_0^L\int_0^\infty(V+z+\xi^2)^{-1}\dd\xi\dd x=A'(z)$.
+The bound $\nu([0,t])\le L\sqrt t/\pi$ gives continuity at zero, including
+when $m=0$. Analytic continuation and monotone convergence at $-m$ give
+\eqref{eq:phase}. In particular $\int t^{-1}\dd\nu=\tau/2$, possibly infinite.
+For a subinterval $I$ the subscript $I$ restricts the spatial integral in
+$\nu,A$ or $P$ to $I$.
+
+The measure $\nu$ also describes the eigenvalue count. Uniformly for
+$0<h\le1$ and $E\ge0$ we have
+\begin{equation}\label{eq:count}
+ h\#\{j:E_j\le E\}\le C(1+\sqrt E),\qquad
+ h\#\{j:E_j\le E\}\ \longrightarrow\ \Phi(E)/\pi .
+\end{equation}
+The bound follows from min--max. For the limit, partition $[0,L]$ into
+fixed intervals and use Dirichlet and Neumann bracketing with the maximum
+and minimum of $Q$ on each interval. For a constant potential the count
+differs by at most one from the interval length times
+$\sqrt{(E-Q)_+}/(\pi h)$. For a partition with $n$ pieces the resulting
+error in $h$ times the count is at most
+$nh+(L/\pi)\sqrt{h\|W\|_\infty+\max_I\operatorname{osc}_I V}$, since
+$|\sqrt{u_+}-\sqrt{v_+}|\le\sqrt{|u-v|}$. Let $h\to0$ and then refine
+the partition.
+In particular $E_1\to m$, since $\Phi(m+\epsilon)>0$ for all $\epsilon>0$.
+
+For $T>0$ put $\theta=T/2$. For $T<\tau$ choose $\omega>0$ by
+\begin{equation}\label{eq:balance}
+ \int\frac{\dd\nu(t)}{t_\omega}=\theta,\qquad
+ t_\omega=\sqrt{t^2+\omega^2}.
+\end{equation}
+The integral decreases continuously from $\tau/2$ to zero. For $T\ge\tau$
+put $\omega=0$. Define, for $E\ge0$,
+\begin{equation}\label{eq:H}
+ H_T(E)=P+\int\log\frac{t_\omega+\sqrt{\omega^2+E^2}}{t}\dd\nu(t)
+          -\theta(E+\sqrt{\omega^2+E^2}).
+\end{equation}
+For $T\ge\tau$ this is $A(E)-TE$. For $T<\tau$ the difference
+\begin{equation}\label{eq:g}
+ g(T)=H_T(0)-P
+     =\int\left(\arsinh(\omega/t)-\omega/t_\omega\right)\dd\nu(t)
+\end{equation}
+is strictly positive, as follows by differentiation of the integrand with
+respect to $\omega$. The value of $g(T)$ for $T\ge\tau$ is zero.
+
+\subsection{Two variational formulas}
+The sign at the uncontrolled end selects which extremum occurs. In
+particular, when $a$ vanishes, the position of its last zero may be relevant
+even if it has infinitely many zeros.
+\begin{theorem}\label{thm:rate}
+For the coefficients of \eqref{eq:pde}, locally uniformly in $0<T<\infty$,
+\begin{equation}\label{eq:rate}
+ \lim_{h\downarrow0} h\log C_h(T)=\Lambda(T)=
+ \begin{cases}
+ P-F(L)+\displaystyle\min_{0\le E\le m}\{H_T(E)-A(-E)\},
+       & a(L)\ge0,\\[2mm]
+ -F(L)+\displaystyle\max_{m\le E\le v}\{H_T(E)-2d(E)\},
+       & a(L)\le0 .
+ \end{cases}
+\end{equation}
+The two expressions agree for $a(L)=0$. When $T\le\tau$ the minimum
+in the first line equals $g(T)$.
+\end{theorem}
+
+We record the properties that reduce the proof to strict inequalities in
+time. By dominated convergence $H_T(E)$ is jointly continuous for $T>0$,
+$E\ge0$, also across $\tau$ when $\tau$ is finite. For $T<\tau$ and
+$w=\sqrt{\omega^2+E^2}$, differentiation using \eqref{eq:balance} gives
+\begin{equation}\label{eq:Hder}
+ -H_T'(E)=\theta+E\int\frac{\dd\nu(t)}{t_\omega(t_\omega+w)},\quad
+ -H_T''(E)=\int\frac{t_\omega+\omega^2/w}{t_\omega(t_\omega+w)^2}\dd\nu(t).
+\end{equation}
+Thus $H_T$ is strictly decreasing. This also holds for $T\ge\tau$ since
+$A'(E)\le\tau/2$. For $m>0$ and $T<\tau$ the derivative of
+$H_T(E)-A(-E)$ at zero is $(\tau-T)/2>0$. Its second derivative is positive
+on $[0,m)$, by \eqref{eq:Hder} and
+\[
+ -H_T''(E)\le\int\frac{\dd\nu(t)}{t_\omega(t_\omega+\omega)}
+ <\int\frac{\dd\nu(t)}{(t-E)^2}=-A''(-E).
+\]
+For $m>0$ put
+\begin{equation}\label{eq:Leg}
+ D_+(d)=A(d)-A(-d),\qquad 0\le d\le m.
+\end{equation}
+Then $D_+'(0)=\tau$ and $D_+''(d)>0$ on $(0,m)$. This proves the assertion
+about the minimum also at $T=\tau$ and yields strict negativity for
+$a>0$, $T>\tau$. When $m=0$, only $E=0$ occurs in the minimum.
+
+The function $b(E)$ in \eqref{eq:action} is nondecreasing and right
+continuous by compactness. Hence $d(E)$ is nonincreasing, right continuous
+and lower semicontinuous. In particular the maximum in \eqref{eq:rate}
+is attained, and extending it to $E\ge m$ gives the same value since
+$d=0$ for $E\ge v$. Both expressions are continuous in $T$ by uniform
+continuity of $H_T$ on compact sets. When $a(L)=0$ we have $m=v=d(0)=0$.
+If $a$ has zeros and $a(L)<0$, write $x_*$ for the last zero. At $E=0$
+the value in the second line of \eqref{eq:rate} is
+\begin{equation}\label{eq:lastzero}
+ g(T)+P(x_*)-F(x_*)>0,
+\end{equation}
+since $d(0)=P-P(x_*)$ and $F(L)-F(x_*)=-d(0)$. Thus either sign gives
+a strictly positive rate at every finite time when $m=0$.
+
+Figure~\ref{fig:last} illustrates the role of equality in $V(x)\le E$.
+On $[0,3]$ consider
+\begin{equation}\label{eq:well}
+ V(x)=2+t^4-2t^2-\tfrac4{15}t^3+\tfrac45 t,\qquad t=x-\tfrac32.
+\end{equation}
+Since $V'=4(t^2-1)(t-1/5)$, the two minima are $7/15$ and $23/15$.
+For $E_{\mathrm a}=V(1)=287/240$ one has $b(E_{\mathrm a})=1$.
+At $E_{\mathrm b}=23/15$ the isolated point $5/2$ becomes allowed.
+Thus $b(E_{\mathrm b}-)<17/10$ while $b(E_{\mathrm b})=5/2$.
+The intervening positive integral is lost from $d$ at this level.
+\input{figures/last-point}
+
+Once \eqref{eq:rate} is proved for fixed $T\ne\tau$, monotonicity of
+$C_h(T)$ and continuity of $\Lambda$ give the result at $\tau$ by
+squeezing. A finite subdivision in time then gives local uniformity.
+The next two sections treat $T>\tau$, and
+Sections~\ref{sec:short} and \ref{sec:path} treat $T<\tau$.
+
+\subsection{A propagation estimate away from real turning points}
+We will need the leading amplitude of the Dirichlet solution as well as
+its exponential growth. Here is the estimate used on complex paths and
+on strictly forbidden real intervals.
+\begin{lemma}\label{lem:wkb}
+On an interval $[l,r]\subset[0,L]$ let
+$q(x)=\sqrt{Q(x)-z}$ with $\re q\ge c\sqrt{1+|z|}$, and set
+$I(x)=\int_l^x q$. For $h^2Y''=q^2Y$, $Y(l)=0$, $hY'(l)=1$,
+\begin{equation}\label{eq:wkb}
+ Y(x)=\frac{e^{I(x)/h}}{2\sqrt{q(l)q(x)}}
+       \left(1-e^{-2 I(x)/h}+O(h)\right).
+\end{equation}
+The error is uniform for $l\le x\le r$ and all such parameters with $c$
+fixed. A product of square roots in an amplitude uses the separate roots.
+\end{lemma}
+\begin{proof}
+The functions $w_\pm=q^{-1/2}e^{\pm I/h}$ have Wronskian $-2/h$ and solve
+$w''=(q^2/h^2+U)w$, where $U=(q^{-1/2})''/q^{-1/2}$ is bounded.
+The initial solution for this modified equation is the main term of
+\eqref{eq:wkb}. Variation of constants for the additional source $-UY$
+has kernel bounded, for $l\le t\le x$, by
+\[
+ Ch|q(x)q(t)|^{-1/2}\exp(\re(I(x)-I(t))/h).
+\]
+After weighting by $|q(l)q(x)|^{1/2}e^{-\re I(x)/h}$, the integral
+operator has sup norm $O(h)$. The resulting convergent series proves
+\eqref{eq:wkb}. For bounded parameters and general data $(Y(l),hY'(l))$
+the same proof gives an additive error bounded by
+$Ch(|Y(l)|+|hY'(l)|)e^{\re I(x)/h}$ in the two-term solution.
+\end{proof}

@@ -1,0 +1,8 @@
+Airy approximation error, residual, remainder, alpha(0) and cost bounds verified
+M=+1 h=1/20: cost inside 0.06373581 +/- 1e-8
+M=-1 h=1/20: cost inside 0.000406421939 +/- 1e-12
+M=+1 h=1/80: cost inside 0.10283887 +/- 1e-8
+M=-1 h=1/80: cost inside 0.000065104158 +/- 1e-12
+M=+1 h=1/320: cost inside 0.12928212 +/- 1e-8
+M=-1 h=1/320: cost inside 0.000008280700 +/- 1e-12
+PASS

@@ -1,0 +1,600 @@
+\section{The critical spectral measure for negative drift}\label{sec:end}
+
+Throughout this section $a<0$. At $T_*$ put
+\[
+ \Delta(E)=T_*E-G(E)\quad(E\ge m),\qquad \mu_h=\mu_{h,T_*}.
+\]
+The function $\Delta$ is nonnegative, with zero set $Z$. We prove
+\begin{equation}\label{eq:weak}
+ \mu_h\rightharpoonup \mathbf1_{Z\cap\Omega}(E)\rho(E)\dd E
+\end{equation}
+as finite measures, including convergence of total masses. The weights
+in \eqref{eq:mu} contain exponentials. An unweighted counting law alone
+would give no control of the mass on a compact set with empty interior.
+
+\subsection{Regularity at maximizing energies}\label{ss:regular}
+The constraint $\Delta\ge0$ rules out a degenerate last turning point at
+any contact below $v$. This will allow us to use a local Airy approximation
+without imposing nondegeneracy on the drift.
+
+\begin{lemma}\label{lem:contact}
+The set $Z$ is compact and $\Omega$ is open. For every $E\in Z$ with
+$E<v$,
+\begin{equation}\label{eq:contact}
+ \int_{b(E)}^L\frac{\dd x}{\sqrt{V(x)-E}}\le T_*,
+ \qquad V'(b(E))>0,\qquad E>m.
+\end{equation}
+In particular $\rho$ is bounded on $Z\cap\Omega$.
+\end{lemma}
+\begin{proof}
+Compactness follows from lower semicontinuity of $\Delta$.
+When $V'(b(E))>0$ and $m<E<v$, the root is interior. It continues
+smoothly by the implicit function theorem and stays rightmost, since
+on the closed interval to the right of a small root neighborhood
+$V-E$ has a positive minimum. This also proves openness.
+
+At a contact $E<v$ we have $V(b(E))=E$ and $V'(b(E))\ge0$. Since
+$G(E+\delta)\le T_*(E+\delta)$ and $A$ is increasing,
+\[
+ \frac{T_*}2\ge\frac{d(E)-d(E+\delta)}{\delta}
+ \ge \int_{b(E)}^L\frac{\sqrt{V-E}-\sqrt{(V-E-\delta)_+}}{\delta}\dd x.
+\]
+The second inequality uses $b(E+\delta)\ge b(E)$. Fatou's lemma proves
+the integral bound. A vanishing derivative at $b(E)$ would imply
+$V(x)-E\le C(x-b(E))^2$ there, contradicting integrability.
+
+Suppose $E=m<v$ is a contact. Then $b(m)=0$ and $V'(0)>0$.
+For energies just above $m$ this is the only root branch. Differentiation
+of the action on that branch, justified by extracting the square root at
+the simple root, gives, with $r=m/V(x)$,
+\begin{equation}\label{eq:exclude}
+ mG'(m+)-G(m)=
+ \int_0^L p(x)\left(\frac{2-r}{\sqrt{1-r}}-1-
+                \frac{2+r}{2\sqrt{1+r}}\right)\dd x>0 .
+\end{equation}
+Indeed the bracket equals
+$(1-\sqrt{1-r})^2/\sqrt{1-r}-(\sqrt{1+r}-1)^2/(2\sqrt{1+r})$,
+positive for $0<r<1$ and integrable in $x$ at zero. This contradicts
+maximality of $G(E)/E$ at $m$. Finally the exponential in \eqref{eq:rho}
+is bounded on contacts by $e^{T_*\|W\|_\infty}$.
+\end{proof}
+
+For any closed energy set disjoint from $Z$ its $\mu_h$-mass is
+$O(e^{-c/h})$ for some $c>0$. Indeed, remove the high-energy tail as in
+\propref{prop:relative}. If the remaining mass failed the assertion, a
+subsequence of largest terms, by \eqref{eq:count} and \eqref{eq:upw},
+would have a limiting energy in that closed set with $\Delta=0$.
+This argument also covers eigenvalues tending to $m$ from below.
+
+\subsection{Connection across a simple turning point}
+We now determine the constant relating a boundary derivative to the
+mass just inside an allowed interval. We give the local argument since a
+factor in this connection changes the limiting cost.
+
+\begin{lemma}\label{lem:turn}
+On a fixed $[l,r]$ let $q$ be smooth and have exactly one zero $b\in(l,r)$,
+with $q'(b)>0$. If $\epsilon^2 H''=qH$, $H(r)=0$ and
+$\epsilon H'(r)=-1$, then on compact subintervals of $[l,b)$
+\begin{equation}\label{eq:turn}
+ H(x)=\frac{\exp(\epsilon^{-1}\int_b^r\sqrt q)}{q(r)^{1/4}(-q(x))^{1/4}}
+ \left[\sin\left(\frac1\epsilon\int_x^b\sqrt{-q}+\frac\pi4\right)
+ +O(\epsilon)\right].
+\end{equation}
+The estimate is uniform for compact smooth families with these properties
+and with the observation interval a fixed distance to the left of the zero.
+\end{lemma}
+\begin{proof}
+Set
+\[
+ \sigma(x)=\operatorname{sgn}(x-b)
+ \left(\tfrac32\left|\int_b^x\sqrt{|q|}\right|\right)^{2/3}.
+\]
+Factoring out $x-b$ in $q$ shows that $\sigma$ is smooth, $\sigma'>0$ and
+$q=\sigma(\sigma')^2$. With $H=(\sigma')^{-1/2}u(\sigma)$ we have
+\[
+ u''=(\sigma/\epsilon^2+R)u,\qquad
+ R=-\frac{((\sigma')^{-1/2})''}{(\sigma')^{3/2}},
+\]
+where $R$ is bounded and its formula uses $x$ derivatives. The two
+reference solutions for $R=0$ are
+\[
+ u_-=2\sqrt\pi\,\epsilon^{-1/6}\Ai(\sigma/\epsilon^{2/3}),\qquad
+ u_+=\sqrt\pi\,\epsilon^{-1/6}\Bi(\sigma/\epsilon^{2/3}).
+\]
+Their Wronskian is $2/\epsilon$. Put
+$M=(|\sigma|+\epsilon^{2/3})^{-1/4}$ and
+$P_\epsilon=2(\sigma_+)^{3/2}/(3\epsilon)$.
+The real Airy formulas \cite[(9.2.7), (9.7.5)--(9.7.12)]{DLMF} give
+\[
+ |u_\pm|\le CM e^{\pm P_\epsilon},\qquad
+ |u_\pm'|\le C\epsilon^{-1}M^{-1}e^{\pm P_\epsilon}.
+\]
+On a fixed positive subinterval $u_\pm=\sigma^{-1/4}e^{\pm P_\epsilon}
+(1+O(\epsilon))$. On a fixed negative subinterval $u_-$ is
+$2|\sigma|^{-1/4}$ times the sine with phase
+$2|\sigma|^{3/2}/(3\epsilon)+\pi/4$, with an additive $O(\epsilon)$
+inside that factor.
+
+Choose exact solutions with the data of $u_-$ at the right end and of
+$u_+$ at the left end. In variation of constants the kernel is, up to
+sign,
+\[
+ \tfrac{\epsilon}{2}\big(u_+(\sigma)u_-(s)-u_-(\sigma)u_+(s)\big)R(s).
+\]
+For the minus solution integrate to the left, for the plus solution to the
+right. After division by the respective envelope $M e^{\pm P_\epsilon}$,
+monotonicity of $P_\epsilon$ bounds the integral operator in sup norm
+by $C\epsilon\int M^2\le C'\epsilon$. The difference from each reference
+solution is thus bounded by $O(\epsilon)$ times its envelope. Differentiating
+the integral gives the same relative-to-envelope estimate for the derivative.
+The Wronskian is $(2/\epsilon)(1+O(\epsilon))$ by evaluation at $\sigma=0$.
+It is unchanged on returning to $x$. Denote the resulting solutions by
+$H_-,H_+$. Then
+\[
+ H(x)=\frac{H_-(x)H_+(r)-H_+(x)H_-(r)}
+            {\epsilon\,\operatorname{Wr}(H_-,H_+)} .
+\]
+On the indicated left interval the second term is exponentially smaller
+than the amplitude of the first. Substitution gives \eqref{eq:turn},
+including cancellation of the factor two.
+\end{proof}
+
+Fix a sufficiently small open interval $J$ with $\overline J\subset\Omega$.
+There is an interval $I$ to the left of the common branch $b(E)$, with
+$E-V$ uniformly positive on $\overline I$ and no intervening turning
+point for $E\in\overline J$. Choose $0\le\chi\in C_c^\infty(I)$, nonzero,
+and put $I_\chi(E)=\int\chi(x)/\sqrt{E-V(x)}\dd x$ over $I$.
+For small $h$ write $b_h(E)$ for the nearby root of $Q-E$ and
+$d_h(E)=\int_{b_h(E)}^L\sqrt{Q-E}$. Substituting
+$x=b_h(E)+(L-b_h(E))t$ and factoring out $\sqrt t$ shows smooth
+dependence on $(h,E)$ and gives
+\[
+ d_h(E)=d(E)+\tfrac h2\int_{b(E)}^L W/\sqrt{V-E}+O(h^2)
+\]
+uniformly on $\overline J$. Apply \lemref{lem:turn} to $Q-E_j$ on
+$[\inf I,L]$ with $\epsilon=h$. The eigenfunction there is
+$-h\phi_j'(L)H$. After squaring, the oscillatory term integrated against
+$\chi/\sqrt{E_j-Q}$ is $O(h)$ by integration by parts, since the phase
+derivative before division by $h$ is bounded away from zero. It follows that
+\begin{equation}\label{eq:wfrom}
+ w_j e^{2d(E_j)/h}
+ =\frac{2\pi\rho(E_j)}{I_\chi(E_j)}
+ (1+O(h))\int\chi|\phi_j|^2,\qquad E_j\in J .
+\end{equation}
+The error is multiplicative even when the local eigenfunction mass is
+small.
+
+\subsection{A local spectral average on shrinking intervals}
+We transfer \eqref{eq:wfrom} to a measure at a resolution finer than
+$\sqrt h$. This suffices to integrate $e^{-\Delta/h}$ with relative
+precision near an arbitrary compact set of regular contacts.
+
+\begin{lemma}\label{lem:mesh}
+With $J,\chi$ as above, let $J'\Subset J$. Uniformly for intervals
+$B\subset J'$ of length $h^{2/3}/2\le l\le2h^{2/3}$, with either
+convention on endpoints,
+\begin{equation}\label{eq:mesh}
+ h\sum_{E_j\in B} w_j e^{2d(E_j)/h}
+     =\int_B\rho(E)\dd E+o(l).
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first regularize the local measure and then estimate the error at
+the two ends of $B$. Set
+\[
+ \nu_h=h\sum_j\left(\int\chi|\phi_j|^2\right)\delta_{E_j},\quad
+ \eta=h^{3/4},\qquad P_\eta(t)=\frac{\eta}{\pi(t^2+\eta^2)}.
+\]
+We claim that uniformly on $J$,
+\begin{equation}\label{eq:smoothed}
+ (P_\eta*\nu_h)(E)=\frac{I_\chi(E)}{2\pi}+o(1).
+\end{equation}
+In the spectral expansion the left side is $h/\pi$ times the integral
+against $\chi(y)$ of the imaginary part of the diagonal kernel of
+$(P_h-E-i\eta)^{-1}$. For fixed $h$ evaluation at $y$ is continuous on
+the form domain $H^1_0$, so
+$\sum_j|\phi_j(y)|^2/(1+E_j)<\infty$. This justifies evaluation of the
+resolvent on a point source and the diagonal expansion. The imaginary
+parts are nonnegative.
+
+On a fixed small neighborhood of $y\in\supp\chi$ put
+$q=\sqrt{Q-E-i\eta}$. Here $|q|\asymp1$, $\re q\ge c\eta$ and its first
+two derivatives are bounded. With a smooth cutoff $\vartheta$ equal to
+one at and near zero and supported in that neighborhood after translation,
+use the approximate Green function
+\[
+ \frac{\vartheta(x-y)}{2h\sqrt{q(x)q(y)}}
+ \exp\left(-\frac1h\int_{\min(x,y)}^{\max(x,y)} q\right).
+\]
+Its derivative jump is $-1/h^2$. Away from $y$, applying $P_h-E-i\eta$
+leaves a residual of $L^2$ norm $O(h\sqrt{h/\eta})$. Indeed the terms
+with one phase derivative cancel by the factor $q(x)^{-1/2}$, leaving
+$O(h)e^{-c\eta|x-y|/h}$ and exponentially small cutoff terms. For
+$u=(P_h-E-i\eta)^{-1}f$, we have
+$\|u\|+h\|u'\|\le C\eta^{-1}\|f\|$ by the spectral bound and the real
+part of the equation. Hence $\|u\|_\infty\le C h^{-1/2}\eta^{-1}\|f\|$.
+The error on the diagonal after multiplication by $h$ is
+$O(h^2\eta^{-3/2})=o(1)$. Since $\im(1/(2q(y)))$ tends uniformly to
+$1/(2\sqrt{E-V(y)})$, this proves \eqref{eq:smoothed}.
+
+For intervals of length $r\ge\eta$ in a fixed compact neighborhood of
+$J'$ inside $J$, $\nu_h$ assigns mass at most $Cr$. Integrate
+\eqref{eq:smoothed} on the enlargement by $\eta$ at either end to see this.
+We now estimate
+$\int|\mathbf1_B-P_\eta*\mathbf1_B|\dd\nu_h$.
+The $\eta$-neighborhoods of the endpoints contribute $O(\eta)$.
+At distance $s$ from the nearer endpoint, $\eta<s\le l$, the difference
+is at most $C\eta/s$. Each dyadic layer gives $O(\eta)$.
+At larger distance the bound $C\eta l/s^2$ gives another $O(\eta)$ by
+summation, using \eqref{eq:count} outside the compact neighborhood.
+Thus the error is $O(\eta(1+\log(l/\eta)))=o(l)$. This includes any
+endpoint atoms. Integrating \eqref{eq:smoothed} on $B$ now gives
+$\nu_h(B)=\int_B I_\chi/(2\pi)+o(l)$. Since $\rho/I_\chi$ is smooth on
+the compact neighborhood, \eqref{eq:wfrom} gives \eqref{eq:mesh}.
+\end{proof}
+
+We will also use the local counting argument in rescaled variables. In
+this form it requires no uniform bound on the potential outside the
+allowed interval.
+\begin{corollary}\label{cor:local}
+Let $-\epsilon^2\partial_y^2+U_\epsilon$ be Dirichlet on finite intervals
+which may vary with $\epsilon\downarrow0$, with smooth real potentials.
+On a fixed interior interval containing $\supp\chi$ in its interior assume
+uniform smooth bounds and $e-U_\epsilon\ge c>0$ for $e$ in a neighborhood
+of a fixed compact energy interval. For the normalized eigenpairs
+$(e_j,\psi_j)$ and cells $B$ there of length between
+$\epsilon^{2/3}/2$ and $2\epsilon^{2/3}$,
+\begin{equation}\label{eq:localcount}
+ \epsilon\sum_{e_j\in B}\int\chi|\psi_j|^2
+ =\int_B\int\frac{\chi(y)}{2\pi\sqrt{e-U_\epsilon(y)}}\dd y\dd e
+    +o(|B|)
+\end{equation}
+uniformly, where $0\le\chi$ is a fixed smooth compactly supported function.
+\end{corollary}
+\begin{proof}
+Only two estimates in the proof of \lemref{lem:mesh} used global bounds.
+For the point evaluation of the resolvent take a cutoff $\vartheta$ in
+the fixed interior interval equal to one near $\supp\chi$. The real part
+of the equation gives
+$\epsilon^2\|(\vartheta u)'\|^2\le C(\|u\|^2+\|f\|\|u\|)$,
+since differentiation of the cutoff adds
+$\epsilon^2\|\vartheta' u\|^2$. The norm bound $\|u\|\le\eta^{-1}\|f\|$
+uses only self-adjointness. Thus the local argument for
+\eqref{eq:smoothed} applies with the new potential in the main term.
+For the distant part of the smoothing error the same Green function
+estimate at a fixed energy and $\eta=1$ gives
+$\epsilon\sum_j(1+e_j^2)^{-1}\int\chi|\psi_j|^2\le C$.
+This replaces \eqref{eq:count} there. The interval estimate now gives
+\eqref{eq:localcount}.
+\end{proof}
+
+\subsection{Exponential weights on a moving energy range}
+To obtain a relative estimate when the time varies, it is important to
+include cells on which the maximum of the integrand moves towards an end.
+We give a comparison valid for a varying exponent. It will be used both
+on fixed compact energy intervals in $\Omega$ and after dilation near $v$.
+
+\begin{lemma}\label{lem:cells}
+Let $I_0$ be a compact interval of positive length in the interior of
+a bounded interval
+$I_1$. Suppose positive measures $\Theta_\epsilon,\Theta$ on $I_1$ depend
+on $\epsilon$ and that $\Theta$ has density between $cD$ and $CD$ there
+for some $D=D_\epsilon>0$. Assume, uniformly on subintervals $B$ of
+length between $\epsilon^{2/3}/2$ and $2\epsilon^{2/3}$,
+\[
+ |\Theta_\epsilon(B)-\Theta(B)|=o(D|B|).
+\]
+Let $F_\epsilon$ be real with $|F_\epsilon''|\le C$ on $I_1$. For
+uniformly bounded, equicontinuous tests $f_\epsilon$ there, allowing
+values in a Banach space, one has
+\begin{equation}\label{eq:weighted}
+ \left\|\int_{I_0} f_\epsilon e^{-F_\epsilon/\epsilon}
+          \dd(\Theta_\epsilon-\Theta)\right\|
+ \le o(1)\int_{I_1} e^{-F_\epsilon/\epsilon}\dd\Theta .
+\end{equation}
+Either endpoint of $I_0$ may be omitted.
+\end{lemma}
+\begin{proof}
+Partition $I_0$ into cells of the indicated lengths. If $|F_\epsilon'|$
+is at most $\epsilon^{5/12}$ somewhere in the cell, then $F_\epsilon/\epsilon$
+has oscillation $O(\epsilon^{1/12})$ there. Freezing the exponential with
+relative error $o(1)$ and the test with additive error $o(1)$ gives an
+error of $o(1)$ times the continuous weighted mass of that cell.
+
+On every other cell move from the endpoint of smaller $F_\epsilon$ in the
+direction of decrease by a distance between $c_0\epsilon^{5/12}$ and
+$2c_0\epsilon^{5/12}$. For small fixed $c_0>0$, the derivative keeps its
+sign and at least half the stated lower bound in modulus by the second
+derivative estimate. Throughout this new interval in $I_1$,
+$F_\epsilon$ is at least $c_1\epsilon^{5/6}$ below its minimum on the
+original cell. The ratio of the sum of both weighted cell masses to the
+continuous weighted mass on $I_1$ is therefore at most
+$C\epsilon^{2/3-5/12}e^{-c_1\epsilon^{-1/6}}$. This remains negligible
+after summing over $O(\epsilon^{-2/3})$ cells.
+\end{proof}
+
+In particular for $T_h\to T_*$, on compact subintervals of $\Omega$
+we use
+\begin{equation}\label{eq:phaseh}
+ \Delta_h(E)=\Delta(E)+(T_h-T_*)E,\qquad
+ d\Theta_h=h\sum_j w_j e^{2d(E_j)/h}\delta_{E_j},\qquad
+ d\Theta=\rho(E)\dd E .
+\end{equation}
+The sum here and below is restricted to energies in the stated regular
+region. Then $d\mu_{h,T_h}=e^{-\Delta_h(E)/h}\dd\Theta_h$ on that region,
+and \eqref{eq:weighted} applies by \lemref{lem:mesh} with $\epsilon=h$.
+
+\subsection{A relative formula using only the coefficients}\label{ss:relative}
+We describe the contribution of $v$ before stating the formula. Put
+\[
+ \sigma=T_*-A'(v)>0,\qquad \sigma_h=T_h-A'(v),\qquad
+ \kappa=\tfrac12 V''(L),\qquad
+ \sigma_c=\begin{cases}
+   \pi/(2\sqrt{-\kappa}) &\text{if }\kappa<0,\\
+   +\infty &\text{if }\kappa\ge0 .
+ \end{cases}
+\]
+We use $\sigma_c$ only for $V'(L)=0$. Suppose $v\in Z$. If $V'(L)>0$,
+$d(v-\delta)=O(\delta^{3/2})$ at a simple root, contradicting
+$\Delta(v-\delta)=-\sigma\delta+2d(v-\delta)+O(\delta^2)\ge0$.
+If $V'(L)<0$, or $V'(L)=0$ and $\kappa>0$, the endpoint is a strict
+local minimum with a fixed barrier to its left. Thus $v$ is isolated in
+$Z$, since $d(v-)>0$ when $m<v$. For $V'(L)=\kappa=0$ and $m<v$ we have
+$d(v-\delta)/\delta\to\infty$. Indeed on $0\le L-x\le R\sqrt\delta$
+we have $V\ge v-\delta/2$ for every fixed $R$ and all sufficiently small
+$\delta>0$. Again $v$ is isolated.
+
+For $V'(L)=0$ and $\kappa<0$, write $y=L-x$ and invert
+$u=\sqrt{v-V(L-y)}$ locally as $y=\psi(u)$, with
+$\psi'(0)=1/\sqrt{-\kappa}$. For small $\delta>0$,
+\begin{equation}\label{eq:criticaledge}
+ \begin{split}
+ 2d(v-\delta)&=2\delta\int_0^1\sqrt{1-t^2}\,\psi'(\sqrt\delta\,t)\dd t
+   =\sigma_c\delta+O(\delta^{3/2}),\\
+ \rho(v-\delta)&=\frac{\sqrt\delta}{\pi}
+         \big(e^{-\sigma_c W(L)}+O(\sqrt\delta)\big).
+ \end{split}
+\end{equation}
+For the second identity substitute $u=\sqrt\delta\,t$ in
+\eqref{eq:rho}. Both quotients by the leading powers of $\delta$ are
+smooth in $\sqrt\delta$ up to zero. In particular $\sigma\le\sigma_c$.
+If the inequality is strict, $v$ is again isolated. When
+$\sigma=\sigma_c$, we must integrate up to $v$, since the leading
+linear terms in $\Delta(v-\delta)$ cancel.
+
+The following definition combines the integral over regular energies
+with the boundary contribution. Write $\zeta_1$ for the smallest positive
+zero of $\Ai(-z)$. For $0<t<\sigma_c$ define
+\begin{equation}\label{eq:osc}
+ D_\kappa(t)=\frac{1}{2\sqrt\pi\,S_{4\kappa}(t)^{3/2}},
+ \qquad S_{4\kappa}(0)=0,\quad S_{4\kappa}'(0)=1,\quad
+ S_{4\kappa}''=4\kappa S_{4\kappa}.
+\end{equation}
+
+\begin{definition}\label{def:beta}
+Suppose $a<0$. Fix one smooth cutoff $0\le\chi_0\le1$ on $[m,v]$,
+independently of $h$ and of the times $T_h$. In both cases below the
+neighborhoods and supports are fixed in the relative topology of $[m,v]$.
+Smoothness means restriction from an open neighborhood.
+For any $T_h>0$ tending to $T_*$ and all sufficiently small $h$, put
+\begin{equation}\label{eq:beta}
+ \beta_{h,T_h}(dE)=
+ \chi_0(E)\mathbf1_\Omega(E)e^{-\Delta_h(E)/h}\rho(E)\dd E+
+ e^{-(T_h-T_*)v/h} b_h^{\,v}\,\delta_v(dE),
+\end{equation}
+where the coefficient of the possible atom is determined by
+\begin{equation}\label{eq:atom}
+ b_h^{\,v}=
+ \begin{cases}
+ h\gamma\,e^{-\sigma_h(\gamma^{2/3}\zeta_1 h^{-1/3}+W(L))}
+   & v\in Z,\ V'(L)=-\gamma<0,\\
+ h^{3/2}e^{-\sigma_h W(L)}D_\kappa(\sigma_h)
+   & v\in Z,\ V'(L)=0,\ \sigma<\sigma_c,\\
+ 0 &\text{otherwise}.
+ \end{cases}
+\end{equation}
+The comparison with $\sigma_c$ uses the limiting slope $\sigma$, even
+if $\sigma_h$ crosses $\sigma_c$ repeatedly. In the second line
+$0<\sigma_h<\sigma_c$ eventually. The density in \eqref{eq:beta} is integrated only on $\Omega$.
+
+If $b_h^{\,v}>0$, require $\chi_0=1$ near $Z\setminus\{v\}$ and
+$\supp\chi_0\Subset\Omega$. One may take $\chi_0=0$ when $Z=\{v\}$,
+in particular when $m=v$.
+
+If $b_h^{\,v}=0$, require $\chi_0=1$ near all of $Z$. This case occurs
+exactly when $v\notin Z$ or when $v\in Z$, $V'(L)=0$, $\kappa<0$
+and $\sigma=\sigma_c$. In the former case require
+$\supp\chi_0\Subset\Omega$. In the latter require
+$\supp\chi_0\subset\Omega\cup\{v\}$, with $\chi_0=1$ on $[v-r,v]$
+for some fixed $r>0$.
+\end{definition}
+
+Indeed, by \lemref{lem:contact} the contacts below $v$ lie in $\Omega$.
+They form a compact subset there if $v\notin Z$ or $v$ is isolated in
+$Z$. In the case $\sigma=\sigma_c<\infty$ with $v\in Z$ and $V'(L)=0$,
+the inverse $\psi$ used in \eqref{eq:criticaledge} gives a simple last
+root for every $E\in(v-r,v)$ for small $r$. Thus the required cutoff exists in each case.
+For a finite positive measure $\beta$ on $[m,v]$ define
+$\mathcal R(\beta)=\int U_E\dd\beta(E)$. Since $v-E\ge0$, the kernels are
+nonnegative, and \eqref{eq:box} gives $\|\mathcal R(\beta)\|\asymp
+\beta([m,v])$. All quantities in \eqref{eq:beta} can be computed without
+the eigenvalues of $P_h$.
+
+\begin{theorem}\label{thm:relative}
+Suppose $a<0$. For each fixed cutoff in Definition~\ref{def:beta}
+and every sequence $T_h>0$ with $T_h\to T_*$, write
+$\beta=\beta_{h,T_h}$. Then
+\begin{equation}\label{eq:cl}
+ \|\widetilde R_{T_h}-\mathcal R(\beta)\|_{\HS}
+       =o(\beta([m,v])),\qquad
+ C_h(T_h)\sim\|\mathcal R(\beta)\|.
+\end{equation}
+The errors may depend on the fixed cutoff. There is no restriction
+on $(T_h-T_*)/h$.
+\end{theorem}
+\begin{proof}
+We compare $\mu_{h,T_h}$ and $\beta$ on the fixed tests $f=1$ and
+$f(E)=U_E$.
+The latter is continuous in $\HS$ on $E\ge m/2$ and bounded there.
+The mass of $\beta$ is at least $e^{-o(1)/h}$, in the sense that
+$\liminf h\log\beta([m,v])\ge0$. This follows from \eqref{eq:atom} if
+present, or by integrating on a fixed subinterval of $\Omega$ where
+$\chi_0=1$ and $\Delta$ is arbitrarily small. Such an interval exists
+even if $Z=\{v\}$ and $\sigma=\sigma_c$, by \eqref{eq:criticaledge}.
+On any closed set disjoint from $Z$, both measures have mass $O(e^{-c/h})$
+by \lemref{lem:weight} and lower semicontinuity of $\Delta$. In this
+argument the change $T_h-T_*=o(1)$ is uniform in the phase on compact
+energy sets, and the tail in \eqref{eq:mu} is uniformly negligible.
+
+If $v\in Z$, write $J_h(E)=A(E)-A(v)-T_h(E-v)$ and
+$\lambda_h=e^{(T_h-T_*)v/h}\mu_{h,T_h}$ as in \eqref{eq:cutweight}.
+First apply \propref{prop:edgemass} to $f$ times a fixed smooth function
+equal to one near $v$ and supported in $(v-r,v+r)$.
+For a positive atom choose this interval
+disjoint from $\supp\chi_0$. Multiplying \eqref{eq:edgeatom} by
+$e^{-(T_h-T_*)v/h}$ gives the atom in \eqref{eq:beta} with error
+$o(\beta([m,v]))$. For a zero atom choose $r$ so that $\chi_0=1$ on
+$[v-r,v]$ and $(v-r,v)\subset\Omega$. For the integral and error scale
+$M_{h,r}$ in \eqref{eq:edgecont} we have, on $(v-r,v)$,
+\[
+ J_h(E)-2d(E)-(T_h-T_*)v=-\Delta_h(E),\qquad
+ e^{-(T_h-T_*)v/h}M_{h,r}=\beta((v-r,v)).
+\]
+Thus the error is again $o(\beta([m,v]))$, even when contacts
+accumulate at $v$.
+
+The remaining test is $f$ itself if $v\notin Z$. In either case
+the contacts in its support form a compact subset of $\Omega$ on
+which $\chi_0$ is locally one. We cover these contacts by the interiors
+of finitely many fixed compact intervals $I_0$, each contained in the
+interior of a larger interval $I_1\Subset\Omega$ with $\chi_0=1$
+throughout $I_1$. We use a fixed smooth partition of unity near these
+contacts subordinate to the smaller intervals. For each piece \lemref{lem:cells} and
+\eqref{eq:phaseh} give an error $o(1)\beta(I_1)$.
+Off these neighborhoods the exponential bound applies. This proves
+\[
+ \left\|\int f\dd(\mu_{h,T_h}-\beta)\right\|=o(\beta([m,v])) .
+\]
+In particular $m_{h,T_h}\sim\beta([m,v])$. Applying \propref{prop:relative}
+and the lower bound for $\|\mathcal R(\beta)\|$ gives \eqref{eq:cl}.
+For two admissible fixed cutoffs their difference is supported on a
+compact subset of $\Omega$ disjoint from $Z$. The resulting measures
+therefore differ by $O(e^{-c/h})$ in total variation for some $c>0$.
+\end{proof}
+
+\subsection{The limiting quadratic form}
+We can now let $h$ tend to zero at equality. Both types of atoms in
+\eqref{eq:atom} have vanishing mass. Their size still matters for a
+relative estimate when the limiting cost is zero.
+
+\begin{proof}[Proof of \thmref{thm:minus}]
+By \lemref{lem:contact}, $Z\setminus\Omega\subset\{v\}$. With
+$T_h=T_*+hs_h$, $s_h\to s$, the density in \eqref{eq:beta} is
+$\chi_0\mathbf1_\Omega e^{-s_h E}e^{-\Delta/h}\rho$.
+It is bounded uniformly, by \eqref{eq:criticaledge} when the cutoff
+reaches $v$. For $s_h=0$, dominated convergence and the proof of
+\thmref{thm:relative}, which applies to any bounded continuous scalar test,
+give \eqref{eq:weak}. For the moving times, \eqref{eq:cl} and dominated
+convergence in $\HS$ give $\widetilde R_{T_h}\to\U_s$. Since $T_*>\tau$,
+$\|K_{T_h}\|\to0$. By \eqref{eq:gram} we obtain
+\begin{equation}\label{eq:neggram}
+ D_h^{\,L}\G_{h,T_h}(D_h^{\,L})^*\longrightarrow
+ \U_s\U_s^*\qquad\text{in trace norm}.
+\end{equation}
+Taking norms proves \eqref{eq:minus}.
+If $|Z|>0$, then $\U_s$ is injective. Indeed for $g\in\HH$ let
+$g^\sharp(E)=\int_0^\infty e^{-Eu}g(u)\dd u$, analytic in $\re E>0$.
+If $\U_s g=0$, multiply the output by $e^{p(L)\xi}$ and expand
+$S_{v-E}(\xi)$ at zero. Uniform convergence on compact $\xi$ sets implies
+that all polynomial moments of the finite measure
+\[
+ \mathbf1_{Z\cap\Omega}\,g^\sharp(E)e^{-sE}B_0(E)\rho(E)\dd E
+\]
+vanish, since $(v-E)^j$ span the polynomials. Polynomial density implies
+the measure is zero. Its weight is strictly positive apart from the factor
+$g^\sharp$ on a set of positive length. Analyticity gives $g^\sharp=0$,
+and Fourier uniqueness for $e^{-\sigma u}g(u)$ with $\sigma>0$ gives $g=0$.
+This proves infinite rank. If $|Z|=0$, the integral in \eqref{eq:minus}
+vanishes.
+\end{proof}
+
+\subsection{The earliest time for a fixed budget}\label{ss:budget}
+For a prescribed control norm $B>0$ write
+\[
+ \mathcal T_h(B)=\inf\{t>0:C_h(t)\le B\}.
+\]
+If the cost at $T_*$ tends to zero, the window $T_*+hs$ with bounded $s$
+does not locate $\mathcal T_h(B)$. The relative estimate
+\eqref{eq:cl} gives a single scalar equation for the correct center.
+
+\begin{corollary}\label{cor:budget}
+Let $a<0$ and $B>0$. Fix any cutoff as in Definition~\ref{def:beta}.
+For small $h$ let $u_h$ be the unique real solution
+of
+\begin{equation}\label{eq:budget}
+ \|\mathcal R(e^{u_h E}\beta_{h,T_*})\|=B.
+\end{equation}
+Then $\mathcal T_h(B)=T_*-h u_h+o(h)$. If $|Z|>0$ then $u_h$ converges
+to the unique $u$ with $\|\U_{-u}\|=B$. If $|Z|=0$ then $u_h\to+\infty$.
+\end{corollary}
+\begin{proof}
+Write $N_h(u)=\|\mathcal R(e^{uE}\beta_{h,T_*})\|$. For $u'>u$,
+\begin{equation}\label{eq:ratio}
+ e^{m(u'-u)}\le N_h(u')/N_h(u)\le e^{v(u'-u)}.
+\end{equation}
+The kernels in \eqref{eq:U} are nonnegative on the support of the measure,
+and their operator norm can be tested against nonnegative functions.
+Continuity and \eqref{eq:ratio} give existence and uniqueness.
+Now $N_h(0)$ is bounded and at least $e^{-C h^{-1/3}}$ for small $h$.
+For the lower bound use any atom in \eqref{eq:atom} or a regular interior
+contact, where $\Delta(E)\le C|E-E_0|^2$ yields mass at least $c\sqrt h$.
+If only $v$ is a contact and $\sigma=\sigma_c$, then
+$\Delta(v-\delta)\le C\delta^{3/2}$ and $\rho(v-\delta)\ge c\sqrt\delta$,
+giving mass at least $ch$ by integration up to $\delta=h^{2/3}$.
+Hence $u_h$ is bounded below and $u_h=O(h^{-1/3})$.
+
+Keep the same $\chi_0$ at $T_*$ and at $T_*-hu$ for $u=u_h+O(1)$.
+The density in \eqref{eq:beta} is multiplied by $e^{uE}$.
+Since $\sigma_h-\sigma=-hu=O(h^{2/3})$, the logarithm of a positive
+$b_h^{\,v}$ changes by $O(h^{1/3})$ in the first line of \eqref{eq:atom}
+and by $O(h^{2/3})$ in the second. Thus the atom, when present, is
+multiplied by $e^{uv}(1+o(1))$.
+By \thmref{thm:relative}, $C_h(T_*-hu)=(1+o(1))N_h(u)$.
+Evaluate at $u_h\pm\epsilon$ and use \eqref{eq:ratio} and time
+monotonicity, then let $\epsilon\downarrow0$. Finally $N_h(u)\to
+\|\U_{-u}\|$ for fixed $u$ by dominated convergence, and
+\eqref{eq:ratio} passes to any positive limiting profile. This proves
+the two alternatives.
+\end{proof}
+
+For $a>0$ the same monotonicity argument applied to
+\thmref{thm:plus} gives $\mathcal T_h(B)=\tau+\ell b+o(\ell)$, where
+the right side of \eqref{eq:plus} equals $B$ at the unique parameter $b$.
+
+The fixed neighborhood in Definition~\ref{def:beta} matters already for
+$L=1$, $V=1+x$, $a=-2\sqrt V$ and $c=a'/2$. Here $\Omega=(1,2)$ and
+\[
+ A(E)=\tfrac23\big((2+E)^{3/2}-(1+E)^{3/2}\big),\qquad
+ G(E)=A(0)+A(E)-\tfrac43(2-E)^{3/2}.
+\]
+On $(1,2)$ we have $G''=A''-1/\sqrt{2-E}<0$. Hence $EG'-G$ decreases
+from $4-\sqrt3-\sqrt2>0$ to $-(2+4\sqrt2)/3<0$.
+Its unique zero $E_0$ is the only contact, with
+$\Delta''(E_0)=-G''(E_0)>0$ and no atom at $v=2$.
+At $T_*$ the substitution $E=E_0+\sqrt h\,z$ and Gaussian domination
+near $E_0$ give
+\[
+ \beta_{h,T_*}([1,2])\sim\rho(E_0)\sqrt{2\pi h/\Delta''(E_0)} .
+\]
+Replacing $\chi_0$ by $\chi((E-E_0)/h)$ for a smooth compactly supported
+$0\le\chi\le1$ equal to one near zero would give mass asymptotic to
+$h\rho(E_0)\int_{\R}\chi$, since $\Delta/h=O(h)$ on that support.
+Both normalized measures converge to $\delta_{E_0}$. By continuity of
+$U_E$ in $\HS$, the operator per unit mass tends to the same nonzero
+$U_{E_0}$. Thus the shrinking cutoff would change even the order of
+the cost predicted by \eqref{eq:cl}. For $u=O(\log(1/h))$, weighting by
+$e^{uE}$ multiplies both equivalents by $e^{uE_0}$, since $u\sqrt h\to0$
+and the Gaussian bound persists after removing this factor. In
+\eqref{eq:budget} the shrinking cutoff would therefore replace the
+coefficient $1/(2E_0)$ of $h\log(1/h)$ in $T_*-\mathcal T_h(B)$
+by $1/E_0$.

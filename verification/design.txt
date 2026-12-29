@@ -1,0 +1,12 @@
+m=.90 s0=.94 centre=.97  f=normalized flat positive bump on (m,s0)
+g=0
+ n=96 alpha=0.2533693553241 L=0.4235229422654 min_Q_grid=0.5345239 residual(10.5)=3.33e-16 deriv_error=1.33e-15 max_ratio=1
+ n=144 alpha=0.2533693553241 L=0.4235229422654 min_Q_grid=0.5345239 residual(10.5)=1.9e-16 deriv_error=1.78e-15 max_ratio=1
+g=.02*(E-.97)^2
+ n=96 alpha=0.2530660485822 L=0.4235154456359 min_Q_grid=0.5388547 residual(10.5)=1.67e-16 deriv_error=2.22e-15 max_ratio=1
+ n=144 alpha=0.2530660485822 L=0.4235154456359 min_Q_grid=0.5388547 residual(10.5)=2.45e-16 deriv_error=1.33e-15 max_ratio=1
+g=.02*(E-.97)^4
+ n=96 alpha=0.2533672570919 L=0.4235229399559 min_Q_grid=0.5345907 residual(10.5)=2.91e-16 deriv_error=1.11e-15 max_ratio=1
+ n=144 alpha=0.2533672570919 L=0.4235229399559 min_Q_grid=0.5345907 residual(10.5)=2.84e-16 deriv_error=1.33e-15 max_ratio=1
+(1.11) W=0 Z=[.94,1] cost=0.00041357673097829 grid change=1.63e-18
+PASS

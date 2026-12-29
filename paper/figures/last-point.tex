@@ -1,0 +1,23 @@
+\begin{figure}[bp]
+\centering
+\begin{tikzpicture}[x=1.83cm,y=1.08cm]
+ \foreach \offset/\level/\last/\tag/\abscissa in
+  {0/1.19583333/1/a/1,4.12/1.53333333/2.5/b/{5/2}}{
+  \begin{scope}[shift={(\offset,0)}]
+   \draw[->] (-.07,0)--(3.22,0) node[right] {$x$};
+   \draw[->] (0,-.08)--(0,3.1) node[above] {$V$};
+   \draw (0,2)--(-.054,2) node[left] {$2$};
+   \node[below left] at (0,0) {$0$};
+   \draw[semithick,dashed] (0,\level) node[left] {$E_{\mathrm{\tag}}$} -- (3,\level);
+   \draw[link,line width=1pt] plot file {figures/wells.dat};
+   \draw[densely dotted,thick] (\last,0)--(\last,\level);
+   \draw[black!65,line width=2.2pt] (\last,0)--(3,0);
+   \draw (3,.065)--(3,-.07) node[below] {$3$};
+   \draw (\last,.065)--(\last,-.07) node[below] {$\abscissa$};
+   \fill (\last,\level) circle[radius=2.2pt];
+  \end{scope}
+ }
+\end{tikzpicture}
+\caption{The last allowed point $b(E)$ and the interval $[b(E),3]$ in \eqref{eq:well}.}
+\label{fig:last}
+\end{figure}

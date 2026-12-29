@@ -1,0 +1,41 @@
+M=+1  h=1/20  T=2  n=17  prec=520  power=8
+  denominator error bound [2.7433e-114 +/- 2.84e-119] R loss bound [2.7099e-114 +/- 8.27e-120]
+  cost [0.063735809845304 +/- 2.98e-16] h log C [-0.137650435519 +/- 1.25e-13]
+M=+1  h=1/20  T=2  n=23  prec=1000  power=16
+  denominator error bound [3.4517e-214 +/- 3.63e-219] R loss bound [3.2057e-214 +/- 8.51e-220]
+  cost [0.063735809845304 +/- 2.76e-16] h log C [-0.137650435519 +/- 1.25e-13]
+M=-1  h=1/20  T=2+2*sqrt(2)  n=12  prec=470  power=8
+  denominator error bound [3.5486e-163 +/- 5.00e-168] R loss bound [8.2721e-159 +/- 3.93e-164]
+  cost [0.00040642193864511 +/- 4.05e-19] h log C [-0.390405934014 +/- 4.79e-13]
+  ratio to leading term [0.762371460506 +/- 4.84e-13]
+M=-1  h=1/20  T=2+2*sqrt(2)  n=18  prec=1000  power=16
+  denominator error bound [9.0823e-354 +/- 1.61e-359] R loss bound [1.9537e-349 +/- 3.62e-354]
+  cost [0.00040642193864511 +/- 4.05e-19] h log C [-0.390405934014 +/- 4.79e-13]
+  ratio to leading term [0.762371460506 +/- 4.84e-13]
+M=+1  h=1/80  T=2  n=47  prec=820  power=8
+  denominator error bound [3.2422e-176 +/- 3.45e-182] R loss bound [5.1727e-176 +/- 4.03e-181]
+  cost [0.1028388706405 +/- 2.97e-14] h log C [-0.0284323984795 +/- 1.54e-14]
+M=-1  h=1/80  T=2+2*sqrt(2)  n=27  prec=620  power=8
+  denominator error bound [7.1816e-184 +/- 3.25e-190] R loss bound [3.0371e-166 +/- 3.12e-171]
+  cost [6.5104157923438e-5 +/- 1.69e-19] h log C [-0.120494026762 +/- 4.71e-13]
+  ratio to leading term [0.976985683924 +/- 4.42e-13]
+M=+1  h=1/320  T=2  n=167  prec=2020  power=8
+  denominator error bound [2.0565e-500 +/- 1.88e-505] R loss bound [4.9293e-500 +/- 2.74e-506]
+  cost [0.129282116867 +/- 5.33e-13] h log C [-0.00639299471896 +/- 4.31e-15]
+M=-1  h=1/320  T=2+2*sqrt(2)  n=87  prec=1220  power=8
+  denominator error bound [2.0106e-452 +/- 1.34e-457] R loss bound [1.7179e-382 +/- 8.99e-388]
+  cost [8.2807004174818e-6 +/- 1.20e-20] h log C [-0.0365674468802 +/- 7.97e-15]
+  ratio to leading term [0.994114786986 +/- 2.06e-13]
+M=+1  h=1/20  T=1  n=27  prec=1050  power=8
+  denominator error bound [1.4791e-126 +/- 4.90e-131] R loss bound [3.4436e-127 +/- 2.32e-133]
+  cost [10.7019933 +/- 6.78e-8] h log C [0.118521500 +/- 6.21e-10]
+M=+1  h=1/40  T=1  n=47  prec=1450  power=8
+  denominator error bound [3.1407e-170 +/- 2.97e-175] R loss bound [8.4892e-173 +/- 5.52e-179]
+  cost [1376.3420644 +/- 4.52e-8] h log C [0.180679614522 +/- 5.64e-13]
+M=-1  h=1/20  T=1  n=27  prec=1050  power=8
+  denominator error bound [1.4791e-126 +/- 4.90e-131] R loss bound [7.5850e-123 +/- 2.87e-128]
+  cost [12188299.990139 +/- 2.80e-7] h log C [0.815799351618 +/- 4.74e-13]
+M=-1  h=1/40  T=1  n=47  prec=1450  power=8
+  denominator error bound [3.1407e-170 +/- 2.97e-175] R loss bound [4.1187e-164 +/- 3.30e-169]
+  cost [2.8557133171792e+16 +/- 3.25e+2] h log C [0.947267078705 +/- 1.21e-13]
+PASS

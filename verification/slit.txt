@@ -1,0 +1,10 @@
+V=0
+omega=0.2 T=2.639321816 H(0)=0.2639321816 grid change=8.88e-15 cut error=3.72e-15 potential error=4.76e-14
+omega=1 T=1.180340599 H(0)=0.59017029951 grid change=5.33e-15 cut error=4.44e-15 potential error=1.27e-14
+omega=5 T=0.5278643632 H(0)=1.319660908 grid change=1.07e-14 cut error=5.46e-14 potential error=1.55e-14
+V=(x-0.4)^2 on [0,1]
+omega=0.2 T=2.3293306546 H(0)=0.35571404727 grid change=9.77e-15 cut error=4.44e-16 potential error=4.08e-14
+omega=1 T=1.1530661939 H(0)=0.62974728897 grid change=4.66e-15 cut error=9.99e-15 potential error=1.19e-14
+omega=5 T=0.52556824851 H(0)=1.3367333112 grid change=7.11e-15 cut error=5.24e-14 potential error=2.65e-15
+Path sample 67721 pairs, minima 3.278e-05 and 3.758e-11
+PASS

@@ -1,0 +1,133 @@
+\section{Numerical enclosures}\label{app:airy}
+
+We give the bounds used to evaluate the constant in \eqref{eq:plus} and
+to check the finite-time identity on the two constant-speed problems.
+Numerical intervals in this appendix use real ball arithmetic in Arb
+through \texttt{python-flint} 0.9.0. They depend on the correctness of
+these arithmetic operations. None of the asymptotic proofs uses a
+computed inequality.
+
+\subsection{The positive critical constant}
+For $A=\Air_0$, $f=\Ai$, the squared Hilbert--Schmidt norm is
+\[
+ I=\int_0^\infty t f(t)^2\dd t=-f(0)f'(0)/3 .
+\]
+Indeed integration of $f f''=t f^2$ gives
+$I=-f(0)f'(0)-\int(f')^2$. Multiplying $((f')^2-tf^2)'=-f^2$ by $t$
+and integrating gives $\int(f')^2=2I$.
+On the line $\re w=-\sqrt t$ in \eqref{eq:airyint} the Gaussian integral
+gives $|f(t)|\le e^{-2t^{3/2}/3}/(2\sqrt\pi\,t^{1/4})$ for $t>0$.
+Thus the squared norm lost outside $[0,R]^2$ is bounded by
+$\int_R^\infty t f(t)^2\dd t\le e^{-4R^{3/2}/3}/(8\pi)$.
+
+After unitary dilation to $[0,1]$ the kernel is $R f(R(x+y))$.
+For $f(Rt)=\sum c_j t^j$, the differential equation gives $c_0=f(0)$,
+$c_1=R f'(0)$, $c_2=0$ and $c_j=R^3 c_{j-3}/(j(j-1))$ for $j\ge3$.
+Let $D$ be the operator with polynomial kernel
+$R\sum_{j<n}c_j(x+y)^j$ extended by zero, $n=3N$. With
+$\eta=(2R)^3/(n(n-1))<1$, geometric majorization of the two nonzero
+Taylor progressions on $0\le t\le2$ gives
+\begin{equation}\label{eq:epsilon}
+ \|A-D\|_{\HS}\le\epsilon=
+ \frac{e^{-2R^{3/2}/3}}{\sqrt{8\pi}}+
+ R\frac{2^n|c_n|+2^{n+1}|c_{n+1}|}{1-\eta},
+\end{equation}
+where $A$ denotes the dilated operator on the half-line.
+
+Choose a trial polynomial $v$, and compute
+\[
+ q=\frac{\ip{Dv}{v}}{\|v\|^2},\quad r^2=\frac{\|Dv\|^2}{\|v\|^2}-q^2,
+ \quad b=\sqrt{(\sqrt I+\epsilon)^2-q^2}.
+\]
+All integrals here use $\int_0^1 t^j\dd t=1/(j+1)$.
+For $q>b\ge0$ the largest eigenvalue $\lambda$ of $D$ satisfies
+$\lambda\ge q$ and all other eigenvalues have modulus at most $b$ by
+the Hilbert--Schmidt bound. Evaluating
+$(\lambda-D)(D-b)\le0$ on $v$ gives
+\[
+ q-\epsilon\le\alpha(0)\le q+\frac{r^2}{q-b}+\epsilon .
+\]
+Starting at $1$, each iteration replaces $v$ by the coefficient midpoints
+of $Dv/(Dv)(0)$, solely to choose the trial vector. The final integrals
+are recomputed with balls. For $(R,N)=(18,226)$, eleven iterations and
+2200 bits give $\epsilon<1.6\cdot10^{-23}$, $r^2<2.4\cdot10^{-31}$,
+$b<0.009$, and
+\[
+ 0.17480564247<\alpha(0)<0.17480564249,\qquad
+ 0.17753922<\frac{\alpha(0)}{\sqrt{1-\alpha(0)^2}}<0.17753923 .
+\]
+A second calculation at $(16,196)$, nine iterations and 1900 bits gives
+overlapping intervals.
+
+\subsection{Checks at fixed nonzero viscosity}
+For $L=1$, $a=M=\pm1$ and $c=0$ the kernels in \eqref{eq:kr} have
+explicit rank-one expansions. Set $p=1/2$, $k_j=j\pi$,
+$\lambda_j=p^2/h+hk_j^2$, $r_j=\sqrt{2p^2+h^2 k_j^2}$ and
+\[
+ a_j(t)=e^{-\lambda_j t},\quad
+ x_j(x)=e^{-Mx/(2h)}\frac{\sin(k_j x)}{h k_j},\quad
+ c_j=(-1)^{j-1}\frac{2h^2 k_j^2}{r_j}\sinh(r_j/h)e^{-T\lambda_j}.
+\]
+From \eqref{eq:res} and \eqref{eq:blaschke} we obtain
+$K_T=\sum c_j a_j\otimes a_j$ and $R_T=\sum c_j x_j\otimes a_j$,
+where $(u\otimes v)g=u\ip{v}{g}$ for real functions. Truncate both at
+$n$ and denote the results by $K_n,R_n$. Let
+\[
+ F_j=(\sqrt2p-Tp^2)/h+k_j-Thk_j^2,\qquad
+ S=\frac{e^{F_{n+1}}}{1-\exp(\pi-Th\pi^2(2n+3))}.
+\]
+When the denominator is positive, $S\ge\sum_{j>n}e^{F_j}$. Since
+$h k_j\le r_j\le\sqrt2p+h k_j$, we have $|c_j|\le h k_j e^{F_j}$.
+Using $\|a_j\|^2=1/(2\lambda_j)$ and
+$\|x_j\|\le e^{(-M)_+/(2h)}/(\sqrt2 h k_j)$ gives
+\[
+ \|K_T-K_n\|\le e_K=\frac{S}{2k_{n+1}},\qquad
+ \|R_T-R_n\|\le e_R=\frac{S e^{(-M)_+/(2h)}}{2\sqrt h\,k_{n+1}} .
+\]
+
+Write $G_t,G_x$ for the Gram matrices of $a_j,x_j$ up to $n$.
+Their entries follow from $(G_t)_{ij}=1/(\lambda_i+\lambda_j)$ and
+$\int_0^1e^{-\alpha x}\cos(k_j x)\dd x=
+\alpha(1-(-1)^j e^{-\alpha})/(\alpha^2+k_j^2)$, $\alpha=M/h$, also
+for $j=0$ with $k_0=0$. Put $C=\diag(c_j)$, $A=C G_t$,
+$B=(I-A^2)^{-1}$ and $M_n=1+\sqrt{\operatorname{tr}(B^2)}$.
+On the span of the $a_j$, $A$ represents $K_n$ in this nonorthogonal
+basis. By self-adjointness, if the inverse exists then
+$\|(I-K_n^2)^{-1}\|\le M_n$, including the orthogonal complement.
+Put $\delta=M_n e_K(2+e_K)$. Since $\|K_T\|<1$, we have
+$\|K_n^2-K_T^2\|\le\delta/M_n$. When $\delta<1$, $I-K_n^2$ cannot
+have a negative eigenvalue, since its modulus would be at least $1/M_n$.
+Consequently
+\[
+ (1-\delta)(I-K_n^2)\le I-K_T^2\le(1+\delta)(I-K_n^2).
+\]
+The matrix $P_n=A B C G_x$ represents $R_n(I-K_n^2)^{-1}R_n^*$ on the
+span of the $x_j$, so it has nonnegative real eigenvalues. For $j=2^r$,
+$r\ge1$, put
+\[
+ l=\left(\frac{\operatorname{tr}P_n^j}{\operatorname{tr}P_n^{j/2}}\right)^{1/j},
+ \qquad u=(\operatorname{tr}P_n^j)^{1/(2j)} .
+\]
+Comparison with the largest eigenvalue gives
+$l\le\|R_n(I-K_n^2)^{-1/2}\|\le u$. By the quadratic form bounds and
+the triangle inequality in \eqref{eq:gram},
+\begin{equation}\label{eq:fincheck}
+ \frac{l-e_R\sqrt{M_n}}{\sqrt{1+\delta}}\le C_h(T)
+    \le\frac{u+e_R\sqrt{M_n}}{\sqrt{1-\delta}} .
+\end{equation}
+
+For $d=1/h$ in the table we used $n=d/2+7$ for $M=1$ and $n=d/4+7$
+for $M=-1$, $350+10n$ bits and $j=8$. All inverses were enclosed and
+$\delta<1/20$. Entries enclose the costs to absolute errors below
+$10^{-8}$ in the positive column and $10^{-12}$ in the negative column.
+\[
+\begin{array}{r|cc}
+ d & M=1,\ T=2 & M=-1,\ T=2+2\sqrt2\\ \hline
+ 20  & 0.06373581 & 0.000406421939\\
+ 80  & 0.10283887 & 0.000065104158\\
+ 320 & 0.12928212 & 0.000008280700
+\end{array}
+\]
+These finite-viscosity estimates illustrate the different scales in
+\eqref{eq:plus} and \eqref{eq:constminus}. In particular the positive
+cost at $h=1/320$ is still well below its limiting value.

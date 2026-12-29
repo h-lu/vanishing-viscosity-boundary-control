@@ -1,0 +1,73 @@
+% The only figure is native TikZ. The build requires no EPS conversion.
+\newcommand{\DoNotLoadEpstopdf}{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[left=28mm,right=28mm,top=25mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\definecolor{link}{RGB}{15,74,132}
+\usepackage[colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  bookmarksnumbered=true,pdfencoding=auto,psdextra]{hyperref}
+\usepackage{bookmark}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\hypersetup{pdftitle={Uniform boundary control times and critical costs for transport with vanishing viscosity},
+ pdfauthor={Haibo Lu}, pdfsubject={One-sided boundary null controllability with variable drift}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Rp}{\mathbb R_+}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\E}{\mathcal E}
+\newcommand{\Ai}{\operatorname{Ai}}
+\newcommand{\Bi}{\operatorname{Bi}}
+\newcommand{\Air}{\mathcal A}
+\newcommand{\HS}{\mathfrak S_2}
+\newcommand{\trc}{\mathfrak S_1}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\arsinh}{\operatorname{arsinh}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\,d}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\G}{\mathcal G}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\U}{\mathcal U}
+\newcommand{\secref}[1]{Section~\ref{#1}}
+\newcommand{\thmref}[1]{Theorem~\ref{#1}}
+\newcommand{\lemref}[1]{Lemma~\ref{#1}}
+\newcommand{\propref}[1]{Proposition~\ref{#1}}
+\newcommand{\corref}[1]{Corollary~\ref{#1}}
+\title{Uniform boundary control times and critical costs for transport with vanishing viscosity}
+\author{Haibo Lu\\Shanghai Institute of Technology}
+\date{}
+\begin{document}
+\maketitle
+\input{sections/introduction}
+\input{sections/reduction}
+\input{sections/rates}
+\input{sections/forward}
+\input{sections/reverse}
+\input{sections/endpoint}
+\input{sections/short}
+\input{sections/contour}
+\input{sections/profiles}
+\input{sections/design}
+\input{sections/discussion}
+\appendix
+\input{sections/edge}
+\input{sections/enclosure}
+\input{references}
+\end{document}

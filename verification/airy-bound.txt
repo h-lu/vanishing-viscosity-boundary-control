@@ -1,0 +1,9 @@
+R=16 degree_bound=587 test_iterations=9 bits=1900
+tail norm <= [5.88819e-20 +/- 4.89e-26] on-square norm error <= [2.76381e-32 +/- 1.84e-38]
+residual squared [4.26276e-26 +/- 2.72e-32] rest norm <= [0.00850708158 +/- 1.24e-12]
+alpha [0.174805642477463256 +/- 3.15e-19] normalized cost [0.1775392210999873672 +/- 8.15e-20]
+R=18 degree_bound=677 test_iterations=11 bits=2200
+tail norm <= [1.54602e-23 +/- 1.10e-29] on-square norm error <= [3.47135e-30 +/- 2.48e-36]
+residual squared [2.38174e-31 +/- 1.44e-37] rest norm <= [0.00850708158 +/- 1.24e-12]
+alpha [0.1748056424774632562553 +/- 1.81e-23] normalized cost [0.1775392210999873671803 +/- 5.89e-23]
+PASS

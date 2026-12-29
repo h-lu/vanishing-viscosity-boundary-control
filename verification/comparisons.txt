@@ -1,0 +1,15 @@
+Arb, a=0, c=-1, h=1/100, L=1, E1 before/after shift by 2
+[-0.00901303955989 +/- 1.07e-15] [0.0109869604401 +/- 8.94e-15]
+Floating Airy test at zeros of the leading sine, absolute bracket error
+n      r=1/4          r=.3 eps^(2/3)    r=eps^(2/3)
+16     1.4227012564e-03 3.2901718830e-01 1.2465708927e-01
+64     3.4772133695e-04 3.2808726528e-01 1.2349807123e-01
+256    8.6491500300e-05 3.2785726568e-01 1.2321216220e-01
+1024   2.1595776758e-05 3.2779992223e-01 1.2314092559e-01
+The last two choices violate the separation hypothesis of Lemma 6.2.
+For A.2 with kappa=-1 the limiting roots for 1/2<=u<=3 are in
+[0.7071067812,1.7320508076], away from 0 and I=[2,3].
+Floating direct quadratures, V=1+(x-1/3)^2, E=17/16, W=0, a<0
+LL (1.8) B=0 1.307009912452, A-d0-dL 1.307009912452
+2d0+T_E0 1.330792663099, P+d0-dL+T_E0 2.216642512285, G 2.216642512285
+PASS
