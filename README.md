@@ -1,9 +1,11 @@
 # Uniform boundary control times and critical costs for transport with vanishing viscosity
 
 **Haibo Lu · Shanghai Institute of Technology**  
-[Read the preprint (47 pages)](Boundary.pdf) · [Standalone LaTeX](manuscript.tex) · [Modular source](paper/main.tex) · [Source and reproduction archive](artifacts/Boundary-source.zip) · [License](LICENSE.md)
+[Read the preprint (47 pages)](Boundary.pdf) · [Standalone LaTeX](manuscript.tex) · [Modular source](paper/main.tex) · [Source and reproduction archive](artifacts/Boundary-source.zip) · [Paper license](PAPER-LICENSE.md)
 **Public archives:** [Hexagon 2612.11743v1](https://hexagonmath.org/2612.11743v1) · [Zenodo](https://doi.org/10.5281/zenodo.25772969)
 
+
+[![Lean formal verification](https://github.com/h-lu/vanishing-viscosity-boundary-control/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/vanishing-viscosity-boundary-control/actions/workflows/lean.yml)
 
 ## Problem and significance
 
@@ -36,7 +38,11 @@ The critical limit is positive exactly when the maximizing set has positive Lebe
 
 The claims concern a fixed one-dimensional interval, smooth stationary coefficients, unweighted $L^2$ costs and the indicated Dirichlet boundary configuration. In the critical negative-drift relative formula the admissible cutoff is fixed, and more explicit local power laws require the local hypotheses stated in the paper. There is no claim of a relative prefactor at every time or a general higher-dimensional/time-dependent classification.
 
-The analytic proof combines moment methods, an exact operator formula, semiclassical boundary spectral estimates, Airy asymptotics and an energy variational rule. Finite ball-arithmetic enclosures in Appendix B certify the indicated numerical intervals under the stated arithmetic assumptions; ordinary floating-point diagnostics are consistency checks only. The results are not Lean-formalized or independently certified by an external journal.
+The analytic proof combines moment methods, an exact operator formula, semiclassical boundary spectral estimates, Airy asymptotics and an energy variational rule. Finite ball-arithmetic enclosures in Appendix B certify the indicated numerical intervals under the stated arithmetic assumptions; ordinary floating-point diagnostics are consistency checks only. The article has not been independently certified by an external journal. Theorem 1.1 now has a closed Lean proof; other paper results are outside the current formalization scope.
+
+## Lean formalization
+
+[Theorem 1.1](formalization/Solution.lean) is formalized in Lean 4.36.0, with the [exact reviewed challenge](formalization/Challenge.lean), [definition and proof map](formalization/PROOF-MAP.tsv), and [reproduction guide](formalization/README.md). Local checks cover 403 proof modules and 5,108 local logical declarations replayed with Lean4Lean. The installed Lake comparator and standard-axiom check passed on the original records. The badge above reports the independent official workflow status, not a registry registration. The Lean source is [Apache-2.0](LICENSE); the article retains [CC BY 4.0](PAPER-LICENSE.md).
 
 ## Reproduce the materials
 
@@ -55,4 +61,4 @@ The manuscript compiles offline. Additional original numerical programs include 
 
 ## Citation
 
-Haibo Lu, *Uniform boundary control times and critical costs for transport with vanishing viscosity*, preprint, December 2026. Shanghai Institute of Technology. See the [license](LICENSE.md) and [AI-use statement in the paper](Boundary.pdf).
+Haibo Lu, *Uniform boundary control times and critical costs for transport with vanishing viscosity*, preprint, December 2026. Shanghai Institute of Technology. See the [paper license](PAPER-LICENSE.md) and [AI-use statement in the paper](Boundary.pdf).

@@ -1,0 +1,73 @@
+version: v0.4
+project:
+  name: Uniform boundary control times and critical costs for transport with vanishing
+    viscosity
+  description: Exact Lean formalization of Theorem 1.1, covering the fixed-viscosity
+    boundary-control problem, inviscid criterion, uniform time, signed exponential
+    rates and critical cost limits.
+  authors:
+  - Haibo Lu
+  responsible_maintainers:
+  - Haibo Lu
+  license: Apache-2.0
+sources:
+- title: Uniform boundary control times and critical costs for transport with vanishing
+    viscosity
+  authors:
+  - Haibo Lu
+  type: paper
+  id: https://github.com/h-lu/vanishing-viscosity-boundary-control/blob/7439d77bd21621e881cabc559751d817605e7397/Boundary.pdf
+  location: Theorem 1.1 on p. 2, (1.1)–(1.6) on pp. 1–2, (2.1)–(2.3) on p. 5, completion
+    on p. 32
+  relationship: formalizes
+  license: CC-BY-4.0
+  note: Frozen PDF SHA-256 e949822da03544a05b63b1baff4446a7a9ae781742b68ff42beb141bb961d4c3.
+    The article supplies the target. No assertion from the paper has been added as
+    an axiom.
+classification:
+  arxiv:
+  - math.OC
+  - math.AP
+  msc2020:
+  - 93B05
+  - 93C20
+  - 35K20
+automation:
+  methods:
+  - method: agent
+    framework: OpenAI Codex
+    tool_setup: Lean 4.36.0 and pinned Mathlib
+  notes: AI-assisted formalization; local native and independent incremental Lean4Lean
+    replay. The author fixed the mathematical source and scope.
+status:
+  scope: Theorem 1.1 only, including (1.6), all rate statements and both fixed critical
+    cases.
+  challenge_placeholders: 1
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  main_results:
+  - declaration: BoundaryControl.uniform_boundary_control
+    file: Solution.lean
+    comparator_config: comparator.json
+    proof_status: Proved; local verification complete; official CI pending
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    literature_dependencies: []
+fidelity:
+  divergences: The theorem is identical to the reviewed Lean type. The weak trajectory
+    uses the same input as the terminal test (2.3). The cost is defined by (2.3) with
+    the actual unweighted norm. Finite signed rates are two-sided extended cost bounds.
+    PROOF-MAP.tsv and PROOF-NOTES.md give the reductions and changes of method.
+review:
+  status: self-assessed
+  notes: The frozen statement received a separate semantic review. The proof compiled
+    and was replayed locally, including 5,108 logical declarations with Lean4Lean.
+    The installed Lake comparator and axiom check passed on the original declaration
+    records. Official protected verification remains pending.
