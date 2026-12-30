@@ -2,6 +2,8 @@
 
 **Haibo Lu · Shanghai Institute of Technology**  
 [Read the preprint (47 pages)](Boundary.pdf) · [Standalone LaTeX](manuscript.tex) · [Modular source](paper/main.tex) · [Source and reproduction archive](artifacts/Boundary-source.zip) · [License](LICENSE.md)
+**Public archives:** [Hexagon 2612.11743v1](https://hexagonmath.org/2612.11743v1) · [Zenodo](https://doi.org/10.5281/zenodo.25772969)
+
 
 ## Problem and significance
 
