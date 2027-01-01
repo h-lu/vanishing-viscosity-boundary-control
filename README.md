@@ -1,11 +1,15 @@
 # Uniform boundary control times and critical costs for transport with vanishing viscosity
 
+[![Lean formal verification](https://github.com/h-lu/vanishing-viscosity-boundary-control/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/vanishing-viscosity-boundary-control/actions/runs/52760143148)
+
+**Formalization scope:** Theorem 1.1 passed official verification; the Airy profile and other finer paper results are outside the current formalization. [official run](https://github.com/h-lu/vanishing-viscosity-boundary-control/actions/runs/52760143148).
+
 **Haibo Lu · Shanghai Institute of Technology**  
 [Read the preprint (47 pages)](Boundary.pdf) · [Standalone LaTeX](manuscript.tex) · [Modular source](paper/main.tex) · [Source and reproduction archive](artifacts/Boundary-source.zip) · [Paper license](PAPER-LICENSE.md)
 **Public archives:** [Hexagon 2612.11743v1](https://hexagonmath.org/2612.11743v1) · [Zenodo](https://doi.org/10.5281/zenodo.25772969)
 
 
-[![Lean formal verification](https://github.com/h-lu/vanishing-viscosity-boundary-control/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/h-lu/vanishing-viscosity-boundary-control/actions/workflows/lean.yml)
+
 
 ## Problem and significance
 
